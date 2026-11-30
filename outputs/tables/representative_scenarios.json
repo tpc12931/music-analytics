@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Low audio-feature case",
+    "instrumentalness": 0.8,
+    "loudness": -16,
+    "energy": 0.3,
+    "explicit_01": 0,
+    "collab_01": 0,
+    "fitted_popularity": -0.41,
+    "fitted_hit_linear_score": -0.001
+  },
+  {
+    "scenario": "Middle audio-feature case",
+    "instrumentalness": 0.1,
+    "loudness": -8,
+    "energy": 0.6,
+    "explicit_01": 0,
+    "collab_01": 0,
+    "fitted_popularity": 13.13,
+    "fitted_hit_linear_score": 0.203
+  },
+  {
+    "scenario": "Explicit collaboration case",
+    "instrumentalness": 0,
+    "loudness": -5,
+    "energy": 0.8,
+    "explicit_01": 1,
+    "collab_01": 1,
+    "fitted_popularity": 30.4,
+    "fitted_hit_linear_score": 0.255
+  }
+]
