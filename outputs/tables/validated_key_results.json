@@ -1,0 +1,43 @@
+{
+  "source": "MusicOSet expanded retrospective snapshot, approved 5:1 sample",
+  "n": 71411,
+  "popularity": {
+    "r2": 0.16836611447498118,
+    "rmse": 16.504958923496662,
+    "coefficients": {
+      "const": 21.89105,
+      "instrumentalness": -9.29102,
+      "loudness": 0.91302,
+      "energy": -0.87584,
+      "explicit_01": 11.96701,
+      "collab_01": 1.80574
+    }
+  },
+  "hit": {
+    "r2": 0.06233318752240602,
+    "accuracy": 0.8325328030695551,
+    "majority_accuracy": 0.8325328030695551,
+    "fraction_predictions_outside_0_1": 0.06623629412835558,
+    "confusion": {
+      "tn": 59452,
+      "fp": 0,
+      "fn": 11959,
+      "tp": 0
+    },
+    "coefficients": {
+      "const": 0.26545,
+      "instrumentalness": -0.18624,
+      "loudness": 0.00793,
+      "energy": 0.03262,
+      "explicit_01": 0.05482,
+      "collab_01": -0.05163
+    }
+  },
+  "chart_longevity": {
+    "n": 2479,
+    "no_followup_weeks": 705,
+    "charted_all_next_8_weeks": 1053,
+    "debut_to_next8_best_score_correlation": 0.3154510743601903,
+    "debut_to_future_top40_correlation": 0.3577708130968097
+  }
+}
