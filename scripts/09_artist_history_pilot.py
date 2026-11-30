@@ -85,7 +85,7 @@ def evaluate(df,full=False):
          "fraction_with_prior_artist_chart":float((df.artist_weeks_prior_3y>0).mean()),
          "correlations_with_hit":{k:float(df[k].corr(df.hit)) for k in
              ["instrumentalness","loudness","artist_log_weeks_3y","artist_chart_active_1y"]}}
-    if full:return out
+    # Fit the unsampled population too, to disclose how class rarity affects 0.5 hit classification.
     out["models"]={}
     for name,cols in PREDICTORS.items():
         X=sm.add_constant(df[cols],has_constant="add")
