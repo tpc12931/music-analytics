@@ -7,6 +7,16 @@
 
 See `documentation/proposal.md` for the current cross-sectional research proposal and `documentation/decision_sheet.md` for precise student approvals. The earlier chart-momentum-only topic is **not** the main question.
 
+## Live project links and current publication state
+
+- **Interactive report (GitHub Pages):** https://tpc12931.github.io/music-analytics/
+- **GitHub repository:** https://github.com/tpc12931/music-analytics
+- **Reproduce main model metrics:** `python scripts/reproduce_models.py`
+- **Reproduce eight-week longevity metrics:** `python scripts/reproduce_longevity.py`
+- **Published result audit:** `outputs/tables/validated_key_results.json`
+
+**Repository is still incomplete:** the full figure set, compiled PDF, presentation and original numbered source scripts are contained in the separately supplied 33-file upload ZIP and are not yet in GitHub. This is an explicit publication gap, not a claim of full reproducibility. Do not upload publisher source archives or any Sonora files.
+
 ## Research framing
 
 1. **Descriptive:** How do musical attributes and release metadata differ among songs labeled Billboard hits and non-hits? Among already-charting songs, what distinguishes rapid disappearance from sustained chart presence?
