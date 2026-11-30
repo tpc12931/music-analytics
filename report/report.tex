@@ -4,12 +4,17 @@
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
 \definecolor{navy}{HTML}{172334}
 \title{\vspace{-1.2cm}\textcolor{navy}{\bfseries Can Audio Characteristics Explain Which Songs Become Billboard Hits?}\\[8pt]\large A descriptive and in-sample linear-model analysis}
-\author{BUAN 314--370 | Student-approved methods; interpretation review pending}
-\date{November 18, 2026 | Approved methods --- student review and publication pending}
+\author{Thomas Coward\\University of San Diego | BUAN 314--370\\\small Draft --- student interpretation review required}
+\date{November 30, 2026}
 \begin{document}\maketitle
-\begin{abstract}
-This exploratory project asks what distinguishes songs that have appeared on the Billboard Hot 100 from non-charting songs by artists represented in the chart, and how acoustic attributes and release metadata relate to Spotify popularity. We use the real, publicly described MusicOSet expanded dataset (911,027 songs) and a separate original MusicOSet weekly chart dataset. A student-approved reproducibly selected 5:1 non-hit-to-hit sample yields 71,411 complete observations. Two in-sample ordinary least squares (OLS) models, as required by the course, explain limited variation. Importantly, the binary linear probability model predicts no hits at the 0.5 cutoff and fails to outperform a majority-class baseline. Chart longevity is explored separately. These results are retrospective associations, not evidence of prospective hit forecasting or causality.
-\end{abstract}
+\begin{center}\small
+Repository: \url{https://github.com/tpc12931/music-analytics}\\
+Interactive report: \url{https://tpc12931.github.io/music-analytics/}\\
+Recording: \textit{not yet available}
+\end{center}
+\vspace{.3cm}
+\section*{Executive summary}
+This exploratory project asks what distinguishes songs that have appeared on the Billboard Hot 100 from non-charting songs by artists represented in the chart, and how acoustic attributes and release metadata relate to Spotify popularity. We use the real, publicly described MusicOSet expanded dataset (911,027 songs) and a separate original MusicOSet weekly chart dataset. A student-approved reproducibly selected 5:1 non-hit-to-hit sample yields 71,411 complete observations. Two in-sample ordinary least squares (OLS) models, as required by the course, explain limited variation. Importantly, the binary linear probability model predicts no hits at the 0.5 cutoff and fails to outperform a majority-class baseline. Chart longevity is explored separately: among 2,479 initially observed chart entries from 2010--2018, 705 have no chart appearance in the following eight weeks, while 1,053 appear in all eight. The numeric model explains 16.8\% of in-sample popularity variation ($R^2=0.168$; RMSE 16.50 points). The linear probability model has $R^2=0.062$; its 83.25\% accuracy exactly matches a majority-class baseline because it predicts no hits at the required cutoff. These are retrospective associations, not demonstrated forecasting or causal effects. Editors should treat them as a starting point for further investigation, not an automated selection rule.
 \section{Business problem and decision framing}
 \textbf{Decision-maker:} a music-discovery product manager or playlist editor, making decisions about what sorts of emerging releases deserve further human review. \textbf{Scope:} songs from the historical MusicOSet expanded track corpus; binary target means appearance on the US Billboard Hot 100, not broader commercial failure, and numeric target is Spotify's popularity snapshot at data collection.
 
@@ -20,10 +25,33 @@ This exploratory project asks what distinguishes songs that have appeared on the
 \textbf{Prescriptive proposal, not implemented:} An editor could allocate a limited number of discovery spotlights across candidates, subject to a fixed weekly capacity and diversity constraints. Academic model estimates should not directly trigger automatic recommendations or real or virtual buy signals.
 \section{Source, provenance, and sampling}
 Source: \url{https://marianaossilva.github.io/DSW2019/updates.html}. The uploaded expanded archive contains 11,959 charting songs and 899,068 non-charting songs; each has a unique song ID. Source CSV files are actually tab-delimited. The non-hit comparison group comprises sampled tracks from artists associated with hits; it is not representative of all released songs. The original archive separately provides weekly Hot 100 records.
+\begin{table}[H]\centering\small
+\caption{Key source variables; detailed definitions and transformations are in the codebook.}
+\begin{tabularx}{\linewidth}{l l X}\toprule
+Variable & Type & Interpretation\\\midrule
+\texttt{hit} & 0/1 & Published Billboard appearance label\\
+\texttt{popularity} & Numeric & Collection-time Spotify popularity, 0--100\\
+\texttt{instrumentalness} & Numeric & Estimated instrumentalness, 0--1\\
+\texttt{loudness} & Numeric & Estimated track loudness in dB\\
+\texttt{energy} & Numeric & Acoustic energy feature, 0--1\\
+\texttt{explicit\_01} & 0/1 & Explicit-content label\\
+\texttt{collab\_01} & 0/1 & Collaboration rather than solo track\\
+\bottomrule\end{tabularx}
+\end{table}
 
 The full corpus has a 1.31\% hit fraction. In the full corpus, no clearly pre-outcome acoustic feature meets the assignment's approximately $|r|\geq0.20$ for the hit label. To demonstrate a viable class example, a student-approved case-control-like dataset uses every hit and five randomly selected non-hits per hit (fixed seed 314). The resulting artificial 16.67\% hit rate \emph{cannot} be interpreted as a real-world hit probability. The student approved sample design and model specification on November 18, 2026; instructor acceptance of the correlation workaround is not confirmed.
 
 Literal dashes used for missing audio values are converted to missing values for the approved analysis and only songs complete for the five specified model inputs are retained. This removes 343 rows from the 71,754 sampled songs, leaving $n=71,411$. Exclusions are concentrated among non-hits and may bias estimates. Source data archives are preserved, unchanged; no public redistribution license for raw CSVs was confirmed.
+\begin{table}[H]\centering\small
+\caption{Student-approved model-sample row accounting, recorded before analysis.}
+\begin{tabular}{lr}\toprule
+Stage & Rows remaining\\\midrule
+Published full expanded dataset & 911,027\\
+All hits plus five non-hits per hit (seed 314) & 71,754\\
+After removing 343 incomplete model rows & 71,411\\
+Same complete observations fitted by both models & 71,411\\
+\bottomrule\end{tabular}
+\end{table}
 \section{Data quality and exploratory plan}
 The expanded song records contain music metadata, Spotify audio features, and a collection-time popularity score. The original 911,027-track population includes 4,679 non-hit recordings with a literal dash in several acoustic fields; the complete-case exclusions in the fixed-seed 5:1 sample remove 343 records, all labeled non-hits. Hence the excluded group is not missing at random across Billboard labels. Genre is not used as a model input because no consistently documented genre label was available in the chosen expanded table; explicitness and collaboration provide the two coded categories.
 
@@ -39,7 +67,7 @@ The numeric model uses instrumentalness, loudness (dB), energy, explicit labelin
 \widehat{Popularity}={}&21.891-9.291(Instrumentalness)+0.913(Loudness)\\
 &-0.876(Energy)+11.967(Explicit)+1.806(Collaboration).
 \end{align*}
-The \textbf{in-sample $R^2$ is 0.1684} and \textbf{RMSE is 16.50 popularity points}. A 1 dB higher loudness corresponds to approximately 0.91 higher fitted popularity points holding the included predictors fixed; no causal effect is implied. These coefficients depend on the artificial class mix and source sampling.
+The \textbf{in-sample $R^2$ is 0.1684} and \textbf{RMSE is 16.50 popularity points}. A 1 dB higher loudness corresponds to approximately 0.91 higher fitted popularity points holding the included predictors fixed; no causal effect is implied. These coefficients depend on the artificial class mix and source sampling. Holding other covariates fixed, a one-unit increase in instrumentalness corresponds to 9.29 fewer fitted popularity points; a one-unit increase in energy corresponds to 0.88 fewer points. Explicit labeling is associated with 11.97 more fitted points relative to non-explicit status; collaboration is associated with 1.81 more points relative to solo status. These are conditional associations, not causal effects.
 \begin{figure}[H]\centering\includegraphics[width=.83\linewidth]{../outputs/figures/05_fitted_vs_actual.png}\caption{Actual-versus-fitted plot for the numeric OLS model; same observations used for fitting and evaluation.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=.83\linewidth]{../outputs/figures/08_popularity_residuals.png}\caption{Residuals against fitted popularity in a deterministic plotting subset. Outliers and changing residual spread caution against uncritical linear extrapolation.}\end{figure}
 \subsection*{Representative hypothetical scenarios}
@@ -50,7 +78,7 @@ The binary indicator is fitted with OLS as a \emph{linear probability model}, no
 \widehat{P(Hit)}={}&0.265-0.186(Instrumentalness)+0.00793(Loudness)\\
 &+0.0326(Energy)+0.0548(Explicit)-0.0516(Collaboration).
 \end{align*}
-Its \textbf{in-sample $R^2$ is 0.0623}. At the mandated 0.5 cutoff, it predicts every song as a non-hit: 59,452 true negatives, 11,959 false negatives, 0 false positives, and 0 true positives. Accuracy is \textbf{83.25\%}, precisely equal to the majority-class baseline. Also, 6.62\% of fitted values lie outside $[0,1]$, a known linear probability model limitation. This model is \textbf{not} useful as a deployed hit prediction system on this evidence.
+Its \textbf{in-sample $R^2$ is 0.0623}. At the mandated 0.5 cutoff, it predicts every song as a non-hit: 59,452 true negatives, 11,959 false negatives, 0 false positives, and 0 true positives. Accuracy is \textbf{83.25\%}, precisely equal to the majority-class baseline. Also, 6.62\% of fitted values lie outside $[0,1]$, a known linear probability model limitation. This model is \textbf{not} useful as a deployed hit prediction system on this evidence. Holding other covariates fixed, a one-unit increase in instrumentalness corresponds to a 18.62 percentage-point lower fitted hit score, and an additional 1 dB in loudness corresponds to 0.793 percentage points higher. An increase of one unit in energy corresponds to 3.26 percentage points higher, explicit labeling to 5.48 points higher, and collaboration to 5.16 points lower. These are fitted differences in an artificially sampled population, not calibrated real-world probabilities.
 \begin{figure}[H]\centering\includegraphics[width=.83\linewidth]{../outputs/figures/06_fitted_probabilities.png}\caption{Distribution of linear fitted values by observed Billboard label. The 0.5 threshold produces zero positive classifications.}\end{figure}
 \subsection*{Sensitivity to case--control sampling}
 Additional exploratory fits demonstrate why sampling matters. With a balanced 1:1 sample, in-sample accuracy becomes 65.4\% versus a 50.1\% majority baseline; with a 2:1 nonhit-to-hit sample, accuracy is 67.0\% versus 66.5\%; the present 5:1 design yields no lift. A 10:1 sample also yields no lift. These are not comparisons on identical evaluation populations, and the improvements from balancing are not evidence of calibrated general-market hit probabilities. Choosing the seemingly best result simply by altering sample prevalence would be misleading.
