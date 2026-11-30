@@ -1,4 +1,4 @@
-// Portable PptxGenJS build of BUAN 314's 18-slide presentation.
+// Portable PptxGenJS build of BUAN 314's 19-slide presentation.
 const pptxgen=require('pptxgenjs'),fs=require('fs'),path=require('path');
 let helper=null;try{helper=require('/home/oai/skills/slides/pptxgenjs_helpers')}catch(_){}
 function contain(p,x,y,w,h){if(helper)return helper.imageSizingContain(p,x,y,w,h);const b=fs.readFileSync(p),a=b.readUInt32BE(16),c=b.readUInt32BE(20),z=Math.min(w/a,h/c);return{x:x+(w-a*z)/2,y:y+(h-c*z)/2,w:a*z,h:c*z}}
@@ -18,6 +18,7 @@ fig('Audio attributes vary with multiple categories','02_instrumentalness_by_two
 fig('Audio, collaboration, and popularity together','03_loudness_scatter.png','Loudness × Spotify popularity × hit label × collaboration');
 fig('The correlation heatmap reveals relationships','04_correlation_heatmap.png','Sample-specific associations; correlation is not causation');
 fig('Popularity OLS explains a limited share','05_fitted_vs_actual.png','In-sample R² = 0.168 · RMSE = 16.50 popularity points');
+fig('Residuals expose meaningful individual errors','08_popularity_residuals.png','Observed minus fitted popularity · deterministic plotting subset');
 fig('Hit-score OLS does not classify hits','06_fitted_probabilities.png','R² = 0.062 · classification accuracy 83.25% = baseline');
 bullets('The hit model fails the important baseline',['At 0.50 cutoff, the model predicts no songs as hits','TN 59,452 · FP 0 · FN 11,959 · TP 0','83.25% accuracy equals simply predicting non-hit','6.62% of fitted values lie outside 0–1 range','Do not interpret as calibrated future hit probabilities'],19);
 fig('Chart success can be short or sustained','07_chart_longevity.png','2,479 entries, 2010–2018 · weekly appearance, not streams');
