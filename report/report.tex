@@ -35,9 +35,10 @@ The descriptive plan compares popularity distributions (univariate within outcom
 \begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{../outputs/figures/04_correlation_heatmap.png}\caption{Pearson correlations among model variables in the student-approved 5:1 dataset. Correlation is not causation.}\end{figure}
 \section{Two required linear models}
 The numeric model uses instrumentalness, loudness (dB), energy, explicit labeling, and collaboration status. All covariates are plausibly known by release, unlike collected popularity. For the chosen sample, the fitted equation is:
-\[
-\widehat{Popularity}=21.891-9.291(Instrumentalness)+0.913(Loudness)-0.876(Energy)+11.967(Explicit)+1.806(Collaboration).
-\]
+\begin{align*}
+\widehat{Popularity}={}&21.891-9.291(Instrumentalness)+0.913(Loudness)\\
+&-0.876(Energy)+11.967(Explicit)+1.806(Collaboration).
+\end{align*}
 The \textbf{in-sample $R^2$ is 0.1684} and \textbf{RMSE is 16.50 popularity points}. A 1 dB higher loudness corresponds to approximately 0.91 higher fitted popularity points holding the included predictors fixed; no causal effect is implied. These coefficients depend on the artificial class mix and source sampling.
 \begin{figure}[H]\centering\includegraphics[width=.83\linewidth]{../outputs/figures/05_fitted_vs_actual.png}\caption{Actual-versus-fitted plot for the numeric OLS model; same observations used for fitting and evaluation.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=.83\linewidth]{../outputs/figures/08_popularity_residuals.png}\caption{Residuals against fitted popularity in a deterministic plotting subset. Outliers and changing residual spread caution against uncritical linear extrapolation.}\end{figure}
@@ -45,9 +46,10 @@ The \textbf{in-sample $R^2$ is 0.1684} and \textbf{RMSE is 16.50 popularity poin
 The following cases are illustrative combinations of model inputs rather than real songs. Fitted values are descriptive model outputs, not validated forecasts; OLS can give values beyond the outcome range.
 \begin{center}\begin{tabular}{lrr}\toprule Scenario & Fitted popularity & Fitted hit score \\ \midrule Low audio-feature case & -0.41 & -0.001 \\ Middle audio-feature case & 13.13 & 0.203 \\ Explicit collaboration case & 30.40 & 0.255 \\ \bottomrule\end{tabular}\end{center}
 The binary indicator is fitted with OLS as a \emph{linear probability model}, not logistic regression:
-\[
-\widehat{P(Hit)}=0.265-0.186(Instrumentalness)+0.00793(Loudness)+0.0326(Energy)+0.0548(Explicit)-0.0516(Collaboration).
-\]
+\begin{align*}
+\widehat{P(Hit)}={}&0.265-0.186(Instrumentalness)+0.00793(Loudness)\\
+&+0.0326(Energy)+0.0548(Explicit)-0.0516(Collaboration).
+\end{align*}
 Its \textbf{in-sample $R^2$ is 0.0623}. At the mandated 0.5 cutoff, it predicts every song as a non-hit: 59,452 true negatives, 11,959 false negatives, 0 false positives, and 0 true positives. Accuracy is \textbf{83.25\%}, precisely equal to the majority-class baseline. Also, 6.62\% of fitted values lie outside $[0,1]$, a known linear probability model limitation. This model is \textbf{not} useful as a deployed hit prediction system on this evidence.
 \begin{figure}[H]\centering\includegraphics[width=.83\linewidth]{../outputs/figures/06_fitted_probabilities.png}\caption{Distribution of linear fitted values by observed Billboard label. The 0.5 threshold produces zero positive classifications.}\end{figure}
 \subsection*{Sensitivity to case--control sampling}
