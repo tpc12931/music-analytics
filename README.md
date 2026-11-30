@@ -19,13 +19,13 @@ See `documentation/proposal.md` for the current cross-sectional research proposa
 - **Presentation PDF:** [slides/buan314_presentation_draft.pdf](slides/buan314_presentation_draft.pdf)
 - **Eight figures:** [outputs/figures/](outputs/figures/)
 
-**Publication verification:** GitHub Actions build run [#3](https://github.com/tpc12931/music-analytics/actions/runs/46532226018) completed successfully. The eight PNG figures, PDF report, slide PDF and editable PPTX were verified present on `main`. Source ZIPs remain excluded.
+**Publication verification:** GitHub Actions build [final verified run](https://github.com/tpc12931/music-analytics/actions/runs/46532799792) completed successfully. The eight PNG figures, PDF report, slide PDF and editable PPTX were verified present on `main`. Source ZIPs remain excluded.
 
 ## Rebuild generated assets on GitHub
 
 The repository includes `.github/workflows/build-course-artifacts.yml`, a GitHub Actions workflow that downloads the official MusicOSet archives temporarily, verifies the publisher's MD5 checksums, then runs the student-approved scripts. It is designed to commit the eight figures, source-derived tables, LaTeX report PDF, and presentation files **without committing any raw source data**.
 
-[View build runs](https://github.com/tpc12931/music-analytics/actions/workflows/build-course-artifacts.yml). The most recent successfully verified build was [run #3](https://github.com/tpc12931/music-analytics/actions/runs/46532226018). Subsequent source edits may initiate another build; inspect its result before submission.
+[View build runs](https://github.com/tpc12931/music-analytics/actions/workflows/build-course-artifacts.yml). The most recent successfully verified build was [the final verified run](https://github.com/tpc12931/music-analytics/actions/runs/46532799792). Subsequent source edits may initiate another build; inspect its result before submission.
 
 Local reproduction (place source archives in `data/raw`):
 
@@ -39,6 +39,12 @@ python scripts/06_build_interactive.py
 ```
 
 To compile the PDF, run `cd report && pdflatex report.tex`. To rebuild the presentation, use `node slides/build_slides.js` after installing `pptxgenjs`.
+
+## Final course submission
+
+See [the verified deliverables and student-only tasks](documentation/submission_checklist.md). Core code, figures, compiled PDFs, editable slides, reproducibility results and the interactive page have been published. Your own AI-assistant postmortem, an 18–22-minute narrated camera-on recording, and final Overleaf/student interpretation review **cannot be completed on your behalf**.
+
+Rebuild everything locally from the original publisher ZIPs with `bash run_all.sh` (Python, LaTeX, Node + pptxgenjs, and optional LibreOffice required). The raw datasets remain excluded from GitHub.
 
 ## Research framing
 
