@@ -6,3 +6,9 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+node_modules/
+*.aux
+*.log
+*.out
+*.synctex.gz
