@@ -21,13 +21,19 @@ All figures are retrospective and **in sample** as required for BUAN 314. No hol
 
 | Setting | N (hits) | Historical hit correlation with prior artist chart weeks | Audio-only hit OLS R² | Audio + artist hit OLS R² | Audio-only hit recall at 0.5 | Combined hit recall at 0.5 |
 |---|---:|---:|---:|---:|---:|---:|
-| All chronologically eligible source songs, no resampling | 592,784 (1,638) | +0.112 | Not the published comparison | Not the published comparison | N/A | N/A |
+| All chronologically eligible source songs, no resampling | 592,784 (1,638) | +0.112 | 0.0059 | 0.0165 | 0% | 0% |
 | 5 non-hits per hit, matched within release year | 9,828 (1,638) | +0.559 | 0.201 | **0.383** | 25.6% | **60.2%** |
 | 5 non-hits per hit, matched to the same primary artist | 7,560 (1,260) | approximately −0.021 | 0.0467 | **0.0469** | 0% | **0%** |
 
 For the **release-year matched 5:1 comparison**, the 0.5-cutoff **accuracy** is 84.93% audio-only versus **89.81% combined** and the always-non-hit baseline is **83.33%**. The same-artist comparison includes a smaller subset of artists that had at least five distinct non-hit tracks per hit, and both model variants match the baseline.
 
 In the completely **unsampled** valid cohort, the artist-history Pearson correlation with hit is approximately **+0.112**, which is statistically nonzero for the large N but **does not reach the instructor's approximately |r|≥0.20 viability screen**. The rebalanced results do reach the correlation screen only after changing case prevalence. This is still an instructor approval issue.
+
+## Numerical Spotify popularity model in the unsampled eligible cohort
+
+Using the same 592,784 chronologically eligible song rows (no 5:1 resampling), the **audio-only** ordinary least squares model has in-sample **R²≈0.145**. Adding the two pre-release artist-chart features increases in-sample **R²≈0.294**. This is the clearest improvement that does **not** depend on artificially changing the hit/non-hit proportion. It remains retrospective because the Spotify outcome is the later collection-time snapshot.
+
+For the Billboard hit indicator on this same unsampled population, both versions classify **zero hits** at the required 0.5 cutoff; the class prevalence is only 0.276%. The unsampled correlation of prior artist-chart activity with historical hit status is **+0.112**, well below the professor's 0.20 threshold.
 
 ## Substantive conclusion
 
