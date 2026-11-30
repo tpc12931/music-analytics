@@ -61,6 +61,7 @@ jobs:
           python scripts/07_quality_and_scenarios.py
           python scripts/08_sampling_sensitivity.py
           python scripts/06_build_interactive.py
+          python scripts/09_artist_history_pilot.py
 
       - name: Build LaTeX PDF and PowerPoint
         run: |
