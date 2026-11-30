@@ -1,9 +1,9 @@
 # BUAN 314–370 | MusicOSet: Hits, Non-hits, and Chart Longevity
 
-> **Repository publication status (2026-11-18):** The standalone interactive report and research documentation have been uploaded. The analysis scripts, figures, slide files, and PDFs from the prepared local project ZIP are not all uploaded here yet. GitHub Pages must be enabled at Settings → Pages → Deploy from a branch → `main` → `/docs`. Until the remaining files are uploaded, this repository is **not a complete replication package**.
+ > **Repository publication status (2026-11-30):** The complete approved code, interactive report, eight figures, model tables, report PDF, LaTeX source, presentation PDF and PowerPoint are now published. Generated files were built in GitHub Actions from the checksum-verified original datasets, which are not committed. Remaining student-specific requirements are noted below.
 
 
-**Status: Student-approved analysis; interactive report published; generated artifact publication pending automated build verification.** This is a draft that the student must verify and interpret, not a published or approved final submission. Source data are not redistributable in this package without checking reuse permissions. No Sonora production code was modified.
+**Status: Student-approved computational analysis and GitHub publication verified; academic interpretation, instructor sampling check, personal reflection and presentation recording remain.** This is a draft that the student must verify and interpret, not a published or approved final submission. Source data are not redistributable in this package without checking reuse permissions. No Sonora production code was modified.
 
 See `documentation/proposal.md` for the current cross-sectional research proposal and `documentation/decision_sheet.md` for precise student approvals. The earlier chart-momentum-only topic is **not** the main question.
 
@@ -14,14 +14,18 @@ See `documentation/proposal.md` for the current cross-sectional research proposa
 - **Reproduce main model metrics:** `python scripts/reproduce_models.py`
 - **Reproduce eight-week longevity metrics:** `python scripts/reproduce_longevity.py`
 - **Published result audit:** `outputs/tables/validated_key_results.json`
+- **Compiled LaTeX report PDF:** [report/report.pdf](report/report.pdf)
+- **Editable slide presentation:** [slides/buan314_presentation_draft.pptx](slides/buan314_presentation_draft.pptx)
+- **Presentation PDF:** [slides/buan314_presentation_draft.pdf](slides/buan314_presentation_draft.pdf)
+- **Eight figures:** [outputs/figures/](outputs/figures/)
 
-**Publication note:** The approved Python analysis, LaTeX report source, presentation generator, reproducibility scripts, and HTML report are in this repository. GitHub Actions is configured to obtain source ZIPs temporarily, regenerate figures, and commit the PDFs/PPTX. Generated binary deliverables remain unverified until the Action succeeds. Source dataset ZIPs are deliberately excluded.
+**Publication verification:** GitHub Actions build run [#3](https://github.com/tpc12931/music-analytics/actions/runs/46532226018) completed successfully. The eight PNG figures, PDF report, slide PDF and editable PPTX were verified present on `main`. Source ZIPs remain excluded.
 
 ## Rebuild generated assets on GitHub
 
 The repository includes `.github/workflows/build-course-artifacts.yml`, a GitHub Actions workflow that downloads the official MusicOSet archives temporarily, verifies the publisher's MD5 checksums, then runs the student-approved scripts. It is designed to commit the eight figures, source-derived tables, LaTeX report PDF, and presentation files **without committing any raw source data**.
 
-[View build runs](https://github.com/tpc12931/music-analytics/actions/workflows/build-course-artifacts.yml). A configured workflow is not proof of a successful build; inspect its logs and the generated files before submission.
+[View build runs](https://github.com/tpc12931/music-analytics/actions/workflows/build-course-artifacts.yml). The most recent successfully verified build was [run #3](https://github.com/tpc12931/music-analytics/actions/runs/46532226018). Subsequent source edits may initiate another build; inspect its result before submission.
 
 Local reproduction (place source archives in `data/raw`):
 
