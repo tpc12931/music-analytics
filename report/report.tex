@@ -91,4 +91,48 @@ These data suggest distinct associations with two different success constructs: 
 Other limitations include chart selection, historical time mismatches, incomplete acoustic values concentrated in non-hits, unequal class prevalence, lack of a verified reuse license, unknown recording/measurement timestamps, and absence of causal identification. Historical chart trajectories inform longevity but cannot determine stream-count duration or streaming-platform behavior.
 \section{Reproducibility and AI assistant log}
 Run the included Python scripts against the user-provided ZIPs in the documented paths. The datasets are not bundled publicly due to uncertain licensing. The assistant was used for data parsing, audit scripts, preliminary visualizations, and the required linear modeling; the student approved inclusion/exclusion decisions on November 18, 2026, and must review the interpretation in their own words, compile this LaTeX source in Overleaf, record the presentation, and complete the AI-partner postmortem. No code or methodology has been deployed to Sonora.
+
+\section*{References}
+Silva, M.~O., Rocha, B., and Moro, M.~M. (2019). \emph{MusicOSet: An Enhanced Open Dataset for Music Data Mining}. Project overview: \url{https://marianaossilva.github.io/DSW2019/}. Expanded dataset release: \url{https://doi.org/10.5281/zenodo.4904639}. The present analysis used the published hit/non-hit labels and an additional separate weekly chart archive.
+
+\appendix
+\section{Codebook and variable timing}
+\begin{table}[H]\centering\small
+\caption{Core model and chart-history variables; see the repository documentation for the full dictionary.}
+\begin{tabularx}{\linewidth}{l l X}\toprule
+Field & Unit / type & Definition or treatment\\\midrule
+\texttt{song\_id} & Identifier & Unique published track, not a model predictor\\
+\texttt{hit} & Binary & 1 when in the publisher's Billboard hit file\\
+\texttt{popularity} & Numeric 0--100 & Spotify score measured at dataset collection, not on release day\\
+\texttt{instrumentalness} & Numeric 0--1 & Acoustic feature; dash converted to missing\\
+\texttt{loudness} & dB & Estimated acoustic loudness\\
+\texttt{energy} & Numeric 0--1 & Audio energy feature\\
+\texttt{explicit\_01} & Binary & 1 for explicit-content flag\\
+\texttt{collab\_01} & Binary & 1 when the song type is collaboration\\
+\texttt{danceability} & Numeric 0--1 & Candidate exploratory feature, not included in OLS\\
+\texttt{tempo} & Beats per minute & Candidate exploratory feature, not included in OLS\\
+\texttt{week} & Calendar date & Weekly Billboard observation; secondary dataset only\\
+\texttt{rank\_score} & Chart score & Larger value corresponds to a better weekly chart ranking\\
+\texttt{weeks\_charted\_next8} & Weeks 0--8 & Count of chart appearances following initial observed chart entry\\
+\bottomrule\end{tabularx}
+\end{table}
+Audio attributes are plausibly known when a recording is released, but this source does not independently verify the timestamp of every measurement. The class label describes eventual historical Billboard appearance; the current Spotify score cannot be used as an earlier predictor of that event.
+
+\section{Wrangling and reproducibility log}
+\begin{table}[H]\centering\small
+\caption{Approved processing operations. The original source ZIP files remain unchanged.}
+\begin{tabularx}{\linewidth}{X r X}\toprule
+Operation & Rows & Reason\\\midrule
+Read both publisher files with tab delimiter & 911,027 & Match the actual source format\\
+Retain every hit and sample five non-hits per hit; seed 314 & 71,754 & Fixed comparison subset, with class-prevalence caveat\\
+Exclude rows incomplete on outcomes or model predictors & 71,411 & Avoid substituting zero for missing acoustic features\\
+Use identical completed rows in both OLS models & 71,411 & Compare required in-sample model outputs\\
+Deduplicate weekly chart observations by highest recorded rank score & 250,379 & Resolve 13 source duplicates\\
+Select first observed chart entries in 2010--2018 cohort & 2,479 songs & Eight-week historical chart-persistence analysis\\
+\bottomrule\end{tabularx}
+\end{table}
+The GitHub repository documents checksums, individual scripts, package dependencies, and a \texttt{run\_all.sh} entry point. The 5:1 sample changes the full corpus's 1.31\% hit share to approximately 16.75\% among complete model observations; instructor acceptance of that design remains unverified.
+
+\section{AI-assistant use: student completion required}
+An AI assistant supported source discovery, data inspection, parsing, modeling, graph generation, LaTeX typesetting, GitHub publication, and reproducibility checks. The student approved analytical decisions A--F on November 18, 2026. The separate first-person assistant evaluation --- including the 15-task ratings, specific evidence, and six reflective answers --- must be completed and reviewed by the student before submission. This appendix is a factual process note, not a substitute for the required student postmortem.
 \end{document}
