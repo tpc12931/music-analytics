@@ -10,6 +10,10 @@ on:
       - "slides/build_slides.js"
       - "requirements.txt"
 
+concurrency:
+  group: buan314-course-artifacts
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -85,4 +89,9 @@ jobs:
           git add docs/index.html
           git add outputs/figures outputs/tables
           git add report/report.pdf slides/buan314_presentation_draft.pdf slides/buan314_presentation_draft.pptx
-          git diff --cached --quiet || (git commit -m "Build reproducible figures, report and presentation" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Build reproducible figures, report and presentation"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
