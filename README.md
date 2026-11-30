@@ -3,7 +3,7 @@
 > **Repository publication status (2026-11-18):** The standalone interactive report and research documentation have been uploaded. The analysis scripts, figures, slide files, and PDFs from the prepared local project ZIP are not all uploaded here yet. GitHub Pages must be enabled at Settings → Pages → Deploy from a branch → `main` → `/docs`. Until the remaining files are uploaded, this repository is **not a complete replication package**.
 
 
-**Status: Student-approved analysis, November 18, 2026; deliverables pending student interpretation, recording, and publication.** This is a draft that the student must verify and interpret, not a published or approved final submission. Source data are not redistributable in this package without checking reuse permissions. No Sonora production code was modified.
+**Status: Student-approved analysis; interactive report published; generated artifact publication pending automated build verification.** This is a draft that the student must verify and interpret, not a published or approved final submission. Source data are not redistributable in this package without checking reuse permissions. No Sonora production code was modified.
 
 See `documentation/proposal.md` for the current cross-sectional research proposal and `documentation/decision_sheet.md` for precise student approvals. The earlier chart-momentum-only topic is **not** the main question.
 
@@ -15,7 +15,26 @@ See `documentation/proposal.md` for the current cross-sectional research proposa
 - **Reproduce eight-week longevity metrics:** `python scripts/reproduce_longevity.py`
 - **Published result audit:** `outputs/tables/validated_key_results.json`
 
-**Repository is still incomplete:** the full figure set, compiled PDF, presentation and original numbered source scripts are contained in the separately supplied 33-file upload ZIP and are not yet in GitHub. This is an explicit publication gap, not a claim of full reproducibility. Do not upload publisher source archives or any Sonora files.
+**Publication note:** The approved Python analysis, LaTeX report source, presentation generator, reproducibility scripts, and HTML report are in this repository. GitHub Actions is configured to obtain source ZIPs temporarily, regenerate figures, and commit the PDFs/PPTX. Generated binary deliverables remain unverified until the Action succeeds. Source dataset ZIPs are deliberately excluded.
+
+## Rebuild generated assets on GitHub
+
+The repository includes `.github/workflows/build-course-artifacts.yml`, a GitHub Actions workflow that downloads the official MusicOSet archives temporarily, verifies the publisher's MD5 checksums, then runs the student-approved scripts. It is designed to commit the eight figures, source-derived tables, LaTeX report PDF, and presentation files **without committing any raw source data**.
+
+[View build runs](https://github.com/tpc12931/music-analytics/actions/workflows/build-course-artifacts.yml). A configured workflow is not proof of a successful build; inspect its logs and the generated files before submission.
+
+Local reproduction (place source archives in `data/raw`):
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/01_source_audit.py
+python scripts/05_provisional_analysis.py
+python scripts/07_quality_and_scenarios.py
+python scripts/08_sampling_sensitivity.py
+python scripts/06_build_interactive.py
+```
+
+To compile the PDF, run `cd report && pdflatex report.tex`. To rebuild the presentation, use `node slides/build_slides.js` after installing `pptxgenjs`.
 
 ## Research framing
 
