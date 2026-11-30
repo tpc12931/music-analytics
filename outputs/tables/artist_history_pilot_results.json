@@ -1,0 +1,334 @@
+{
+  "source": "MusicOSet expanded + original artist_chart/song_chart, Zenodo 4904639",
+  "population_rule": "2010-01-01 to 2018-12-29 source release dates; remove hits with first chart week <= release date",
+  "artist_history_rule": "Artist chart weeks in prior 1/3 years, ending 28 days before the recorded release date",
+  "number_of_hits_charted_before_or_on_recorded_release": 7653,
+  "full_valid_cohort": {
+    "n": 592784,
+    "hits": 1638,
+    "hit_share": 0.002763232475910281,
+    "unique_artists": 9360,
+    "fraction_with_prior_artist_chart": 0.22241997084941564,
+    "correlations_with_hit": {
+      "instrumentalness": -0.038783364821420856,
+      "loudness": 0.045435385760473186,
+      "artist_log_weeks_3y": 0.11212128742624572,
+      "artist_chart_active_1y": 0.09904162139869786
+    },
+    "models": {
+      "audio_only": {
+        "hit": {
+          "r2": 0.0059456071659929055,
+          "rmse": 0.05233749444511678,
+          "coefficients": {
+            "const": 0.009980845990549889,
+            "instrumentalness": -0.0024485133515201223,
+            "loudness": 0.0004979415871356001,
+            "energy": -0.0033256137128743063,
+            "explicit_01": 0.012975983227277107,
+            "collab_01": -0.004880364367229994
+          },
+          "accuracy": 0.9972367675240897,
+          "majority_baseline": 0.9972367675240897,
+          "recall": 0.0,
+          "true_positives": 0,
+          "predicted_hits": 0,
+          "outside_0_1": 0.1886218251504764
+        },
+        "popularity": {
+          "r2": 0.1450076074686969,
+          "rmse": 10.90427024846237,
+          "coefficients": {
+            "const": 10.874165695057155,
+            "instrumentalness": -4.40424178747898,
+            "loudness": 0.40646619202033524,
+            "energy": -1.2855537084271933,
+            "explicit_01": 9.43652979124706,
+            "collab_01": 5.959971433103956
+          }
+        }
+      },
+      "artist_history_only": {
+        "hit": {
+          "r2": 0.013024113408733218,
+          "rmse": 0.052150817961659456,
+          "coefficients": {
+            "const": 4.4765316059496624e-06,
+            "artist_log_weeks_3y": 0.0037588617362020738,
+            "artist_chart_active_1y": 0.005356081930751109
+          },
+          "accuracy": 0.9972367675240897,
+          "majority_baseline": 0.9972367675240897,
+          "recall": 0.0,
+          "true_positives": 0,
+          "predicted_hits": 0,
+          "outside_0_1": 0.0
+        },
+        "popularity": {
+          "r2": 0.2121600112951051,
+          "rmse": 10.467295660600664,
+          "coefficients": {
+            "const": 3.203122932468854,
+            "artist_log_weeks_3y": 3.331572437096051,
+            "artist_chart_active_1y": 5.183976122829236
+          }
+        }
+      },
+      "audio_and_artist": {
+        "hit": {
+          "r2": 0.01654838873576292,
+          "rmse": 0.05205762510403209,
+          "coefficients": {
+            "const": 0.005867141865451095,
+            "instrumentalness": -0.0011251230354539245,
+            "loudness": 0.00040097911900467605,
+            "energy": -0.0024622755666164273,
+            "explicit_01": 0.00986096750106634,
+            "collab_01": -0.006433829323921858,
+            "artist_log_weeks_3y": 0.003451041524383989,
+            "artist_chart_active_1y": 0.005093520344263883
+          },
+          "accuracy": 0.9972367675240897,
+          "majority_baseline": 0.9972367675240897,
+          "recall": 0.0,
+          "true_positives": 0,
+          "predicted_hits": 0,
+          "outside_0_1": 0.3788951793570677
+        },
+        "popularity": {
+          "r2": 0.29362049944759805,
+          "rmse": 9.911389073858617,
+          "coefficients": {
+            "const": 7.416301467843567,
+            "instrumentalness": -3.291001140497565,
+            "loudness": 0.3249591227435993,
+            "energy": -0.5610059703920831,
+            "explicit_01": 6.817114718123363,
+            "collab_01": 4.652816430469944,
+            "artist_log_weeks_3y": 2.8918513224669944,
+            "artist_chart_active_1y": 4.329647931278015
+          }
+        }
+      }
+    }
+  },
+  "release_year_matched_5to1": {
+    "n": 9828,
+    "hits": 1638,
+    "hit_share": 0.16666666666666666,
+    "unique_artists": 2553,
+    "fraction_with_prior_artist_chart": 0.3356735856735857,
+    "correlations_with_hit": {
+      "instrumentalness": -0.2794954000468299,
+      "loudness": 0.3156775737488723,
+      "artist_log_weeks_3y": 0.5586851468776844,
+      "artist_chart_active_1y": 0.5159624831731644
+    },
+    "models": {
+      "audio_only": {
+        "hit": {
+          "r2": 0.20063333409404205,
+          "rmse": 0.3332013626059987,
+          "coefficients": {
+            "const": 0.4804999179412731,
+            "instrumentalness": -0.13474080919918976,
+            "loudness": 0.02309568721453769,
+            "energy": -0.1440648835901484,
+            "explicit_01": 0.31024617977586655,
+            "collab_01": -0.18489132460683194
+          },
+          "accuracy": 0.8493080993080994,
+          "majority_baseline": 0.8333333333333334,
+          "recall": 0.2557997557997558,
+          "true_positives": 419,
+          "predicted_hits": 681,
+          "outside_0_1": 0.13288563288563288
+        },
+        "popularity": {
+          "r2": 0.27709536291035075,
+          "rmse": 19.577728478401706,
+          "coefficients": {
+            "const": 35.96955928965488,
+            "instrumentalness": -11.662651805502236,
+            "loudness": 1.5547523362729607,
+            "energy": -9.782550812710571,
+            "explicit_01": 22.267557265637443,
+            "collab_01": -3.8807304885467397
+          }
+        }
+      },
+      "artist_history_only": {
+        "hit": {
+          "r2": 0.3188367451924048,
+          "rmse": 0.30758089604552097,
+          "coefficients": {
+            "const": 0.03510339913403057,
+            "artist_log_weeks_3y": 0.09482773551838959,
+            "artist_chart_active_1y": 0.1351244410021005
+          },
+          "accuracy": 0.8823768823768824,
+          "majority_baseline": 0.8333333333333334,
+          "recall": 0.5781440781440782,
+          "true_positives": 947,
+          "predicted_hits": 1412,
+          "outside_0_1": 0.0
+        },
+        "popularity": {
+          "r2": 0.40461294437913664,
+          "rmse": 17.767302229097204,
+          "coefficients": {
+            "const": 5.8120117721631654,
+            "artist_log_weeks_3y": 6.840038811015063,
+            "artist_chart_active_1y": 8.363658519659156
+          }
+        }
+      },
+      "audio_and_artist": {
+        "hit": {
+          "r2": 0.3831206458858316,
+          "rmse": 0.29270751283732416,
+          "coefficients": {
+            "const": 0.2505029989001544,
+            "instrumentalness": -0.06368940958133149,
+            "loudness": 0.014483348464693228,
+            "energy": -0.08243006638459283,
+            "explicit_01": 0.18517614680469613,
+            "collab_01": -0.16555535091158097,
+            "artist_log_weeks_3y": 0.07669377613280992,
+            "artist_chart_active_1y": 0.11735521781960467
+          },
+          "accuracy": 0.8981481481481481,
+          "majority_baseline": 0.8333333333333334,
+          "recall": 0.6019536019536019,
+          "true_positives": 986,
+          "predicted_hits": 1335,
+          "outside_0_1": 0.20278795278795278
+        },
+        "popularity": {
+          "r2": 0.4943333002150829,
+          "rmse": 16.373969346110798,
+          "coefficients": {
+            "const": 20.40193245920916,
+            "instrumentalness": -6.905965968481075,
+            "loudness": 0.9717689410142798,
+            "energy": -5.564999421136115,
+            "explicit_01": 13.802517874689496,
+            "collab_01": -2.5549358048473767,
+            "artist_log_weeks_3y": 5.470446756153191,
+            "artist_chart_active_1y": 6.6105252373904575
+          }
+        }
+      }
+    }
+  },
+  "within_artist_matched_5to1": {
+    "n": 7560,
+    "hits": 1260,
+    "hit_share": 0.16666666666666666,
+    "unique_artists": 476,
+    "fraction_with_prior_artist_chart": 0.8125661375661376,
+    "correlations_with_hit": {
+      "instrumentalness": -0.06129278913835298,
+      "loudness": 0.09836790237329379,
+      "artist_log_weeks_3y": -0.02063673314772597,
+      "artist_chart_active_1y": -0.004636703474156299
+    },
+    "models": {
+      "audio_only": {
+        "hit": {
+          "r2": 0.04667760132794496,
+          "rmse": 0.36387619969496776,
+          "coefficients": {
+            "const": 0.3079760850905097,
+            "instrumentalness": -0.07618623248118225,
+            "loudness": 0.014320646707188975,
+            "energy": -0.048447023910021154,
+            "explicit_01": 0.09109780941799869,
+            "collab_01": -0.17122592830001304
+          },
+          "accuracy": 0.8333333333333334,
+          "majority_baseline": 0.8333333333333334,
+          "recall": 0.0,
+          "true_positives": 0,
+          "predicted_hits": 0,
+          "outside_0_1": 0.03346560846560846
+        },
+        "popularity": {
+          "r2": 0.08710186815228149,
+          "rmse": 18.31500823543514,
+          "coefficients": {
+            "const": 55.32603057835401,
+            "instrumentalness": -10.195782706885883,
+            "loudness": 1.6098758820048586,
+            "energy": -13.087985229802905,
+            "explicit_01": 8.973291230621227,
+            "collab_01": -4.252641848543376
+          }
+        }
+      },
+      "artist_history_only": {
+        "hit": {
+          "r2": 0.0006941743252982802,
+          "rmse": 0.37254862204570455,
+          "coefficients": {
+            "const": 0.1772848292893375,
+            "artist_log_weeks_3y": -0.008004330694425887,
+            "artist_chart_active_1y": 0.020088300376970722
+          },
+          "accuracy": 0.8333333333333334,
+          "majority_baseline": 0.8333333333333334,
+          "recall": 0.0,
+          "true_positives": 0,
+          "predicted_hits": 0,
+          "outside_0_1": 0.0
+        },
+        "popularity": {
+          "r2": 0.0020404101174223976,
+          "rmse": 19.14927945396585,
+          "coefficients": {
+            "const": 35.387346906805206,
+            "artist_log_weeks_3y": 0.008552689804584401,
+            "artist_chart_active_1y": 1.8596285407642015
+          }
+        }
+      },
+      "audio_and_artist": {
+        "hit": {
+          "r2": 0.04687918881077213,
+          "rmse": 0.3638377254257017,
+          "coefficients": {
+            "const": 0.3108830890396706,
+            "instrumentalness": -0.076549361050405,
+            "loudness": 0.014263582202879712,
+            "energy": -0.047503248809399344,
+            "explicit_01": 0.09007354072809579,
+            "collab_01": -0.17079845442915015,
+            "artist_log_weeks_3y": -0.004384292777034892,
+            "artist_chart_active_1y": 0.013926316592055902
+          },
+          "accuracy": 0.8333333333333334,
+          "majority_baseline": 0.8333333333333334,
+          "recall": 0.0,
+          "true_positives": 0,
+          "predicted_hits": 0,
+          "outside_0_1": 0.03492063492063492
+        },
+        "popularity": {
+          "r2": 0.09004912109897734,
+          "rmse": 18.285419720696375,
+          "coefficients": {
+            "const": 53.444419595949014,
+            "instrumentalness": -10.035543187474241,
+            "loudness": 1.6044647286707772,
+            "energy": -13.048962432882652,
+            "explicit_01": 9.195225361103006,
+            "collab_01": -4.359295403955731,
+            "artist_log_weeks_3y": 0.31040309893024143,
+            "artist_chart_active_1y": 1.1986674354647804
+          }
+        }
+      }
+    }
+  },
+  "warning": "In-sample OLS; 5:1 artificially increases hit prevalence; same-artist subgroup changes who is eligible. Do not call fitted scores calibrated population hit probabilities or validated release-day forecasts."
+}

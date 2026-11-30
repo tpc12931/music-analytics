@@ -1,7 +1,7 @@
 {
   "popularity": {
     "n": 71411,
-    "r2": 0.1683661144749813,
+    "r2": 0.1683661144749803,
     "coefficients": {
       "const": 21.89105,
       "instrumentalness": -9.29102,
@@ -14,9 +14,9 @@
       "const": 0.0,
       "instrumentalness": 0.0,
       "loudness": 0.0,
-      "energy": 0.028791482707428307,
+      "energy": 0.028791482707425535,
       "explicit_01": 0.0,
-      "collab_01": 8.852308599437349e-15
+      "collab_01": 8.852308599436651e-15
     },
     "rmse": 16.504958923496662
   },
@@ -34,10 +34,10 @@
     "pvalues": {
       "const": 1.4360918575290893e-193,
       "instrumentalness": 0.0,
-      "loudness": 2.1458505579116265e-62,
-      "energy": 0.00020177371908278454,
-      "explicit_01": 1.2661384646850662e-24,
-      "collab_01": 4.469755373739294e-24
+      "loudness": 2.1458505579126192e-62,
+      "energy": 0.0002017737190827966,
+      "explicit_01": 1.2661384646851813e-24,
+      "collab_01": 4.469755373738834e-24
     },
     "accuracy": 0.8325328030695551,
     "majority_accuracy": 0.8325328030695551,
@@ -52,7 +52,7 @@
   "weekly_secondary": {
     "n": 2479,
     "corr_debut_to_best_next8": 0.3154510743601903,
-    "corr_debut_to_top40_next8": 0.3577708130968097,
+    "corr_debut_to_top40_next8": 0.3577708130968102,
     "next8_chart_weeks_counts": {
       "0.0": 705,
       "1.0": 225,
