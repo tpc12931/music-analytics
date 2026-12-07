@@ -1,26 +1,30 @@
-# Presentation pacing storyboard (20:00 total)
+# Artist vs Song presentation timing / cues — no full scripted speech
 
-This is a planning aid, not the student's narration. The student must speak naturally, show their face, and record 18–22 minutes.
+**Target: 19 minutes 33 seconds**, comfortably inside the 18–22 minute requirement. Total 21 slides = 17 minutes 33 seconds; add an actual **2-minute live demonstration** of the published interactive website while slide 19 is on screen, showing both explorer controls changing the chart and the summary number. The student must personally deliver the presentation, have their camera visible, and discuss their authentic AI postmortem on the second-last slide.
 
-| Slide | Topic | Planned time |
-|---:|---|---:|
-| 1 | Title and decision context | 1:10 |
-| 2 | Who needs the answer | 1:05 |
-| 3 | Three linked problem statements | 1:10 |
-| 4 | Source and provenance | 1:05 |
-| 5 | Why this is not a forward-time forecast | 1:10 |
-| 6 | Student-approved sampling | 1:05 |
-| 7 | Popularity distribution | 1:05 |
-| 8 | Two-category instrumentalness comparison | 1:05 |
-| 9 | Four-variable scatter | 1:00 |
-| 10 | Correlation heatmap | 1:05 |
-| 11 | Numeric model and error | 1:15 |
-| 12 | Binary model and baseline | 1:15 |
-| 13 | Why zero true positives matter | 1:10 |
-| 14 | Chart longevity distributions | 1:10 |
-| 15 | Chart persistence interpretation | 1:05 |
-| 16 | Ethics and what not to claim | 1:05 |
-| 17 | Reproducibility and AI use | 1:00 |
-| 18 | Manager recommendations and questions | 1:00 |
+| Slide | Finding / content | Seconds | Cue words (not a narration script) |
+|---:|---|---:|---|
+| 1 | Artist versus song | 38 | Question · context · limitations |
+| 2 | Editor attention is limited | 48 | Human review · capacity · value |
+| 3 | Three statements | 53 | Describe · predict · propose |
+| 4 | Publisher sample | 58 | Original source · chronology · bias |
+| 5 | Stored dates inconsistent | 58 | 7,653 · buffer · cohort |
+| 6 | Popularity distribution | 48 | Prior chart · density · snapshots |
+| 7 | Multivariable scatter | 48 | Audio · metadata · sample |
+| 8 | Four boxplot groups | 48 | Within types · quartiles · confounding |
+| 9 | Correlation heat map | 58 | 0.451 · 0.394 · 0.112 |
+| 10 | Exposure bucket rates | 48 | Five bands · 5.2% · 76.9% |
+| 11 | Numeric R² comparison | 53 | 0.145 · 0.294 · 9.91 |
+| 12 | Actual versus fitted | 48 | Full cohort · residual variance · no forecast |
+| 13 | Residuals | 48 | Prediction errors · limitations · exposure |
+| 14 | Binary accuracy | 58 | 89.90% · 88.80% · 19.84% recall |
+| 15 | Linear probability density | 48 | 0.5 · out of bounds · caution |
+| 16 | Scenarios | 53 | New artist · returning · established |
+| 17 | Billboard sensitivity | 48 | Original label · zero hits · rubric |
+| 18 | Across versus within artist | 48 | Comparisons · matching · uncertainty |
+| 19 | Next steps + live HTML demo | 58 + 120 | Timestamps · dataset · change filters |
+| 20 | Assistant partnership and student reflection | 43 | Strong example · mistake · learning |
+| 21 | Conclude / recommendation | 43 | Human review · limits · future |
+| **Total** | | **1,173 sec** | **19:33** |
 
-**Total: 20:00**. Adjust times during practice, and explain the no-lift classification result in the student's own words.
+Slide speaker notes include three cue phrases and original source links. The camera-on video and first-person postmortem cannot be truthfully generated on the student's behalf.

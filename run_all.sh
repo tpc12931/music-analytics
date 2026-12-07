@@ -1,21 +1,20 @@
 #!/usr/bin/env bash
-# Rebuild student-approved MusicOSet outputs, without changing publisher ZIPs.
 set -euo pipefail
-cd "$(dirname "$0")"
-: "${BUAN_DATA_DIR:=$PWD/data/raw}"
-export BUAN_DATA_DIR
-python scripts/01_source_audit.py
-python scripts/02_quality_screen.py
-python scripts/05_provisional_analysis.py
-python scripts/07_quality_and_scenarios.py
-python scripts/08_sampling_sensitivity.py
-python scripts/06_build_interactive.py
-python scripts/09_artist_history_pilot.py
-(cd report && pdflatex -interaction=nonstopmode -halt-on-error report.tex)
-node slides/build_slides.js
+cd "$(dirname "${BASH_SOURCE[0]}")"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/00_get_sources.py
+python scripts/10_artist_submission.py
+python scripts/11_build_artist_report.py
+python scripts/14_eda_tables.py
+python scripts/12_build_artist_html.py
+node slides/build_artist_slides.js
+(cd report && pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null)
 if command -v libreoffice >/dev/null 2>&1; then
-  libreoffice -env:UserInstallation=file:///tmp/buan314-localoffice --headless --convert-to pdf --outdir slides slides/buan314_presentation_draft.pptx
+  rm -f slides/buan314_presentation_draft.pdf
+  libreoffice -env:UserInstallation="file:///tmp/buan314-lo-$$" --headless --convert-to pdf --outdir slides slides/buan314_presentation_draft.pptx >/dev/null
 else
-  echo "LibreOffice unavailable: export generated PPTX to PDF separately."
+  echo "NOTICE: LibreOffice unavailable; regenerate slides PDF in a converter or on GitHub Actions." >&2
 fi
-echo "Reproduction complete. These are in-sample associations, not future-hit forecasts."
+python scripts/13_package_overleaf.py
+python scripts/15_verify_submission.py
+echo "SUCCESS: New artist report, website, eight figures, slide deck, model tables, and Overleaf import ZIP built."

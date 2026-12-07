@@ -1,0 +1,8 @@
+{
+  "name": "buan314-music-analytics-artifacts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproduce BUAN 314 Artist vs Song presentation using open PptxGenJS",
+  "scripts": {"slides": "node slides/build_artist_slides.js"},
+  "dependencies": {"pptxgenjs": "4.0.0"}
+}

@@ -1,0 +1,211 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,amssymb,hyperref,xcolor,float,tabularx,longtable,array,caption,enumitem}
+\graphicspath{{../outputs/figures/}{figures/}}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\definecolor{ink}{HTML}{183146}
+\definecolor{teal}{HTML}{16708A}
+\definecolor{orange}{HTML}{D55E00}
+\definecolor{muted}{HTML}{56707F}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\SourceNote}{Source: MusicOSet v2 (Silva, Mota, and Moro), 2010--2018 release-chronology-screened cohort; \N\ songs, unless noted otherwise.}
+\newcommand{\N}{@@N@@}
+\newcommand{\NHigh}{@@N_HIGH@@}
+\newcommand{\Rate}{@@HIGH_RATE@@}
+\newcommand{\PopR}{@@POP_R@@}
+\newcommand{\HitR}{@@HIT_R@@}
+\newcommand{\NumRTwo}{@@NUM_R2@@}
+\newcommand{\NumRBase}{@@NUM_R2_BASE@@}
+\newcommand{\RMSE}{@@RMSE@@}
+\newcommand{\BinR}{@@BIN_R2@@}
+\newcommand{\BinBase}{@@BIN_R2_BASE@@}
+\newcommand{\Accuracy}{@@ACCURACY@@}
+\newcommand{\BaseAccuracy}{@@BASE_ACCURACY@@}
+\newcommand{\Recall}{@@RECALL@@}
+\newcommand{\OutRange}{@@OUT_OF_RANGE@@}
+\begin{document}
+\begin{titlepage}
+\vspace*{1.3cm}
+{\color{teal}\Large UNIVERSITY OF SAN DIEGO\par}\vspace{1.0cm}
+{\Huge\bfseries Does the Artist Matter More Than the Song?\par}\vspace{.45cm}
+{\LARGE Prior artist-chart history versus musical characteristics in the MusicOSet catalog\par}
+\vspace{.8cm}\rule{\linewidth}{.8pt}\vspace{.6cm}
+{\large BUAN 314--370 Final Project Draft\par}
+{\large Student: Thomas Coward\par}
+{\large December 7, 2026\par}
+\vspace{1.3cm}
+\textbf{Project repository:} \url{https://github.com/tpc12931/music-analytics}\par
+\textbf{Interactive report:} \url{https://tpc12931.github.io/music-analytics/}\par
+\textbf{Presentation recording:} \emph{Student recording not yet available}\par
+\vfill
+\textcolor{muted}{Research analysis and report layout prepared computationally; the student must review and author their own interpretation and AI-assistant postmortem. Dataset source and analytical limitations are disclosed.}
+\end{titlepage}
+\pagenumbering{arabic}
+\section*{Executive summary}
+A music-discovery editor has limited attention for new releases. Would the musical qualities of a track or its artist's established chart history be more informative about later popularity? We analyzed \N\ songs from the MusicOSet expanded catalog released during 2010--2018 after screening potentially inconsistent historical release dates. Artist history was measured from weekly Billboard-derived records ending at least 28 days before each recorded release. The outcomes are Spotify's later collected popularity score (0--100) and whether that score is at least 20, an exploratory threshold covering approximately \Rate\% of this cohort.
+
+Artist chart history correlates with the numeric score at $r=\PopR$ and with the binary threshold at $r=\HitR$. Adding artist-history features to an audio-only linear regression raises in-sample popularity $R^2$ from \NumRBase\ to \NumRTwo\; RMSE is \RMSE\ score points. The ordinary linear probability model achieves \Accuracy\% classification accuracy versus a \BaseAccuracy\% always-below-threshold baseline, with \Recall\% recall. These are not validated forecasts: both results were assessed on the fitting rows, the binary outcome is derived from the numeric outcome, and scores reflect the later collection snapshot. Prior chart activity appears most informative for comparisons \emph{across artists}, not for identifying which song by one artist will succeed. A human editor should treat artist history as context for review, not an automated selection rule.
+
+\section{Business question and decision}
+\textbf{Decision-maker.} A hypothetical music-discovery editorial lead deciding which new releases deserve scarce human-review or spotlight slots. The analysis supports exploration rather than allocation without follow-up validation.
+
+\textbf{Descriptive problem statement.} For songs in the MusicOSet expanded catalog with recorded releases in 2010--2018, how do Spotify's later popularity scores and historical Billboard appearances vary by pre-release artist-chart activity, song audio attributes, collaboration type, and explicit-content designation? The unit is one song. Comparing these measures can clarify which signals an editor should investigate further.
+
+\textbf{Predictive problem statement.} At the song's recorded release date, estimate (a) its eventual Spotify popularity snapshot score in points, and (b) whether that same snapshot reaches at least 20 (yes/no), using acoustic and release metadata and the artist's already observed chart activity. Fit ordinary least squares to both targets, applying the professor's linear-probability approach to the binary outcome; evaluate on the same processed rows as fitted. The second target is a thresholded form of the first, so it is \emph{not} independent validation of success.
+
+\textbf{Prescriptive problem statement (proposal only).} An editorial lead would allocate a fixed weekly capacity of review slots among candidate releases, seeking discovery usefulness while maintaining a minimum breadth of artist backgrounds and release types. The choice is which songs to review, the proposed objective is to maximize useful human discoveries, and constraints include finite staff time and a diversity/breadth requirement. Reliable prospective performance data would be required before building an allocation model.
+
+\section{Data source, viability, and scope}
+The primary archive is the expanded MusicOSet v2 dataset published by Silva, Mota, and Moro and deposited at Zenodo, record \href{https://doi.org/10.5281/zenodo.4904639}{4904639}. It contains 11,959 historic Hot 100 hits and 899,068 non-hit tracks (911,027 unique songs). Its non-hit group consists of songs by artists who have charted; it is \emph{not} a census of all released music. A second original archive supplies weekly artist-chart history and original song chart dates. Both input ZIPs have been checked against publisher MD5 hashes. Academic use is documented, but raw redistribution rights have not been separately certified; these archives remain outside the public repository.
+
+The analysis uses \N\ complete, chronology-screened songs, including 1,638 publisher-labeled Billboard hits. There are far more than 500 rows; the models use five audio/metadata features (three continuous and two binary) plus two historical artist indicators. The correlation screen passes for both \emph{revised Spotify targets} ($r=\PopR$ and $r=\HitR$ with prior three-year chart activity), without case-control rebalancing. However, the original Hot 100 hit label has $r\approx0.112$ with that feature in this cohort, below the course's approximate $|r|\geq0.20$ screen. We therefore retain Billboard hit status as a \emph{descriptive diagnostic}, not as the final binary target.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Measure & Type & Meaning and temporal caveat \\\midrule
+Spotify popularity & Numeric (0--100) & Score captured after release; not real-time initial streams \\
+Popularity $\geq20$ & Binary (0/1) & Exploratory threshold on the same later Spotify snapshot \\
+Historical Hot 100 entry & Binary (0/1) & Source label, retained only as a descriptive diagnostic \\
+Instrumentalness & Numeric (0--1) & Song acoustic feature available in published metadata \\
+Loudness & Numeric (dB) & Track-level acoustic loudness \\
+Energy & Numeric (0--1) & Song's acoustic energy measure \\
+Explicit & Binary (0/1) & Explicit-content label at release \\
+Collaboration & Binary (0/1) & Collaboration rather than solo metadata \\
+Prior artist chart weeks & Numeric, log-transformed & Log(1 + unique weekly artist-chart appearances in previous 3 years) \\
+Artist charted last year & Binary (0/1) & Any weekly artist chart record in previous year \\\bottomrule
+\end{tabularx}
+\caption{Key modeled and descriptive fields. The pre-release history features are cut off 28 days before each stored release date.}\end{table}
+
+\section{Preparing and checking the data}
+The publisher's literal dash placeholders in numeric fields are parsed as missing, never converted to zero. The first credited Spotify artist ID is used as the primary-artist approximation. For each dated song, a three-year count of distinct historical artist-chart weeks and a prior-year yes/no flag are constructed from the weekly source. The lookback ends \emph{28 days before} the recorded release, to reduce contamination from launch-week activity.
+
+An important timing problem affected the source: 7,653 publisher-labeled hits had an original song-chart week \emph{on or before} the recorded release date. A stored date can refer to a later album edition or catalog reissue. Counting past artist chart activity relative to such a date could accidentally include the target song's own popularity. We therefore restrict this pilot to dates from January 1, 2010 through December 29, 2018, and exclude labeled hits that first charted on or before their recorded release. This is a selected subpopulation, not a random sample of the music market.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Audited row accounting & Songs \\\midrule
+Published expanded tracks & 911,027 \\
+In 2010--2018 window and chronology eligible & 596,390 \\
+Missing required input(s) or artist identification & 3,606 \\
+\textbf{Final model rows, identical for both outcomes} & \textbf{\N} \\
+Later Spotify score at least 20 & \NHigh\\
+Historically labeled Billboard hits (descriptive only) & 1,638 \\\bottomrule
+\end{tabular}
+\caption{Row accounting from unchanged publisher inputs. Source ZIPs are checksum-verified; exclusions are coded in the numbered analysis script.}\end{table}
+
+The operational release date is an approximation, not documented song-first-release verification. Artist chart history covers historical activity in the source, not verified marketing spend, followers, reach, or causal demand. No future Spotify popularity value enters the predictors. All analyses described below are retrospective and in sample, as directed for the course; no train/test split and no alternative machine-learning method have been used.
+
+\section{Exploratory findings}
+\subsection{What does previous artist recognition change?}
+Figure~\ref{fig:dist} compares later Spotify score distributions for artists with and without weekly chart activity in the prior year. The division is historical, not experimental. An editor can use it to understand disparities in observed popularity, not to infer that chart activity itself causes popularity.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.34\textheight,keepaspectratio]{11_artist_popularity_distribution.png}
+\caption{Previously charting artists have higher later popularity. \SourceNote}\label{fig:dist}\end{figure}
+
+Figure~\ref{fig:scatter} adds explicitness and collaboration to a scatter sample. The horizontal variable is $\ln(1+\text{previous three-year artist chart weeks})$, so a constant horizontal step represents a multiplicative, not additive, change in the number of prior weeks. The sample is drawn deterministically and does not replace the full-data model.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.33\textheight,keepaspectratio]{12_artist_history_scatter.png}
+\caption{Artist history relates to later popularity across song categories. MusicOSet v2, deterministic 2,200-song display sample of \N\ modeled tracks.}\label{fig:scatter}\end{figure}
+
+\subsection{Do group-level patterns persist within song types?}
+Figure~\ref{fig:box} compares the popularity distributions for solo and collaborative tracks, stratified by whether the artist was charting recently. The quartiles and 5th/95th-percentile whiskers are calculated using the full processed sample rather than the 2,200-song scatter subset. Differences cannot be attributed solely to artist recognition: release schedules, commercial exposure, genre, and the selection of artists into this historical source are uncontrolled.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.35\textheight,keepaspectratio]{13_popularity_by_artist_and_collab.png}
+\caption{Prior chart activity separates popularity even within collaboration groups. \SourceNote}\label{fig:box}\end{figure}
+
+\subsection{Does the original correlation screen support both outcomes?}
+The complete-data Pearson matrix in Figure~\ref{fig:corr} contains the numeric Spotify target, the derived 0/1 target, the original Billboard label as a descriptive diagnostic, and all seven predictors. The prior artist history has $r=\PopR$ with Spotify popularity and $r=\HitR$ with the popularity $\geq20$ indicator, both exceeding the professor's approximate 0.20 viability screen. With $\N$ rows, the familiar rough statistical-significance threshold $2/\sqrt{n}$ is very small: statistical significance is not the same as practical usefulness. The original Billboard label fails the 0.20 correlation screen on the unsampled cohort.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.43\textheight,keepaspectratio]{14_artist_correlation_heatmap.png}
+\caption{Pearson correlation matrix: observational, descriptive associations. \SourceNote}\label{fig:corr}\end{figure}
+
+\subsection{How do rates change across levels of prior chart exposure?}
+To avoid treating a single correlation as a complete explanation, Figure~\ref{fig:bucket} groups songs by counts of previously charting artist weeks. In the zero-prior-week group, approximately 5.2\% of tracks exceed the score-20 threshold; among the 105+-week group, about 76.9\% do. These are raw associations across very different artist populations, with no causal interpretation or out-of-sample validation.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.34\textheight,keepaspectratio]{18_artist_history_bucket_rates.png}
+\caption{Higher levels of prior artist chart activity correspond to greater later popularity. \SourceNote}\label{fig:bucket}\end{figure}
+
+\section{Predictive model one: numeric popularity}
+Both required models use the \emph{same} \N\ processed rows and the same seven predictors. Let $I$ represent instrumentalness (0--1), $L$ loudness (dB), $E$ energy (0--1), $X$ explicit status (1=yes), $C$ collaboration status (1=yes), $H=\ln(1+\text{prior three-year chart weeks})$, and $R$ recent artist chart activity (1=yes). The fitted ordinary least-squares equation, with the later popularity score in points, is:
+\[\widehat{\mathrm{Popularity}}=@@NUM_EQ@@\]
+
+Holding the remaining inputs fixed, a one-unit increase in instrumentalness is associated with @@SLOPE_I_NUM@@ popularity points; one additional dB of loudness is associated with @@SLOPE_L_NUM@@ points; a full-unit increase in energy is associated with @@SLOPE_E_NUM@@ points. Explicit content is associated with @@SLOPE_X_NUM@@ points relative to not explicit; collaboration with @@SLOPE_C_NUM@@ points relative to solo tracks. A unit increase in $H$ is associated with @@SLOPE_H_NUM@@ points, while recorded activity in the preceding year is associated with @@SLOPE_R_NUM@@ additional points, holding $H$ fixed. These are partial associations, not interventions; the natural variation of instrumentalness and energy is mostly smaller than one full unit.
+
+The fitted $R^2$ is \NumRTwo\ (versus \NumRBase\ for the nested audio-only model), and RMSE is \RMSE\ score points. Adding predictors cannot lower an ordinary in-sample OLS $R^2$, so the gain is descriptive fit improvement, not proof of out-of-sample superiority. Figure~\ref{fig:fit} shows the actual-versus-fitted distribution; Figure~\ref{fig:residual} makes the remaining error visible.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.31\textheight,keepaspectratio]{15_artist_popularity_actual_vs_fitted.png}
+\caption{Observed versus in-sample fitted Spotify popularity. \SourceNote}\label{fig:fit}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.30\textheight,keepaspectratio]{16_artist_popularity_residuals.png}
+\caption{Residual = observed minus in-sample fitted score, in popularity points. \SourceNote}\label{fig:residual}\end{figure}
+
+\section{Predictive model two: above-threshold popularity}
+The binary outcome equals one if the same later-collected Spotify popularity score is at least 20, and zero otherwise. This threshold is \emph{exploratory} and approximately corresponds to the top 11.2\% of the chronology-screened study cohort. We tested thresholds from 20 to 50 and disclose sensitivity results; our choice was not pre-registered. Because the binary target is constructed from numeric popularity, the two assignments test complementary interpretations of the same data rather than two independent market outcomes.
+
+The linear probability model, fitted by ordinary least squares as required, is:
+\[\widehat{P}(\mathrm{Popularity}\geq20)=@@BIN_EQ@@\]
+
+In percentage-point terms, a one-unit increase in instrumentalness is associated with @@SLOPE_I_BIN@@ points, a 1-dB increase in loudness with @@SLOPE_L_BIN@@, and a full-unit change in energy with @@SLOPE_E_BIN@@. Explicit designation corresponds to @@SLOPE_X_BIN@@ percentage points, and collaboration to @@SLOPE_C_BIN@@. Each unit increase in $H$ corresponds to @@SLOPE_H_BIN@@ percentage points, while prior-year chart activity corresponds to @@SLOPE_R_BIN@@ percentage points holding $H$ fixed. These are conditional fitted-value changes, not causal probabilities.
+
+The in-sample $R^2$ is \BinR{} (audio-only baseline \BinBase{}). At a fixed 0.5 cutoff, \Accuracy\% of records are classified correctly versus \BaseAccuracy\% for always predicting below the threshold. The model identifies only \Recall\% of actual above-threshold songs, so high accuracy still conceals many misses. Figure~\ref{fig:binary} shows the fitted linear-probability distribution for each true class.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Predicted at 0.5 & Actual below 20 & Actual at least 20 \\\midrule
+Below 20 & @@TN@@ & @@FN@@ \\
+At least 20 & @@FP@@ & @@TP@@ \\\bottomrule
+\end{tabular}
+\caption{In-sample linear probability model confusion matrix for \N\ observations.}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth,height=.33\textheight,keepaspectratio]{17_artist_popular20_probability_distribution.png}
+\caption{Linear probability fitted values split by actual later threshold status. \SourceNote}\label{fig:binary}\end{figure}
+
+Linear probability fitted values need not lie within $[0,1]$: \OutRange\% fall outside the interval in the revised model (88,322 negative predictions, none above one). These should \emph{not} be silently clipped. This is a central model limitation and a natural topic for later BUAN 381 work.
+
+\section{Three realistic editorial scenarios}
+The following illustrative releases hold typical acoustic inputs near the sample median and change observable artist history and two categorical labels. Each scenario is within documented feature ranges. Fitted binary scores are mathematical outputs of a linear probability model and should not be interpreted as calibrated chances for any real new song.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Hypothetical case & Prior 3-year weeks & Fitted popularity & Linear probability of score $\geq20$ \\\midrule
+New artist, ordinary solo track & 0 & @@CASE1_POP@@ & @@CASE1_BIN@@ \\
+Returning artist, non-explicit collaboration & 12 & @@CASE2_POP@@ & @@CASE2_BIN@@ \\
+Established artist, explicit solo track & 100 & @@CASE3_POP@@ & @@CASE3_BIN@@ \\\bottomrule
+\end{tabularx}
+\caption{In-sample illustrative model predictions from the same seven-predictor design; not validated market probabilities.}\end{table}
+
+In each row, the analyst could ask what additional evidence would justify allocating a scarce review slot: genuine early listener engagement, marketing exposure, genre/playlist context, and audience response. The present archive has no trustworthy release-time histories for these factors, so the table cannot be turned into an automated rule.
+
+\section{Interpretation, limitations, and next steps}
+\textbf{Descriptive answer.} In this specific historical catalog and chronology-screened cohort, artist-chart history has stronger raw associations with later Spotify popularity than the individual acoustic variables we tested. The within-artist sensitivity pilot showed little added ability to distinguish hits from non-hits \emph{by the same artist}, so the strongest explanatory distinction is between different artists, not selecting the best track within an established catalog.
+
+\textbf{What the two models add.} The nested audio-only benchmark helps quantify how much additional \emph{in-sample} variation is explained after incorporating past chart activity. The binary specification shows the cost of applying the mandated 0.5 decision cutoff: even a large dataset and a significant correlation can leave many high-popularity songs unidentified. Neither model has a held-out accuracy claim.
+
+\textbf{What not to conclude.} These results are not causal; established artists have different exposure, promotional budgets, fan bases, catalog histories, and eligibility to enter the publisher's dataset. The original non-hits came from artists with at least one hit. Chart dates were sometimes inconsistent with stored release dates, and chronology screening excludes many tracks nonrandomly. Artist IDs are approximated by the first credited ID. Spotify scores were collected after the historical release, and the two modeled targets describe the \emph{same} score at different resolutions. We explored possible thresholds after seeing data; conclusions should be checked over threshold values and with a prospective design. Source license should be clarified before republishing original raw data.
+
+\textbf{Recommendation and follow-up.} An editor can include documented artist-chart history as \emph{one feature in a manual review queue}, never as a sole gate. Before any prescriptive optimization, obtain true timestamped first-release records, promotional exposure, playlist placements, real early listener metrics, and explicit review-outcome definitions. In BUAN 381, use a time-forward test, recalibration, and appropriate binary methods; then compare against majority and artist-history baselines. Only after that should the proposed constrained review-slot allocation be tested.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{musicoset} Silva, M. O., Mota, E., and Moro, M. M. (2019). \emph{MusicOSet: An Enhanced Open Dataset for Music Data Mining}. MusicOSet v2 source archive, Zenodo. \url{https://doi.org/10.5281/zenodo.4904639}.
+\bibitem{expanded} MusicOSet project. \emph{Expanded dataset and update notes}. \url{https://marianaossilva.github.io/DSW2019/updates.html}.
+\bibitem{course} University of San Diego. \emph{BUAN 314--370 Project Instructions}, Parts 1--13, instructor-provided course document.
+\end{thebibliography}
+\appendix
+\section{Codebook (summary)}
+\small
+\begin{longtable}{@{}p{.22\linewidth}p{.12\linewidth}p{.58\linewidth}@{}}\toprule
+Column & Type & Definition and source \\\midrule\endhead
+song\_id & Category & Spotify track ID in expanded source; one row per unique song \\
+id\_artists & Category & Publisher artist-ID list; first credited Spotify ID extracted as an approximation \\
+release\_date & Date & Recorded source release date, not necessarily first-release date \\
+popularity & Numeric & Later Spotify popularity snapshot score, 0--100, numeric OLS outcome \\
+popular20 & Binary & 1 if popularity score $\geq20$, else 0; thresholded same-score outcome \\
+hit & Binary & Publisher historic Billboard Hot 100 hit vs non-hit label; descriptive only \\
+instrumentalness & Numeric & Audio feature, 0--1 \\
+loudness & Numeric & Song loudness, decibels \\
+energy & Numeric & Audio energy, 0--1 \\
+explicit\_01 & Binary & 1 for explicit-track metadata \\
+collab\_01 & Binary & 1 for collaboration song type \\
+artist\_weeks\_prior\_3y & Count & Unique weekly artist-chart appearances in prior 1095 days, 28-day pre-release buffer \\
+artist\_log\_weeks\_3y & Numeric & Natural logarithm of 1 + preceding count \\
+artist\_chart\_active\_1y & Binary & 1 if any weekly artist-chart record within preceding year ending 28 days before release \\
+first\_chart\_week & Date & Earliest original chart week for song ID, used exclusively for chronology checks \\\bottomrule
+\end{longtable}
+\normalsize
+\section{Wrangling decisions and reproducibility}
+The original archives' publisher MD5 values are recorded in \texttt{documentation/data\_provenance.md}. The complete computational accounting and model formulas are in \texttt{scripts/10\_artist\_submission.py}, and regenerated numerical statistics in \texttt{outputs/tables/artist\_submission\_results.json}. The \texttt{run\_all.sh} master entrypoint downloads or verifies source inputs, regenerates figures and HTML, and compiles PDF/slides when dependencies are installed. Source ZIPs are never committed publicly. The prior five-to-one synthetic hit prevalence is removed from the primary analysis; original 5:1 models are retained only as historical sensitivity documentation.
+\section{AI-assistant use statement}
+AI assistance helped identify data-source issues, draft and debug Python code, generate initial figure prototypes, and arrange the report and slides. The critical checks included source counts, potential release-date look-ahead, the original binary model's zero true positives, and the difference between the professor's approximate $|r|\geq0.20$ effect screen and statistical significance $2/\sqrt{n}$. Final judgments about model usefulness, course compliance, academic claims, and the required personal 15-task/six-answer postmortem belong to the student. \textbf{The first-person postmortem is deliberately not fabricated here and must be completed by the student.}
+\end{document}

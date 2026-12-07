@@ -1,14 +1,13 @@
-# Data archives are obtained separately from their original publisher.
-data/
-*.zip
 __pycache__/
-.pytest_cache/
-.DS_Store
+*.pyc
 .env
-.env.*
-
-node_modules/
-*.aux
-*.log
-*.out
-*.synctex.gz
+.DS_Store
+/data/raw/
+*.zip
+report/*.aux
+report/*.log
+report/*.out
+slides/buan314_presentation_draft/
+report/rendered/
+# The source-only Overleaf import archive is a generated deliverable, not raw data.
+!report/BUAN314_Artist_vs_Song_Overleaf.zip

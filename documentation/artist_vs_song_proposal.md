@@ -1,38 +1,19 @@
-# BUAN 314 — Proposed revised problem statements (Artist vs. Song)
+# BUAN 314 approved research *direction* — revised research statements
 
-**Topic selected by student on November 30, 2026.** This is a research framing draft for student review, not proof of instructor approval or a replacement for the submitted report.
+**Topic selected by student in prior conversation:** artist recognition versus song musical characteristics. **Analytical design refreshed December 7, 2026** to remove artificial historical-hit class balancing from the official cohort, after verifying that the unsampled Billboard outcome did not meet the instructor's approximate 0.20 correlation screen. The **new binary outcome** is an exploratory Spotify score threshold (>=20), mechanically derived from the numeric popularity outcome. Student and professor should verify this trade-off is academically acceptable.
 
-## Central research question
+**Central question:** Does an artist's established Billboard-derived chart history add more information about a song's *later Spotify popularity snapshot* than acoustic traits and release metadata alone?
 
-**Does an artist's established chart history explain a song's later popularity more strongly than the song's measurable musical characteristics?**
+### Descriptive statement
 
-The distinction is between information a music-discovery team could have had **before release** and an outcome measured **afterward**. The project is retrospective, not a validated live forecasting system.
+A music-platform discovery editor needs to understand how recorded 2010–2018 songs with different amounts of already-known artist chart exposure differ in *later* Spotify popularity, older Billboard hit status, solo/collaboration, explicit designation, instrumentalness, energy, and loudness. The unit is a single source song, and the value is better context for deciding which unfamiliar releases deserve a human review.
 
-### Descriptive problem statement
+### Predictive statement (two course OLS outcomes)
 
-A music-platform discovery editor needs to understand how historically successful artists differ from less-established artists in the later Spotify popularity and Billboard Hot 100 appearance of their recorded songs. The unit is one song, the primary population is the MusicOSet expanded catalog, and the intended comparison is between intrinsic acoustic traits (instrumentalness, energy, loudness, explicit label, collaboration status) and artist-level *prior* chart appearances. The purpose is to distinguish artist recognition from song attributes when deciding what information merits investigation.
+At a recorded song release date, estimate a later Spotify popularity score from 0 to 100 and a binary indicator that the same score will reach 20 or above, using pre-release plausible song characteristics and lagged artist-chart history. Both models must be standard ordinary least squares on the same fully screened source rows, not logistic regression, and be assessed *in-sample*, per course directions. The binary outcome is a post hoc, thresholded form of the numeric outcome, so it should not be described as a second independent measure of commercial hit success or as Billboard entry.
 
-### Predictive problem statement: two required OLS outcomes
+### Prescriptive statement (proposal only)
 
-1. **Numeric outcome:** Explain a song's later 0–100 Spotify popularity score using a single OLS regression containing both artist-history and audio/metadata predictors. Judge R² and RMSE in-sample on the completed analysis rows. The score is a later snapshot, not a release-week label.
-2. **Binary outcome:** Explain whether the publisher historically labeled a song as a Billboard Hot 100 hit (1) or non-hit (0) using a linear-probability OLS model with the same predictors, on the same processed sample. Report R², 0.5 confusion matrix, accuracy vs majority baseline, and fitted values outside [0,1].
+Given a fixed number of weekly discovery-editor listening slots, a lead might assign those slots to incoming tracks to maximize expected useful discoveries while keeping time and diversity constraints. This is a proposed business decision, not a claim that current retrospectively fitted scores can be deployed for automated promotion or Sonora song investments.
 
-Historical artist predictors are computed from original MusicOSet `artist_chart.csv` dated activity (weekly Billboard-derived artist summaries). To avoid including chart activity produced by the song itself, features stop at least **28 days before the recorded song release date**. Never use the publisher's 2019 artist-popularity or followers snapshot to predict a song released earlier.
-
-### Prescriptive problem statement (no optimization implemented)
-
-A discovery editorial lead could allocate a fixed number of weekly review slots to new releases, balancing the evidence from artist history, audible song characteristics, and diversity/discovery objectives. The decision is which candidates to inspect personally, not which songs to trade on or automatically promote. The objective is useful human review under editorial capacity and representation constraints. Implementing a policy requires genuine prospective evaluation that this archive cannot provide.
-
-## Audit-based restrictions and caveats
-
-- **Full corpus vs cleaned cohort:** Among 11,957 chart-labeled hits with an original chart date, 7,653 first appeared on the chart on/before their source release date. Using recorded `release_date` blindly would cause temporal leakage. Therefore a chronology-safe *pilot* studies releases 2010–2018 and excludes source hit tracks with first chart date on/before source release date.
-- **Sample prevalence:** 592,784 eligible songs contain only 1,638 hits (0.276%). In this cohort, pre-release artist activity correlates with hit status at only +0.112, **below the instructor's approximate 0.20 viability requirement**. A separately disclosed year-matched 5:1 analytical sample yields 9,828 songs (16.67% hits); it cannot be called a natural hit prevalence or a calibrated real-world success probability.
-- **Comparisons:** The pilot's audio-only and artist-only variants document baseline/sensitivity; they are not alternative algorithms or a train/test selection procedure. The official assignment can retain exactly two required combined OLS models once the dataset design is approved.
-- **Result:** On the selected year-matched 5:1 pilot, R² for the hit label rises from 0.201 for audio alone to 0.383 with artist history; 0.5-threshold recall rises from 25.6% to 60.2%. **Within the same artist, the effect vanishes**; artist history differentiates *across artists*, not reliably *which of that artist's tracks will chart*.
-- **Instructor confirmation needed:** Course treatment of 5:1 case-control sampling to satisfy the correlation requirement and the inclusion rule around historical album/reissue dates. Do not finalize the pivot under an assumption that these are automatically compliant.
-
-## Evidence and replication
-
-- [Reproduction script](../scripts/09_artist_history_pilot.py) (run `python scripts/09_artist_history_pilot.py` after placing original source ZIPs under `data/raw`)
-- [Pilot methods and numerical comparisons](artist_vs_song_pilot.md)
-- MusicOSet: https://doi.org/10.5281/zenodo.4904639 ; archive methodology: https://marianaossilva.github.io/DSW2019/ ; expanded nonhits definition: https://marianaossilva.github.io/DSW2019/updates.html
+**Method note:** 592,784 source songs survive the 2010–2018 date/chronology screen and seven-predictor completeness filter. Artist history is counted at least 28 days before recorded release. Later Spotify artist popularity and follower snapshots are excluded to prevent evident leakage. See [detailed results](artist_submission_method.md), [row-accounting](wrangling_log.md), and [latest submission checklist](submission_checklist.md).

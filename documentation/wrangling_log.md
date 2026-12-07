@@ -1,13 +1,17 @@
-# Student-approved data-processing and row-accounting log — November 18, 2026
+# Wrangling decision log — revised Artist vs Song cohort
 
-| Proposed step | Rows before → after | Implementation | Why and what it changes | Student approval |
-|---|---:|---|---|---|
-| Preserve user-uploaded source ZIPs, read expanded `.csv` contents with tab separator | 911,027 → 911,027 | `05_provisional_analysis.py` reads from archive | Publisher CSV extension is misleading; parsing preserves all columns | Approved 2026-11-18 |
-| Retain every published hit; sample 5 nonhits per hit with seed 314 | 911,027 → 71,754 | `RandomState(314).choice` | Meets approximate course binary correlation criterion but inflates hit prevalence to 16.7%; results not population predictions | **Approved 2026-11-18** |
-| Parse literal `-` for numeric model predictors to missing | 71,754 → 71,754 | `pd.to_numeric(errors='coerce')` | Dashes are not true zero audio values | **Approved 2026-11-18** |
-| Drop only missing predictor rows for both required models | 71,754 → 71,411 | `dropna(subset=model_cols + outcomes)` | 343 sampled rows omitted; all non-hits; report selection bias | **Approved 2026-11-18** |
-| Encode explicit / solo-versus-collaboration binary flags | 71,411 → 71,411 | Mapping flags | Supplies categorical predictors under OLS | **Approved 2026-11-18** |
-| Separate chart dataset; resolve duplicate song–week by highest score | 250,392 weekly rows → unique weekly pairs | Sort / drop duplicates | Preliminary tie policy; source has 13 duplicate song–week records | **Approved 2026-11-18** |
-| Study first observed chart entries 2010–Oct 2018 | 20,402 charted songs → 2,479 songs | Window filter and eight subsequent weeks | Protects eight-week lookahead but may include right-censoring not visible in source | **Approved 2026-11-18** |
+| Step | Input rows | Output rows | Justification |
+|---|---:|---:|---|
+| Read unchanged `hits_dataset.csv` | 11,959 | 11,959 | Publisher's historically labeled Hot 100 hits |
+| Read unchanged `nonhits_dataset.csv` | 899,068 | 899,068 | Nonhits by artists from publisher's chart-associated artist pool |
+| Combine without resampling | 911,027 | 911,027 | Keep original source prevalence, do not use previously approved 5:1 case-control sample in new main model |
+| Parse numerical dashes as NA, identify primary artist ID, and parse dates | 911,027 | 911,027 | Do not invent zeros, use first credited Spotify artist ID as an approximation |
+| Retain songs with recorded dates in 2010–2018 and, for publisher hits, original chart week later than recorded release | 911,027 | 596,390 | Limit historical availability and protect chronology. Note 7,653 labeled hits full-source charted on/before stored release date; date screening is not random |
+| Remove rows incomplete in popularity or one of 7 model predictors, or without a primary artist ID | 596,390 | **592,784** | Two OLS models must use identical clean rows; 3,606 rows excluded |
+| Define 3y log chart history, 1y chart flag | 592,784 | 592,784 | Read only weekly artist records at least 28 days before recorded release; no later Spotify artist metrics |
+| Define thresholded binary target `popular20` | 592,784 | 592,784 | 66,399 songs have later Spotify score >=20 (11.201%); threshold chosen after initial exploration |
+| Fit two required OLS models and five-term audio-only comparison | 592,784 | 592,784 | Both official models same population and predictor set; no holdout per course instructions |
 
-This log documents transformations applied to the processed analysis data, not edits to the original source ZIPs. Student approval of decisions A–F was recorded on November 18, 2026 in `approval_record.md` and `decision_sheet.md`. The instructor has not yet confirmed acceptance of the 5:1 correlation-screening approach; academic interpretation and validation remain subject to student review.
+**Primary analyses:** `scripts/10_artist_submission.py`, `outputs/tables/artist_submission_results.json`, `outputs/tables/artist_visual_data.json`. No original publisher ZIPs are modified. Charts 11–18 represent full data except Figure 12's fixed-seed display sample of 2,200 records.
+
+**Original project legacy:** Older 5:1 reports and scripts remain in version history for sensitivity and process audit. Their 71,411 modeling rows, 83.25% accuracy and zero predicted Billboard hits do not describe the revised primary cohort and must never be mixed into the new final report.

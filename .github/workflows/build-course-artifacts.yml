@@ -1,102 +1,58 @@
-name: Build course figures, report and slides
-
+name: Rebuild Artist vs Song report, figures, HTML and slides
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - ".github/workflows/build-course-artifacts.yml"
-      - "scripts/**"
-      - "report/report.tex"
-      - "slides/build_slides.js"
-      - "requirements.txt"
-
-concurrency:
-  group: buan314-course-artifacts
-  cancel-in-progress: true
-
+      - 'scripts/**'
+      - 'report/artist_report_template.tex'
+      - 'docs/artist_template.html'
+      - 'slides/build_artist_slides.js'
+      - 'requirements.txt'
+      - 'package.json'
+      - 'run_all.sh'
+      - '.github/workflows/build-course-artifacts.yml'
 permissions:
   contents: write
-
+concurrency:
+  group: buan314-artist-artifacts
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     env:
-      OPENBLAS_NUM_THREADS: "1"
-      OMP_NUM_THREADS: "1"
-      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-
+          python-version: '3.13'
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-
-      - name: Install reproducible Python and slide dependencies
+          node-version: '22'
+      - name: Install exact analysis and slide dependencies
         run: |
+          python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-          npm install --no-save pptxgenjs
-
-      - name: Fetch original publisher datasets only into ignored local working directory
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p data/raw
-          curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
-            "https://zenodo.org/records/4904639/files/additional.zip?download=1" \
-            --output data/raw/additional.zip
-          curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
-            "https://zenodo.org/records/4904639/files/musicoset_popularity.zip?download=1" \
-            --output data/raw/musicoset_popularity.zip
-          echo "88626a90c7f4bdf0cfdb6c39a2c2fd31  data/raw/additional.zip" | md5sum --check
-          echo "f14c16252f1cb3af49f5f8fad56deaaa  data/raw/musicoset_popularity.zip" | md5sum --check
-
-      - name: Rebuild approved models, figures, scenarios, and interactive report
-        env:
-          BUAN_DATA_DIR: data/raw
-        run: |
-          python scripts/05_provisional_analysis.py
-          python scripts/07_quality_and_scenarios.py
-          python scripts/08_sampling_sensitivity.py
-          python scripts/06_build_interactive.py
-          python scripts/09_artist_history_pilot.py
-
-      - name: Build LaTeX PDF and PowerPoint
+          npm install --no-audit --no-fund
+      - name: Install LaTeX and slide PDF converter
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra libreoffice
-          cd report
-          pdflatex -interaction=nonstopmode -halt-on-error report.tex
-          cd ..
-          node slides/build_slides.js
-          libreoffice -env:UserInstallation=file:///tmp/buan314-libreoffice \
-            --headless --convert-to pdf --outdir slides slides/buan314_presentation_draft.pptx
-
-      - name: Confirm no source datasets are staged
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-latex-extra libreoffice-impress
+      - name: Recreate report, figures, HTML and slides from publisher ZIPs
+        run: bash run_all.sh
+      - name: Audit generated outputs and cross-artifact consistency
+        run: python scripts/15_verify_submission.py
+      - name: Commit generated deliverables without source ZIPs
         run: |
-          test -s report/report.pdf
-          test -s slides/buan314_presentation_draft.pdf
-          test -s slides/buan314_presentation_draft.pptx
-          test "$(find outputs/figures -maxdepth 1 -name '*.png' | wc -l)" -ge 8
-          git check-ignore data/raw/additional.zip data/raw/musicoset_popularity.zip
-          grep -q '</html>' docs/index.html
-
-      - name: Commit generated deliverables (never input datasets)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/index.html
-          git add outputs/figures outputs/tables
-          git add report/report.pdf slides/buan314_presentation_draft.pdf slides/buan314_presentation_draft.pptx
-          if ! git diff --cached --quiet; then
-            git commit -m "Build reproducible figures, report and presentation"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add outputs/figures/1*.png outputs/tables/artist_submission_results.json outputs/tables/artist_visual_data.json outputs/tables/eda/*.csv docs/index.html report/report.tex report/report.pdf report/BUAN314_Artist_vs_Song_Overleaf.zip slides/buan314_presentation_draft.pptx slides/buan314_presentation_draft.pdf
+          if git diff --cached --quiet; then echo 'Generated outputs already current'; exit 0; fi
+          git commit -m 'Rebuild revised Artist vs Song final research artifacts'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
