@@ -1,0 +1,8 @@
+predictor,pearson_r,n
+instrumentalness,-0.24677,592784
+loudness,0.23798,592784
+energy,0.16314,592784
+explicit_01,0.26115,592784
+collab_01,0.20318,592784
+artist_log_weeks_3y,0.45139,592784
+artist_chart_active_1y,0.40264,592784

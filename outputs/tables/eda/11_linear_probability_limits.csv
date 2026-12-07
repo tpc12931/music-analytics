@@ -1,0 +1,6 @@
+metric,value,n
+predicted_below_zero,88322,592784
+predicted_above_one,0,592784
+outside_0_1_share,0.14899524953440038,592784
+recall,0.1983915420412958,592784
+precision,0.6651686527974147,592784

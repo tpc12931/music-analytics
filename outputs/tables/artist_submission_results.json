@@ -1,0 +1,409 @@
+{
+  "research_question": "Does artist history explain later Spotify popularity beyond song characteristics?",
+  "data": "Silva, Mota & Moro, MusicOSet v2, Zenodo 4904639",
+  "cohort": "Songs with stored release dates in 2010\u20132018; exclude hits charting on or before stored release date; source nonhits are tracks by artists with hits",
+  "original_expanded": {
+    "hits": 11959,
+    "nonhits": 899068,
+    "all": 911027
+  },
+  "chronology_screen": {
+    "hits_with_chart_date_on_or_before_stored_release": 7653,
+    "rows_in_window_and_chronology_eligible_before_feature_cleaning": 596390,
+    "rows_after_complete_case_cleaning": 592784,
+    "removed_due_to_missing_predictors_or_artist_id_after_chronology": 3606
+  },
+  "models_n": 592784,
+  "hit_n": 1638,
+  "popular20_n": 66399,
+  "popular20_share": 0.11201213258117627,
+  "r_artist_with_popularity": 0.4513899451904663,
+  "r_artist_with_popular20": 0.39391424555595783,
+  "r_artist_with_billboard_hit": 0.11212128742624572,
+  "correlation_rough_significance_threshold": 0.0025976567236633405,
+  "threshold_definition": "Spotify snapshot popularity >=20. Exploratory threshold (top approximately 11% of this cohort); derived from same measure as numeric target, so findings are not independent.",
+  "features": [
+    "instrumentalness",
+    "loudness",
+    "energy",
+    "explicit_01",
+    "collab_01",
+    "artist_log_weeks_3y",
+    "artist_chart_active_1y"
+  ],
+  "numeric_outcome": "Spotify popularity (0\u2013100 snapshot)",
+  "binary_outcome": "Spotify popularity >=20 at the snapshot",
+  "numeric_ols": {
+    "n": 592784,
+    "r2": 0.29362049944759805,
+    "rmse": 9.911389073858617,
+    "coefficients": {
+      "const": 7.416301467843567,
+      "instrumentalness": -3.291001140497565,
+      "loudness": 0.3249591227435993,
+      "energy": -0.5610059703920831,
+      "explicit_01": 6.817114718123363,
+      "collab_01": 4.652816430469944,
+      "artist_log_weeks_3y": 2.8918513224669944,
+      "artist_chart_active_1y": 4.329647931278015
+    },
+    "p_values": {
+      "const": 0.0,
+      "instrumentalness": 0.0,
+      "loudness": 0.0,
+      "energy": 1.409221358210606e-11,
+      "explicit_01": 0.0,
+      "collab_01": 0.0,
+      "artist_log_weeks_3y": 0.0,
+      "artist_chart_active_1y": 0.0
+    }
+  },
+  "binary_lpm": {
+    "n": 592784,
+    "r2": 0.21706015831245984,
+    "rmse": 0.27906170655721774,
+    "coefficients": {
+      "const": 0.1597126247589521,
+      "instrumentalness": -0.06778938951475068,
+      "loudness": 0.008569417956675157,
+      "energy": -0.009920728452190955,
+      "explicit_01": 0.13213032348968998,
+      "collab_01": 0.09331220739970819,
+      "artist_log_weeks_3y": 0.06761729751162028,
+      "artist_chart_active_1y": 0.10629650666245478
+    },
+    "p_values": {
+      "const": 0.0,
+      "instrumentalness": 0.0,
+      "loudness": 0.0,
+      "energy": 2.1965589492128235e-05,
+      "explicit_01": 0.0,
+      "collab_01": 0.0,
+      "artist_log_weeks_3y": 0.0,
+      "artist_chart_active_1y": 0.0
+    },
+    "prevalence": 0.11201213258117627,
+    "accuracy": 0.8990239277713299,
+    "majority_baseline": 0.8879878674188237,
+    "precision": 0.6651686527974147,
+    "recall": 0.1983915420412958,
+    "confusion": {
+      "TN": 519754,
+      "FP": 6631,
+      "FN": 53226,
+      "TP": 13173
+    },
+    "predicted_below_zero": 88322,
+    "predicted_above_one": 0,
+    "outside_0_1_share": 0.14899524953440038
+  },
+  "audio_only_numeric_ols": {
+    "n": 592784,
+    "r2": 0.1450076074686969,
+    "rmse": 10.90427024846237,
+    "coefficients": {
+      "const": 10.874165695057155,
+      "instrumentalness": -4.40424178747898,
+      "loudness": 0.40646619202033524,
+      "energy": -1.2855537084271933,
+      "explicit_01": 9.43652979124706,
+      "collab_01": 5.959971433103956
+    },
+    "p_values": {
+      "const": 0.0,
+      "instrumentalness": 0.0,
+      "loudness": 0.0,
+      "energy": 4.9235304700133794e-45,
+      "explicit_01": 0.0,
+      "collab_01": 0.0
+    }
+  },
+  "audio_only_binary_lpm": {
+    "n": 592784,
+    "r2": 0.1004899962810073,
+    "rmse": 0.29911558899346136,
+    "coefficients": {
+      "const": 0.24144757965256766,
+      "instrumentalness": -0.09417213245721717,
+      "loudness": 0.010496291742555217,
+      "energy": -0.02695275226074626,
+      "explicit_01": 0.1941302655869209,
+      "collab_01": 0.12432127537793453
+    },
+    "p_values": {
+      "const": 0.0,
+      "instrumentalness": 0.0,
+      "loudness": 0.0,
+      "energy": 5.138043196078217e-27,
+      "explicit_01": 0.0,
+      "collab_01": 0.0
+    },
+    "prevalence": 0.11201213258117627,
+    "accuracy": 0.8879321979000783,
+    "majority_baseline": 0.8879878674188237,
+    "precision": 0.47761194029850745,
+    "recall": 0.0053012846579014745,
+    "confusion": {
+      "TN": 526000,
+      "FP": 385,
+      "FN": 66047,
+      "TP": 352
+    },
+    "predicted_below_zero": 58924,
+    "predicted_above_one": 0,
+    "outside_0_1_share": 0.09940214310777619
+  },
+  "original_billboard_hit_lpm_diagnostic_only": {
+    "n": 592784,
+    "r2": 0.01654838873576292,
+    "rmse": 0.05205762510403209,
+    "coefficients": {
+      "const": 0.005867141865451095,
+      "instrumentalness": -0.0011251230354539245,
+      "loudness": 0.00040097911900467605,
+      "energy": -0.0024622755666164273,
+      "explicit_01": 0.00986096750106634,
+      "collab_01": -0.006433829323921858,
+      "artist_log_weeks_3y": 0.003451041524383989,
+      "artist_chart_active_1y": 0.005093520344263883
+    },
+    "p_values": {
+      "const": 3.6531913927168577e-40,
+      "instrumentalness": 5.053369078497987e-09,
+      "loudness": 1.5290206808781592e-67,
+      "energy": 1.63827025790461e-08,
+      "explicit_01": 9.974423201971928e-232,
+      "collab_01": 2.179136720167409e-124,
+      "artist_log_weeks_3y": 0.0,
+      "artist_chart_active_1y": 1.9405738082431793e-55
+    },
+    "prevalence": 0.002763232475910281,
+    "accuracy": 0.9972367675240897,
+    "majority_baseline": 0.9972367675240897,
+    "precision": null,
+    "recall": 0.0,
+    "confusion": {
+      "TN": 591146,
+      "FP": 0,
+      "FN": 1638,
+      "TP": 0
+    },
+    "predicted_below_zero": 224603,
+    "predicted_above_one": 0,
+    "outside_0_1_share": 0.3788951793570677
+  },
+  "audio_only_billboard_hit_r2": 0.0059456071659929055,
+  "threshold_sensitivity": [
+    {
+      "threshold": 20,
+      "n": 592784,
+      "prevalence": 0.11201213258117627,
+      "r_with_artist_chart_history": 0.39391424555595783,
+      "r2": 0.21706015831245984,
+      "tp": 13173,
+      "fp": 6631
+    },
+    {
+      "threshold": 25,
+      "n": 592784,
+      "prevalence": 0.08467671192204917,
+      "r_with_artist_chart_history": 0.37974794506470266,
+      "r2": 0.19741960634231803,
+      "tp": 3902,
+      "fp": 1890
+    },
+    {
+      "threshold": 30,
+      "n": 592784,
+      "prevalence": 0.06296391265621204,
+      "r_with_artist_chart_history": 0.35640692419864073,
+      "r2": 0.1728231721442135,
+      "tp": 419,
+      "fp": 106
+    },
+    {
+      "threshold": 35,
+      "n": 592784,
+      "prevalence": 0.046084239790547654,
+      "r_with_artist_chart_history": 0.32565504872659357,
+      "r2": 0.14464497180832414,
+      "tp": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 40,
+      "n": 592784,
+      "prevalence": 0.03318746794785284,
+      "r_with_artist_chart_history": 0.29040982918077524,
+      "r2": 0.11671066356607662,
+      "tp": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 45,
+      "n": 592784,
+      "prevalence": 0.023225998002645146,
+      "r_with_artist_chart_history": 0.25464135373183516,
+      "r2": 0.09094578116036367,
+      "tp": 0,
+      "fp": 0
+    },
+    {
+      "threshold": 50,
+      "n": 592784,
+      "prevalence": 0.015251761181138492,
+      "r_with_artist_chart_history": 0.21695343182937385,
+      "r2": 0.06641951102062948,
+      "tp": 0,
+      "fp": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "case": "New artist; ordinary track",
+      "artist_chart_weeks_previous_3y": 0,
+      "assumed_recent_artist_chart_activity": 0,
+      "feature_values": {
+        "instrumentalness": 0.003275,
+        "loudness": -9.431,
+        "energy": 0.551,
+        "explicit_01": 0,
+        "collab_01": 0,
+        "artist_log_weeks_3y": 0.0,
+        "artist_chart_active_1y": 0
+      },
+      "fitted_popularity": 4.031719662827516,
+      "fitted_popular20_linear_probability": 0.07320611238173066
+    },
+    {
+      "case": "Returning artist; non-explicit collaboration",
+      "artist_chart_weeks_previous_3y": 12,
+      "assumed_recent_artist_chart_activity": 1,
+      "feature_values": {
+        "instrumentalness": 0.003275,
+        "loudness": -9.431,
+        "energy": 0.551,
+        "explicit_01": 0,
+        "collab_01": 1,
+        "artist_log_weeks_3y": 2.5649493574615367,
+        "artist_chart_active_1y": 1
+      },
+      "fitted_popularity": 20.431636216011487,
+      "fitted_popular20_linear_probability": 0.4462497702496096
+    },
+    {
+      "case": "Established artist; explicit solo track",
+      "artist_chart_weeks_previous_3y": 100,
+      "assumed_recent_artist_chart_activity": 1,
+      "feature_values": {
+        "instrumentalness": 0.003275,
+        "loudness": -9.431,
+        "energy": 0.6010000000000001,
+        "explicit_01": 1,
+        "collab_01": 0,
+        "artist_log_weeks_3y": 4.61512051684126,
+        "artist_chart_active_1y": 1
+      },
+      "fitted_popularity": 28.496674383681242,
+      "fitted_popular20_linear_probability": 0.6231988831505042
+    }
+  ],
+  "groups": [
+    {
+      "artist_active": 0,
+      "collaboration": 0,
+      "n": 491629,
+      "mean": 3.530572850665848,
+      "q05": 0.0,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 2.0,
+      "q95": 23.0
+    },
+    {
+      "artist_active": 0,
+      "collaboration": 1,
+      "n": 32049,
+      "mean": 10.781366033261568,
+      "q05": 0.0,
+      "q25": 0.0,
+      "q50": 4.0,
+      "q75": 16.0,
+      "q95": 43.0
+    },
+    {
+      "artist_active": 1,
+      "collaboration": 0,
+      "n": 58814,
+      "mean": 17.60720236678342,
+      "q05": 0.0,
+      "q25": 0.0,
+      "q50": 12.0,
+      "q75": 30.0,
+      "q95": 53.0
+    },
+    {
+      "artist_active": 1,
+      "collaboration": 1,
+      "n": 10292,
+      "mean": 25.415468324912553,
+      "q05": 1.0,
+      "q25": 10.0,
+      "q50": 22.0,
+      "q75": 38.0,
+      "q95": 61.0
+    }
+  ],
+  "history_buckets": [
+    {
+      "label": "No prior weeks",
+      "n": 460937,
+      "mean_popularity": 3.1545699303809416,
+      "popular20_rate": 0.052104734486491645,
+      "hit_rate": 0.0007441364004191463,
+      "prior_chart_rate_1y": 0.0
+    },
+    {
+      "label": "1\u201312 weeks",
+      "n": 63636,
+      "mean_popularity": 11.544990257087184,
+      "popular20_rate": 0.2512414356653467,
+      "hit_rate": 0.0027185869633540765,
+      "prior_chart_rate_1y": 0.3584920485259916
+    },
+    {
+      "label": "13\u201352 weeks",
+      "n": 46496,
+      "mean_popularity": 13.496386785960082,
+      "popular20_rate": 0.30168186510667583,
+      "hit_rate": 0.006258602890571232,
+      "prior_chart_rate_1y": 0.550929112181693
+    },
+    {
+      "label": "53\u2013104 weeks",
+      "n": 15544,
+      "mean_popularity": 22.33073854863613,
+      "popular20_rate": 0.49034997426659804,
+      "hit_rate": 0.02270972722593927,
+      "prior_chart_rate_1y": 0.9332218219248585
+    },
+    {
+      "label": "105+ weeks",
+      "n": 6171,
+      "mean_popularity": 34.84329930319235,
+      "popular20_rate": 0.7689191379030951,
+      "hit_rate": 0.07745908280667639,
+      "prior_chart_rate_1y": 1.0
+    }
+  ],
+  "caveats": [
+    "retrospective in-sample OLS only; no train/test",
+    "no causality",
+    "Spotify score is a post-release, collection-time snapshot",
+    "binary target is a thresholded version of numeric popularity",
+    "artist prior chart history is derived from source Billboard records ending 28 days before stored release",
+    "stored release dates can represent later reissues and necessitate chronology screen",
+    "source non-hit tracks are not representative of all released music",
+    "artist history supports across-artist explanations; within-artist earlier pilot showed little incremental benefit"
+  ]
+}
