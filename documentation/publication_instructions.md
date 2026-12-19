@@ -1,27 +1,33 @@
-# Publishing the BUAN 314 project
+# Publishing and submitting the BUAN 314 final project
 
-The student explicitly approved a **new public GitHub repository and GitHub Pages** publication. This package is publication-prepared but **not yet live**. The available GitHub connector supports file writes to an existing repository, but cannot create a repository or change the GitHub Pages setting.
+**Updated December 19, 2026.** This project is already published in a public GitHub repository. The old instructions to create a new repository or enable Pages have been superseded.
 
-## Required repository creation (one user action)
+- **GitHub project:** https://github.com/tpc12931/music-analytics
+- **Interactive report:** https://tpc12931.github.io/music-analytics/
+- **Research report:** [report/report.pdf](../report/report.pdf)
+- **Personal AI postmortem:** [documentation/postmortem.md](postmortem.md). The student supplied the fifteen ratings and the six first-person answers (600 words).
+- **One-command replication:** [run_all.sh](../run_all.sh); source inputs are downloaded with checksum verification.
 
-1. Open https://github.com/new while signed in to the `tpc12931` account.
-2. Repository name: `buan314-music-hit-analytics` (suggested).
-3. Choose **Public**, and leave Initialize README, .gitignore, and license **unchecked** to create an empty repository.
-4. Create repository, then share its exact GitHub link in the conversation. The assistant can then upload the publication-safe contents using the connected GitHub action.
+## Professor's updated instructions
 
-## GitHub Pages after files are uploaded
+The professor has waived the self-recorded presentation. **No video recording or link is required for an A.** The slide PDF remains in the repository as supporting material.
 
-1. Open the repository's **Settings > Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select **main** and **/docs**, then Save.
-4. Confirm the published URL when GitHub displays it. The expected default form, if using the suggested repository name, is `https://tpc12931.github.io/buan314-music-hit-analytics/` — this is only a **predicted URL until verified**, not a live link.
+The student should **email the public repository link to the professor** with this exact subject:
 
-## Content safeguards
+`BUAN 314 / 370 PROJECT F26`
 
-- Source ZIP archives are not in this publication package; access the original publisher from README.
-- Do not publish `additional.zip`, `musicoset_metadata.zip`, or `musicoset_popularity.zip`.
-- Sonora repositories and source are not touched.
-- `docs/index.html` uses inline styles and JavaScript with no remote library dependencies.
-- Historical hit-label and case-control sampling limitations remain stated in README and reports.
+The pasted class announcement lists `slevkoff@sandiego.com`, whereas the university faculty directory lists `slevkoff@sandiego.edu`. **Verify the destination address before sending**. Do not assume the two addresses are interchangeable.
 
-The professor may still reject the 5:1 sample for the correlation viability criterion. Request instructor confirmation before submitting final coursework. The student's authentic AI-use reflection, Overleaf action, and narrated presentation recording also remain student-owned tasks.
+**Keep the repository public for a minimum of two weeks after the email is actually sent.** No submission email has been sent by the assistant.
+
+## Final checks before sending
+
+1. Open GitHub and GitHub Pages in a signed-out/private browser to check public visibility.
+2. Verify the final PDF no longer says "Final Project Draft" or mentions a missing recording, and that Appendix C refers to the completed personal postmortem.
+3. The student has supplied an Overleaf compilation of an earlier report version. Recompile the updated LaTeX source in the student’s Overleaf account if Overleaf-specific proof of the final edits is needed.
+4. The revised yes/no outcome is a post hoc popularity-score threshold; the professor's acceptance of two related targets remains unverified. Keep this limitation disclosed.
+5. Confirm the postmortem is reachable from the top-level README.
+
+## Data-source safeguards
+
+The analysis uses original MusicOSet publisher archives, fetched and checksum-checked by the replication script. Source ZIP files are **not** published in GitHub, pending verification of raw-redistribution rights. The original 5:1 case-control study remains historical context only.
