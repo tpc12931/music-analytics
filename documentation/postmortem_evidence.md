@@ -35,6 +35,8 @@ The summarized prompt log is not a verbatim timestamped transcript. Do not inven
 
 ## Prompt 13.1 — Evidence counts from the available records (December 18, 2026)
 
+**Snapshot scope:** This dated tally was made against original prompt-log entries **1–8**. On December 19, the prompt log was extended with documented entries **9–15**, covering report, HTML, postmortem, professor announcement and final audit work. Consequently, a “no record” here means *no separately counted incident in the original eight-entry snapshot*, not proof that later interactions never occurred. Use the later entries to support a fresh personal check of three examples; do not add lower-bound counts across rows as if they were distinct full chat transcripts.
+
 This is the factual tally, not the student's ratings or personal reflection. The prompt log records eight **summarized stages**, not a complete transcript of individual prompts. A number marked “≥1” counts a distinct documented incident, not an estimate of the total; “no record” means the available material does not establish a count. Findings discovered by the assistant are not counted as errors the student personally caught. Commits corroborate technical changes, not who first noticed a problem. Dates are the dates explicitly recorded in the logs (or Pacific calendar date of a cited commit). Undated prompt-log entries are identified as such.
 
 | Task | Student prompts recorded | Student asked again / corrected | First-attempt checkpoints that failed | Assistant errors personally caught by student | Sent back to earlier part |
