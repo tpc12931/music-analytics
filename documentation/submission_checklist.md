@@ -20,10 +20,10 @@
 
 - [ ] **Instructor acceptance / academic decision:** Confirm whether a post hoc threshold of the same Spotify snapshot as the numeric outcome counts as the course's yes/no target. If not accepted, the binary question/data must be redesigned; original Billboard binary also fails 0.20 unsampled source screen.
 - [ ] **Student's understanding and academic wording:** Review and revise key interpretations. Do not invent 'what I expected' before seeing data; supply only your authentic documented expectations.
-- [ ] **Overleaf:** Import `report/BUAN314_Artist_vs_Song_Overleaf.zip` into your own account and compile. Local LaTeX compile succeeds; professor explicitly requires an Overleaf compilation. A free account supports zip upload.
+- [x] **Overleaf evidence supplied:** On December 18, 2026, student supplied a 13-page PDF represented as compiled from Overleaf. Final corrected version should still be recompiled after removing the title-page recording placeholder and copied to the repository.
 - [ ] **AI postmortem:** Supply true 15-task ratings and 500–800 words across the six first-person reflection prompts; do not outsource this personal reflection.
-- [ ] **Camera-on presentation:** Record actual 18–22-minute talk with slides, screen-shared HTML demo and postmortem, in your words rather than read from script.
-- [ ] **Recording link and publication:** Place public video URL in README and report title page; test private/incognito access, then submit the public GitHub repo URL to the course portal.
+- [x] **Oral presentation and recording waived (student report, December 18, 2026).** Original written rubric required an 18–22-minute camera-on recording; student now reports instructor cancelled this requirement. Keep the slide PDF unless instructor also waived it explicitly.
+- [ ] **Final publication:** Commit your completed first-person postmortem, update corrected Overleaf-compiled report PDF, test GitHub/interactive links while signed out, and submit the public GitHub URL to the course portal.
 
 ## Honest caution about repo publication
 
