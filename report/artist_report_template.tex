@@ -31,14 +31,14 @@
 {\Huge\bfseries Does the Artist Matter More Than the Song?\par}\vspace{.45cm}
 {\LARGE Prior artist-chart history versus musical characteristics in the MusicOSet catalog\par}
 \vspace{.8cm}\rule{\linewidth}{.8pt}\vspace{.6cm}
-{\large BUAN 314--370 Final Project Draft\par}
+{\large BUAN 314--370 Final Project\par}
 {\large Student: Thomas Coward\par}
-{\large December 7, 2026\par}
+{\large December 19, 2026\par}
 \vspace{1.3cm}
 \textbf{Project repository:} \url{https://github.com/tpc12931/music-analytics}\par
 \textbf{Interactive report:} \url{https://tpc12931.github.io/music-analytics/}\par
 \vfill
-\textcolor{muted}{Research analysis and report layout prepared computationally; the student must review and author their own interpretation and AI-assistant postmortem. Dataset source and analytical limitations are disclosed.}
+\textcolor{muted}{Research analysis and report layout prepared with AI assistance. Data source and analytical limitations are disclosed; the student\'s completed postmortem is linked in the project repository.}
 \end{titlepage}
 \pagenumbering{arabic}
 \section*{Executive summary}
@@ -206,5 +206,5 @@ first\_chart\_week & Date & Earliest original chart week for song ID, used exclu
 \section{Wrangling decisions and reproducibility}
 The original archives' publisher MD5 values are recorded in \texttt{documentation/data\_provenance.md}. The complete computational accounting and model formulas are in \texttt{scripts/10\_artist\_submission.py}, and regenerated numerical statistics in \texttt{outputs/tables/artist\_submission\_results.json}. The \texttt{run\_all.sh} master entrypoint downloads or verifies source inputs, regenerates figures and HTML, and compiles PDF/slides when dependencies are installed. Source ZIPs are never committed publicly. The prior five-to-one synthetic hit prevalence is removed from the primary analysis; original 5:1 models are retained only as historical sensitivity documentation.
 \section{AI-assistant use statement}
-AI assistance helped identify data-source issues, draft and debug Python code, generate initial figure prototypes, and arrange the report and slides. The critical checks included source counts, potential release-date look-ahead, the original binary model's zero true positives, and the difference between the professor's approximate $|r|\geq0.20$ effect screen and statistical significance $2/\sqrt{n}$. Final judgments about model usefulness, course compliance, academic claims, and the required personal 15-task/six-answer postmortem belong to the student. \textbf{The first-person postmortem is deliberately not fabricated here and must be completed by the student.}
+AI assistance helped identify data-source issues, draft and debug Python code, generate initial figure prototypes, and arrange the report and slides. The critical checks included source counts, potential release-date look-ahead, the original binary model's zero true positives, and the difference between the professor's approximate $|r|\geq0.20$ effect screen and statistical significance $2/\sqrt{n}$. Final judgments about model usefulness, course compliance and academic claims belong to the student. The student\'s completed personal 15-task/six-answer postmortem is available at \url{https://github.com/tpc12931/music-analytics/blob/main/documentation/postmortem.md}.
 \end{document}
