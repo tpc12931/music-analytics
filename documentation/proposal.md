@@ -1,33 +1,54 @@
-# BUAN 314 research proposal — revised after instructor feedback
+# BUAN 314 — current Artist vs. Song research proposal and data viability scorecard
 
-**Working title:** Can Musical Characteristics Explain Billboard Hits and Spotify Popularity?
+**Updated December 18, 2026.** This is the current proposal for the report and HTML. Original audio-only question retained in `documentation/legacy_audio_proposal.md`. The user reports the instructor has **waived oral presentation and recording**; whether slides are separately required is not verified. The postmortem and final research deliverables still apply.
 
-**Research population:** The publisher's MusicOSet expanded catalog of 911,027 tracks (11,959 Billboard Hot 100 hits; 899,068 tracks classified by the publisher as non-hits), with an optional and separately analyzed original weekly Billboard chart archive. The non-hit population was sampled by the publisher from artists who have at least one Billboard hit, so it does **not** represent every released song.
+## Central research question
 
-**Decision-maker:** Music discovery editorial lead for a hypothetical streaming discovery platform. The aim is to understand associations useful for reviewing candidate songs; the results must not be used as automatic recommendations to buy virtual shares or as release-day forecasts.
+Does an artist's established chart history explain later Spotify popularity beyond the song's musical characteristics?
 
 ## Descriptive business problem statement
 
-The music discovery lead needs to know which measurable song characteristics are associated with historical Billboard Hot 100 appearance and a higher Spotify popularity score, and whether these associations vary across categorical attributes such as solo versus collaboration and explicit versus non-explicit recordings. Unit: one track. The purpose is to identify meaningful characteristics worth considering in an editorial discovery process, while describing selection bias, missingness, and class imbalance.
+A music-discovery editor needs to know whether recorded 2010–2018 songs by artists with more prior Billboard-derived chart exposure differ in their **later Spotify popularity (0–100 points)** and historical chart presence, and how these differences vary by acoustic energy, loudness, instrumentalness, explicit label and solo/collaboration status. The **unit is one recorded song**, within the MusicOSet expanded catalog's chronology-screened cohort. The value is more informed human review of candidates for limited spotlight opportunities, not an automated success forecast.
 
-**Optional separate descriptive extension:** For songs **already present on the Hot 100** in the 2010–2018 weekly chart dataset, describe how many remain charting for 0–8 weeks after first entry and how their chart trajectories vary. Weekly rankings are not daily streams; chart longevity is not directly comparable with the expanded catalog's non-hit label.
+## Predictive business problem statement
 
-## Predictive business problem statement — two required outcomes
+At a song's **recorded release date**, a discovery editor wants two retrospective estimates based only on song metadata and earlier artist-chart activity: **(1) the later Spotify popularity score (0–100)** and **(2) whether that same collected score is at least 20 (yes/no)**. The binary threshold was selected after exploring the data; it is derived from the numeric outcome and is **not independent evidence of success**. Both models use ordinary least squares and the same 592,784 processed source songs, evaluated in sample as the professor's instructions specify. The data do not demonstrate actual release-day forecasting.
 
-**Numeric regression:** Estimate the Spotify popularity snapshot (0–100) of each cataloged song using song-level audio and metadata such as instrumentalness, loudness, energy, collaboration status, and explicit flag. One unit is a song; model is ordinary least squares fit and evaluated **in sample** on all selected processed rows. This is retrospective explanation, not a demonstrated forward-in-time prediction: Spotify popularity was captured after release.
+## Prescriptive business problem statement (proposal only)
 
-**Binary classification:** Estimate whether a song is labeled as a Billboard Hot 100 hit (1) or non-hit (0) using the same pre-outcome-plausible song characteristics, with ordinary least squares as the **linear probability model**. Evaluate in sample at the mandated 0.5 cutoff, disclose out-of-bounds predictions, and compare accuracy with the majority-class baseline. Do not use the later Spotify popularity snapshot, current number of available markets, chart ranks, or any future popularity indicator as a predictor of the historical hit label. This does not measure the actual release-day probability of a hit.
+A discovery editorial lead controls **which candidate songs receive a fixed weekly number of human-review slots**, with the proposed objective to maximize useful, diverse discoveries and constraints on **staff hours and artist/category representation**. The available historical models are not adequate for autonomous promotion decisions; prospective validation and editorial-outcome measurements would be necessary before implementing an optimization.
 
-**Correlation viability caveat:** The full expanded corpus does not show any known nonleaking audio feature with approximately |r|>=0.2 to hit status. An **approved** 5:1 non-hit:hit sampling design crosses that threshold but changes the class prevalence and does **not** yield hit-classification improvement over its majority baseline. The instructor should confirm whether the 5:1 case-control approach is an acceptable way of demonstrating the correlation criterion. Do not hide the full-corpus correlation failure.
+## Data source viability scorecard — revised outcomes
 
-## Prescriptive business problem statement — proposal only
+| Required criterion | Assessment | Evidence and caveat |
+|---|---|---|
+| Access | Pass | MusicOSet v2 hosted publicly by original authors on Zenodo record 4904639. A reproducible retrieval script downloads the two original publisher archives. |
+| License | **Concern** | Publicly downloadable academic research archive, but a specific explicit redistribution grant has not been verified. Raw source ZIPs are excluded from public GitHub and study cites publisher. Confirm reuse terms if the course interprets this as mandatory proof. |
+| Relevance | **Pass with caveat** | Spotify score is numeric outcome and score >=20 is binary outcome; pre-release-plausible artist/audio predictors present. Both targets are derived from one popularity measure, so instructor approval of the second outcome remains an important academic question. |
+| Granularity | Pass | One unique song per row. |
+| Size | Pass | 911,027 unique source records; 592,784 complete, chronology-screened analysis songs. |
+| Variable mix | Pass | Three numeric song predictors (instrumentalness, energy, loudness), two categorical indicators (explicit and collaboration), two historical artist indicators and categorical binary target. |
+| Correlation | **Pass with caveat** | Prior artist three-year chart history r≈+0.451 with numeric Spotify popularity and r≈+0.394 with popularity >=20 in the 592,784 unsampled cohort. Original Billboard hit target was weaker (r≈+0.112); do not substitute it without revisiting feasibility. Threshold selected post hoc. |
+| Documentation | Pass | Original publisher dataset definitions plus `documentation/codebook.md` covering derived variables. |
+| Provenance | Pass | Original Silva, Mota and Moro publication, DOI and verified publisher MD5 checksums in `documentation/data_provenance.md`. |
+| Privacy/ethics | Pass with caveat | Analysis publishes no artist names or listeners' personal identifiers. Song/artist IDs occur in source and are only used for joins and de-duplication. Public GitHub excludes the raw tables; no scraping against service terms is required. |
+| Room to grow | Concern | Editorial review-slot decision and staffing constraint are credible, but actual human-review outcome/marketing data are not available for validated optimization. |
 
-How could a music-discovery editorial lead allocate a fixed weekly number of manual review/spotlight slots to songs using available song characteristics and contextual evidence, seeking diversity and discovery usefulness while respecting editorial staffing, genre diversity, and fairness constraints? Any future allocation would require stronger prospective validation. The class project will **not** implement optimization or Sonora trading advice.
+A **concern is not a pass to hide**. The source design and binary-target independence should be reviewed with the instructor; keep the findings caveated until resolved.
 
-## Why this topic fits the instructor's feedback
+## Timing and selection audit
 
-The central analysis is **cross-sectional** song attributes, not time-series modeling. Qualitative variables are treated as categorical: the explicit-content flag and solo/collaboration type. Numeric acoustic features are quantitative; they are not mislabeled qualitative. The historical weekly chart analysis remains a descriptive appendix, not a third forecasting model.
+- Source calendar spans 1995–2019; current cohort is recorded 2010–2018 song releases with chronology screening.
+- 7,653 originally labeled Billboard hits first charted on or before the source's stored release date, potentially because of reissues or album dates. They were excluded from chronology-safe pilot if affected. Source date is *not guaranteed first release*.
+- Artist history uses chart weeks **ending at least 28 days before recorded release** and does not use later Spotify artist popularity/follower snapshots.
+- No case-control hit/non-hit rebalancing in current main analysis. The historical 5:1 study is archived as a pilot and cannot supply calibrated hit chances.
+- Later Spotify popularity is a collection-time snapshot, not streams at release; both required OLS outcomes are cross-sectional and **in sample**.
+- True positive count for popularity>=20 is 13,173; in-sample classification accuracy 89.90% vs 88.80% baseline, with 19.84% recall. Interpret the baseline and false negatives candidly.
 
-## Status and student decisions
+## Reproduction and supporting artifacts
 
-The student approved decisions A–F on November 18, 2026. See `documentation/decision_sheet.md`. This approval does **not** establish that the data represent real-world hit probabilities or that the instructor accepted the case-control correlation screen.
+- Data publisher: https://doi.org/10.5281/zenodo.4904639
+- Expanded dataset history: https://marianaossilva.github.io/DSW2019/updates.html
+- Code and diagnostics: `scripts/10_artist_submission.py`, `outputs/tables/artist_submission_results.json`.
+- Data processing: `documentation/wrangling_log.md`; model details: `documentation/artist_submission_method.md`.
+- Rubric: original uploaded BUAN 314–370 project instructions Parts 1–13, subject to instructor's reported oral-presentation waiver.
