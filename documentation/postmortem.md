@@ -1,38 +1,66 @@
-# BUAN 314 postmortem — STUDENT-AUTHORED PART REQUIRED
+# BUAN 314 — AI Assistant Postmortem
 
-**This is not a completed reflection.** The course specifically requires the student's personal judgments, authentic first-person accounts, and an actual assessment of the AI assistant's performance. The assistant may supply factual log excerpts and verify counts, but must not fabricate personal experiences, judgments, or fake ratings.
+**Project:** Does the Artist Matter More Than the Song?  
+**Course:** BUAN 314 / 370, Fall 2026
 
-## Part 1 — Rate all 15 tasks in your own words
+> **REVIEW DRAFT — AI-prepared, not yet the student's final reflection.** The 15 proposed ratings and six sample first-person answers below are based on the available project record. The instructor explicitly requires the student to decide the ratings and write the six answers in the student's own words, without AI open. Before submission, check each incident against your experience, change any rating you disagree with, rewrite the six answers, and remove this notice. Do not present this AI-written draft as an independently authored reflection.
 
-Use exactly one of **strong partner**, **useful with supervision**, or **left more to be desired**. For each task add one dated prompt-log example, the assistant's actual output, and what you personally supplied/caught.
+## Part 1 — Evaluation across all 15 required tasks
 
-| Task | Your rating | Concrete log incident | What you supplied or caught |
+The ratings below are **proposed**, not approved personal ratings. Evidence references use numbered entries in [the prompt log](prompt_log.md) and linked source files. Where the record lacks an exact dated prompt or an independent student check, that absence is disclosed instead of invented.
+
+| Required task | Proposed rating | Specific evidence: request, AI response, outcome | What the student actually supplied, corrected, or still needs to verify |
 |---|---|---|---|
-| Brainstorming research questions | YOUR RATING | Review early audio-vs-hit question and artist-vs-song pivot | YOUR EXPERIENCE |
-| Refining problem statements | YOUR RATING | Original Billboard study versus revised Spotify≥20 target | YOUR EXPERIENCE |
-| Searching for data | YOUR RATING | Original MusicOSet datasets and added expanded archive | YOUR EXPERIENCE |
-| Checking data viability | YOUR RATING | Full-corpus correlation fell short of 0.20 on Billboard | YOUR EXPERIENCE |
-| Collecting data/provenance | YOUR RATING | Publisher ZIP checksums validated | YOUR EXPERIENCE |
-| Cleaning/preprocessing | YOUR RATING | Source release date/first-chart mismatch (7,653 hits) | YOUR EXPERIENCE |
-| Building the codebook | YOUR RATING | Expanded 24-column dictionary and derived artist features | YOUR EXPERIENCE |
-| Exploratory analysis | YOUR RATING | Original sample weighting vs unsampled current cohort | YOUR EXPERIENCE |
-| Prototyping visualizations | YOUR RATING | Figures 11–18 created from revised analysis | YOUR EXPERIENCE |
-| Interactive HTML report | YOUR RATING | Two-control explorer and offline self-contained views | YOUR EXPERIENCE |
-| Regression models | YOUR RATING | High accuracy but original zero true Billboard hits | YOUR EXPERIENCE |
-| Version control/GitHub | YOUR RATING | Successful and cancelled workflow runs during rebuilds | YOUR EXPERIENCE |
-| Replication package | YOUR RATING | Source checksums, master script, exact dependencies | YOUR EXPERIENCE |
-| Static report in LaTeX | YOUR RATING | LaTeX compile/render audit before Overleaf import | YOUR EXPERIENCE |
-| Preparing presentation | YOUR RATING | Slide notes, PDF, 19:33 timing outline, video requirement reportedly waived | YOUR EXPERIENCE |
+| 1. Brainstorming research questions | strong partner | Initial discussion considered music discovery, Billboard hits and chart longevity (prompt log #1). On **Nov. 30**, after the assistant proposed ten alternatives, the student chose **Artist vs. Song**: “ok lets do number 1 then.” The assistant opened a new pilot. | **I chose** the revised direction instead of letting the assistant pick the topic. |
+| 2. Refining problem statements | useful with supervision | The initial audio-only Billboard problem was revised after the viability failure. On **Dec. 7**, the assistant reframed the official binary outcome as later Spotify popularity **≥20** and documented that it was derived from the numeric outcome ([build log](2026-12-07-build-log.md)). | **I requested** a course-rubric audit and a more workable question. **I still need to verify** that the professor accepts two outcomes derived from the same score. |
+| 3. Searching for data | strong partner | The assistant found original MusicOSet and the expanded version, with **911,027 source songs** (prompt log #2 and #4), rather than relying on a chart-only source that mainly contained hits. | **I directed** the search toward a hit-vs-nonhit music question and selected MusicOSet for the project. |
+| 4. Checking data viability | left more to be desired | The unsampled Billboard outcome fell below the required approximate **|r| ≥0.20** screen; the assistant tried a **5:1 nonhit:hit** sample and reported a higher selected-sample correlation (prompt log #4–#7). The rebalancing changed hit prevalence, so it did not establish the same association in the source population. | **I asked** whether the test was really good enough and requested alternatives rather than treating a significant p-value as automatic compliance. |
+| 5. Collecting data and recording provenance | strong partner | Direct retrieval of expanded data initially failed; original source ZIPs were supplied, then the assistant documented publisher URLs and matched MD5 checksums (prompt log #3; [data provenance](data_provenance.md)). | **I provided** the original archives when automated retrieval was unsuccessful. I must not treat public download access as proof of unrestricted raw-data redistribution rights. |
+| 6. Cleaning and preprocessing | useful with supervision | In the **Nov. 30** artist pilot, the assistant discovered **7,653** historical hit tracks whose first chart week was on/before the recorded release date and introduced a historical cutoff ([pilot](artist_vs_song_pilot.md); prompt log #8). | **I selected** the artist-history question and requested testing. The source-date problem was **identified by the assistant**, not independently found by me; I need to review whether its exclusion rule is sensible. |
+| 7. Building the codebook | useful with supervision | The assistant documented the MusicOSet fields and newly created artist-history measures in [codebook.md](codebook.md). The script derived the first credited artist ID and dated lookback features. | **I approved** the overall research direction, but **the log has no record** of an independent student verification of every codebook entry. That is a review responsibility, not a completed check I can claim. |
+| 8. Exploratory analysis | useful with supervision | The assistant produced **12** analysis questions/tables and examined correlations and chart history ([EDA plan](eda_plan.md); [build log](2026-12-07-build-log.md)). The original relationship between instrumentalness and Billboard success was sensitive to sampling. | **I questioned** the correlation screen and asked for the significance rule. Authentic **pre-analysis expectations** were not preserved in all cases and should not be invented after the fact. |
+| 9. Prototyping visualizations | strong partner | The revised project generated **eight** main figures from model data. An earlier audit also found a figure missing from presentation materials, which the assistant corrected ([evidence inventory](postmortem_evidence.md)). | **I requested** a full audit of consistency with the directions. I cannot claim I personally spotted each figure mismatch if the assistant uncovered it during that audit. |
+| 10. Interactive HTML report | strong partner | The assistant built a one-file HTML report containing multiple figures and a two-control explorer; browser checks passed ([build log](2026-12-07-build-log.md)). | **I requested** completion of the interactive deliverables, rather than stopping at instructions. **No student-run browser test** is recorded in the prompt log, so I cannot claim one. |
+| 11. Regression models | useful with supervision | The old sampled hit model reached about **83.25% accuracy** but identified **zero** actual hits, matching the trivial majority-class baseline (prompt log #6). The final numeric Spotify model reached **R²≈0.294**, but was assessed in sample ([method](artist_submission_method.md)). | **I asked** if significance and accuracy made the model good enough, then required the weaknesses to be explained. It would be misleading to call either model a validated future-hit predictor. |
+| 12. Version control and GitHub | left more to be desired | The assistant repeatedly described progress without delivering every updated file. The student insisted that it finish pending work; multiple GitHub Actions runs and a CI PDF-checking fix were needed ([evidence inventory](postmortem_evidence.md); [build log](2026-12-07-build-log.md)). | **I repeatedly asked** the assistant to complete the actual work and audit what was published, rather than give me more directions. |
+| 13. Replication package | strong partner | The assistant created numbered scripts and a single master run command, checked source hashes, and reproduced output from an independent copy with matching results ([build log](2026-12-07-build-log.md)). | **I asked** it to finish all in-progress tasks and insisted on a reproducible submission. The assistant performed the technical fresh-copy verification; I did not personally run every command. |
+| 14. Static report in LaTeX | useful with supervision | The assistant prepared a **13-page** report with models, eight figures, limitations and appendices; the student supplied a PDF from Overleaf on **Dec. 18**, then requested a recheck ([final audit](2026-12-18_final_audit.md)). | **I supplied** the Overleaf PDF and requested review. Its title page originally retained an obsolete presentation-recording placeholder, which needed correction after the instructor waiver. |
+| 15. Preparing the presentation | useful with supervision | The assistant created the PowerPoint/PDF slide deck and a timing outline. On **Dec. 18**, the student provided the professor's notice explicitly waiving a recorded presentation (current project conversation). | **I checked** that the slide deck existed and relayed the instructor's changed requirements. I **do not** need to claim that I recorded a video. |
 
-## Part 2 — Six personal answers, 500–800 words total
+## Part 2 — Six written reflection answers
 
-1. When was the assistant your strongest partner? What feature of that task made it work well?
-2. When did it leave the most to be desired? What did that cost (wrong turn, time, nearly submitted error)?
-3. Describe one mistake you caught and how; then describe one you nearly missed.
-4. Show one early and one late prompt for comparable tasks. How did *you* change how you ask?
-5. Which project part can you now do without AI? Which part could you not do independently?
-6. In **three sentences**, what would you tell a BUAN 314 student starting next term?
+**These are sample first-person answers assembled by AI from known project events. They are not yet the required student's own writing.**
 
-**Evidence to cross-check:** `documentation/postmortem_evidence.md`, `documentation/prompt_log.md`, GitHub commit history, `documentation/decision_sheet.md`, and the new `artist_submission_method.md`. The original model's zero predicted Billboard hits and later release-date anomaly are concrete *candidate* incidents; choose only ones that correspond to your actual experience.
+### 1. Where was the assistant your strongest partner, and why?
 
-After writing, check that all 15 task rows have authentic ratings and incidents and that the six responses total roughly 500–800 words. The instructor reportedly waived presenting on December 18, 2026; the reflection itself remains required. If a separate slides PDF is still required, keep the existing slide deck available.
+The assistant was most useful during the technical research and reproducibility work. I wanted to study how music becomes popular, but the data sources and project requirements made that harder than I originally expected. The assistant helped find MusicOSet, build scripts for a large dataset, and produce charts and model results without requiring me to manually code every step. Its biggest strength was the ability to test a revised idea quickly. After the first Billboard model failed to identify hits, I reviewed alternative research questions and chose to compare artists' earlier chart history with song characteristics. That process would have involved substantially more technical work without AI. The results were most helpful when the assistant showed the actual numbers and source files rather than simply saying that the analysis was complete.
+
+### 2. Where did the assistant leave the most to be desired, and what did it cost?
+
+The weakest area was keeping the entire project consistent and genuinely finished. More than once, the assistant described progress as if the assignment were nearly complete even though the report or slides still reflected an earlier research question. This forced additional audits, corrections, and backtracking. The 5:1 sampling idea was another example: it made the correlation look strong enough for the assignment, but also altered the proportion of hits and non-hits. That was a warning that a statistically attractive result can come from a questionable design choice. I became more skeptical of statements like “ready to submit” and started checking exactly which file had changed, which requirements had passed, and which limitations were still unresolved. The extra supervision cost time, but it prevented stronger claims than the data supported.
+
+### 3. Describe one mistake you caught and one you nearly missed.
+
+One problem I challenged was the mismatch between our selected research topic and the official deliverables. After choosing Artist vs. Song, I asked the assistant to “audit against directions.” The audit showed that parts of the published materials still described the old audio-only analysis, so they had to be rebuilt. I did not independently discover every inconsistency, but the audit happened because I demanded a check instead of accepting the completion claim. A different problem I nearly overlooked was the original classifier's accuracy. A result around 83.25% initially sounded useful; however, the model predicted zero true Billboard hits and matched the always-nonhit baseline. The assistant's later baseline check exposed that weakness. I learned to ask what the model actually identifies, not just how high its reported accuracy is.
+
+### 4. Compare an early prompt and a later prompt. How did your prompting change?
+
+Earlier in the project I asked, **“ok so is that good enough or not?”** when I wanted to know if the correlation and statistical significance were sufficient. That question left the assistant free to interpret “good enough” too broadly. Later I asked, **“audit against directions,”** and then, **“finish all finding and in progress activites. Do not stop unless you have questions or need permissions.”** These requests were clearer about the result I wanted: compare the work to the professor's actual rubric and make the necessary changes rather than just offering another plan. I learned that broad prompts can produce confident but incomplete answers. Asking for named outputs, numerical checks, and verified files was more effective.
+
+### 5. What could you now do without AI, and what could you not do alone?
+
+I would be more comfortable explaining our research question, interpreting a correlation, and asking whether a regression result beats a simple baseline. The failed Billboard classifier helped me understand why high accuracy does not necessarily indicate a useful prediction. The release-date issue also showed me why features must be measured before the outcome they supposedly predict. Those are concepts I can now discuss and challenge more independently. Building the full technical pipeline alone would still be difficult: the project used large datasets, Python transformations, historical joins, GitHub Actions, an HTML dashboard, PowerPoint generation, and LaTeX. AI saved substantial implementation time, but I cannot substitute its explanations for my own understanding. The parts I would independently verify first are source definitions, sampling, model baselines, and consistency across final deliverables.
+
+### 6. What would you tell a student taking this course next term? (Exactly three sentences)
+
+Start by reading the rubric closely and testing whether the original dataset genuinely supports both required outcomes before committing to a research question.  
+Use AI for data processing, coding and visualization, but verify the source population, the comparison baseline and the files that actually appear in your repository.  
+Keep a dated record of changes, failed approaches, corrections and your own decisions throughout the project, because the reflection is much easier when that evidence already exists.
+
+## Evidence and final student verification
+
+- [Project prompt log](prompt_log.md) — eight major recorded stages; it is **not** a complete verbatim transcript. Some entries lack precise dates and prompt counts.
+- [AI partnership evidence inventory](postmortem_evidence.md) — concrete incidents and explicit gaps; do not turn missing counts into guesses.
+- [Historical decisions](decision_sheet.md), [artist pilot](artist_vs_song_pilot.md), [revised method](artist_submission_method.md), and [December 7 build log](2026-12-07-build-log.md).
+- [GitHub history](https://github.com/tpc12931/music-analytics/commits/main) — dates and outputs for actual commits.
+- **Still required for the student's final version:** Personally choose and confirm all ratings, check three evidence counts against the log (write **“no record”** where unavailable), replace the six AI-drafted answers with personal writing, and remove the draft notice. The instructor's **December 18** announcement waived the self-recorded presentation, not this written reflection.
