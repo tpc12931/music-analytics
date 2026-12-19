@@ -1,11 +1,11 @@
-# BUAN 314 — current final-deliverable status (December 7, 2026)
+# BUAN 314 — final-deliverable status (December 19, 2026)
 
 ## Latest professor announcement (reported by student December 18, 2026)
 
 - [x] Oral presentation / self-recorded video **waived**. No video link required for an A grade.
 - [ ] Keep the public GitHub repository accessible with all deliverables **for at least two weeks after actual email submission**.
-- [ ] Complete first-person `documentation/postmortem.md` (15 task ratings with evidence and six answers in the student's own words) before sending.
-- [ ] Verify final Overleaf PDF is the corrected version in `report/report.pdf` and all linked artifacts open publicly.
+- [x] Student reviewed 15 task ratings and supplied six personal written answers, totaling 600 words. Published in `documentation/postmortem.md` with project evidence links.
+- [ ] Verify that the GitHub-built final report PDF reflects the revised LaTeX and the student's own Overleaf project has been recompiled after the last changes. Check all linked artifacts open publicly.
 - [ ] **Email** professor the public repository link; use exact email subject **`BUAN 314 / 370 PROJECT F26`**. Class announcement pasted `slevkoff@sandiego.com` while official University of San Diego profile lists `slevkoff@sandiego.edu`; verify which recipient is intended.
 - [ ] Preserve evidence of sent email and public repo availability. Do not switch repository to private until at least fourteen days have elapsed since sending.
 
@@ -30,10 +30,10 @@
 
 - [ ] **Instructor acceptance / academic decision:** Confirm whether a post hoc threshold of the same Spotify snapshot as the numeric outcome counts as the course's yes/no target. If not accepted, the binary question/data must be redesigned; original Billboard binary also fails 0.20 unsampled source screen.
 - [ ] **Student's understanding and academic wording:** Review and revise key interpretations. Do not invent 'what I expected' before seeing data; supply only your authentic documented expectations.
-- [x] **Overleaf evidence supplied:** On December 18, 2026, student supplied a 13-page PDF represented as compiled from Overleaf. Final corrected version should still be recompiled after removing the title-page recording placeholder and copied to the repository.
-- [ ] **AI postmortem:** Supply true 15-task ratings and 500–800 words across the six first-person reflection prompts; do not outsource this personal reflection.
+- [x] **Overleaf evidence supplied:** On December 18, 2026, the student supplied a 13-page PDF compiled in Overleaf. The report's LaTeX template and source were updated December 19 to remove the outdated draft/recording language and link the now-completed postmortem; the revised source still needs to be recompiled in the student's Overleaf account.
+- [x] **AI postmortem:** Student-supplied ratings for all 15 tasks, evidenced contributions, and six personal answers (600 words) are committed and linked from the README.
 - [x] **Oral presentation and recording waived (student report, December 18, 2026).** Original written rubric required an 18–22-minute camera-on recording; student now reports instructor cancelled this requirement. Keep the slide PDF unless instructor also waived it explicitly.
-- [ ] **Final publication:** Commit your completed first-person postmortem, update corrected Overleaf-compiled report PDF, test GitHub/interactive links while signed out, and email the public GitHub URL to the professor with the required subject.
+- [ ] **Final publication:** Confirm the rebuilt report PDF matches the updated LaTeX and recompile in Overleaf, test GitHub/interactive links while signed out, and email the public GitHub URL to the professor with the required subject.
 
 ## Honest caution about repo publication
 
