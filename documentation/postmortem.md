@@ -22,7 +22,7 @@ Use exactly one of **strong partner**, **useful with supervision**, or **left mo
 | Version control/GitHub | YOUR RATING | Successful and cancelled workflow runs during rebuilds | YOUR EXPERIENCE |
 | Replication package | YOUR RATING | Source checksums, master script, exact dependencies | YOUR EXPERIENCE |
 | Static report in LaTeX | YOUR RATING | LaTeX compile/render audit before Overleaf import | YOUR EXPERIENCE |
-| Preparing presentation | YOUR RATING | Slide notes, PDF, 19:33 timing outline, video still needed | YOUR EXPERIENCE |
+| Preparing presentation | YOUR RATING | Slide notes, PDF, 19:33 timing outline, video requirement reportedly waived | YOUR EXPERIENCE |
 
 ## Part 2 — Six personal answers, 500–800 words total
 
@@ -35,4 +35,4 @@ Use exactly one of **strong partner**, **useful with supervision**, or **left mo
 
 **Evidence to cross-check:** `documentation/postmortem_evidence.md`, `documentation/prompt_log.md`, GitHub commit history, `documentation/decision_sheet.md`, and the new `artist_submission_method.md`. The original model's zero predicted Billboard hits and later release-date anomaly are concrete *candidate* incidents; choose only ones that correspond to your actual experience.
 
-After writing, check that all 15 task rows have authentic ratings and incidents and that the six responses total roughly 500–800 words. Your presentation must discuss one strong and one weak assistant task and what you would change.
+After writing, check that all 15 task rows have authentic ratings and incidents and that the six responses total roughly 500–800 words. The instructor reportedly waived presenting on December 18, 2026; the reflection itself remains required. If a separate slides PDF is still required, keep the existing slide deck available.
