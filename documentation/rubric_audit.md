@@ -1,5 +1,7 @@
 # BUAN 314 rubric audit — 2026-11-30
 
+**Historical audit from November 30, before the final Artist vs. Song design.** These 5:1 sampling and 71,411-row findings were superseded by the 592,784-song analysis. See [current submission checklist](submission_checklist.md) and [December 19 postmortem](postmortem.md).
+
 Compared against the student's uploaded **BUAN_314_370_PROJECT_INSTRUCTIONS.html**, Parts 1–13, final submission checklist and rubric. This audit checks documented evidence, not an instructor-issued grade. Corrected files and successful build runs should be rechecked after every source change.
 
 | Rubric category | Weight | Audit | Evidence / remaining gap |
