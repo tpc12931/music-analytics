@@ -5,6 +5,10 @@
 
 **Current status:** This repository contains the revised, reproducible computational analysis and generated report, HTML, slides, charts, and data summaries. **Student-authored interpretation and AI postmortem remain student responsibilities; the student has provided an Overleaf-compiled PDF for review. The student reports that the instructor waived the oral presentation/recording requirement.** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design should be confirmed. Do not present this as validated live song forecasting.
 
+## Instructor's updated final submission instructions — December 18, 2026
+
+The professor has now expressly waived the self-recorded presentation; the recording link is **not required for an A**. The final project must stay in this **public GitHub repository for at least two weeks after submission**. **Submission is by email**: send the repository link to Professor Steven Levkoff with the **exact subject `BUAN 314 / 370 PROJECT F26`**. Professor's USD directory lists `slevkoff@sandiego.edu`; the quoted class announcement typed `slevkoff@sandiego.com` instead, so **verify the recipient address against the original sender/course directory before emailing**. Retain all deliverables in the README, including the completed personal AI reflection, report, interactive HTML and replication files. The slide PDF remains available as supplementary material. Do not make the repository private until at least two weeks after actual submission.
+
 ## Start here: project deliverables
 
 | Deliverable | Public repository location | Status |
@@ -94,6 +98,6 @@ Legacy older study scripts (`01_`, `02_`, `05_`–`09_`, `reproduce_models`, `re
 - The student has supplied an Overleaf PDF for review (December 18, 2026). Recompile the final corrected source in Overleaf after removing the obsolete recording label, then keep the current PDF in `report/report.pdf`.
 - Write the **15-task-rated AI postmortem and six first-person answers (500–800 words total)** in `documentation/postmortem.md`, using `documentation/postmortem_evidence.md` and authentic experiences. Do not have the assistant fabricate your reflection.
 - **Presentation update (student report, December 18, 2026):** the instructor no longer requires an oral presentation or recording. The slide PDF remains available while any separate slide-upload requirement is confirmed; no recording link should be needed.
-- Verify the final report and all repository deliverable links as a signed-out visitor, then **submit only this repository URL** as directed on the course site.
+- Verify the final report and all repository deliverable links as a signed-out visitor, then **email the GitHub repository URL** to the professor with subject `BUAN 314 / 370 PROJECT F26`. Keep the repository public for at least two weeks after sending; see updated instructor instructions above.
 
 **AI-assistant use statement:** AI assisted with exploratory ideas, source checks, scripts, charts, HTML, LaTeX typesetting and presentation preparation. The student directs the research decisions, verifies claims, writes personal academic interpretations and the candid AI postmortem, and reports any instructor-directed presentation change. Important AI pitfalls caught during this work include a majority-class model that identified zero Billboard hits and a source release-date mismatch that could have contaminated artist-history features.
