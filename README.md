@@ -1,9 +1,9 @@
 # Does the Artist Matter More Than the Song?
-### USD BUAN 314–370 · MusicOSet research project · December 7, 2026
+### USD BUAN 314–370 · MusicOSet research project · December 19, 2026
 
 **Research question:** Does an artist's prior Billboard-derived chart history explain later Spotify popularity beyond a song's acoustic features and release metadata?
 
-**Current status:** This repository contains the revised, reproducible computational analysis and generated report, HTML, slides, charts, and data summaries. **Student-authored interpretation and AI postmortem remain student responsibilities; the student has provided an Overleaf-compiled PDF for review. The student reports that the instructor waived the oral presentation/recording requirement.** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design should be confirmed. Do not present this as validated live song forecasting.
+**Current status:** The research report, analysis code, interactive HTML, figures, reproducibility materials, and the student's **completed AI-assistant postmortem** are in this public repository. The student supplied an Overleaf-compiled report for review; the final revised LaTeX source should be recompiled in Overleaf for matching project evidence. The instructor expressly waived the recorded presentation. **Method caveat:** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design is unverified. These models are retrospective, not validated release-day forecasts.
 
 ## Instructor's updated final submission instructions — December 18, 2026
 
@@ -13,7 +13,7 @@ The professor has now expressly waived the self-recorded presentation; the recor
 
 | Deliverable | Public repository location | Status |
 |---|---|---|
-| Static report, compiled locally | [report/report.pdf](report/report.pdf) | 13 pages including references/appendices; **must also compile in Overleaf** |
+| Static report PDF | [report/report.pdf](report/report.pdf) | Final report generated from LaTeX; an Overleaf export was also reviewed and final source should be recompiled there after edits |
 | Overleaf one-click import archive | [report/BUAN314_Artist_vs_Song_Overleaf.zip](report/BUAN314_Artist_vs_Song_Overleaf.zip) | Includes `main.tex` + exactly 8 research figure PNGs |
 | Editable LaTeX source | [report/report.tex](report/report.tex) | Generated from `artist_report_template.tex` and verified numeric JSON |
 | Live standalone interactive HTML | **https://tpc12931.github.io/music-analytics/** | Same 8 figure findings rebuilt in inline CSS/JavaScript/SVG; works offline |
@@ -21,7 +21,7 @@ The professor has now expressly waived the self-recorded presentation; the recor
 | Slide deck (editable, retained for reference) | [slides/buan314_presentation_draft.pptx](slides/buan314_presentation_draft.pptx) | Available; oral presentation reportedly waived by instructor |
 | Slide PDF | [slides/buan314_presentation_draft.pdf](slides/buan314_presentation_draft.pdf) | All 8 report figure files represented |
 | Optional presentation timing / cues | [slides/presentation_timing.md](slides/presentation_timing.md) | Retained as reference; recording reportedly waived |
-| Required AI partnership postmortem | [documentation/postmortem.md](documentation/postmortem.md) | Worksheet / evidence available; student must write authentic responses |
+| AI partnership postmortem | [documentation/postmortem.md](documentation/postmortem.md) | **Complete:** 15 student-selected ratings, cited task evidence, and six student-written answers (600 words) |
 
 **Project repository:** https://github.com/tpc12931/music-analytics
 
@@ -91,13 +91,13 @@ Publisher archives are downloaded only to the ignored working tree. `BUAN_DATA_D
 
 Legacy older study scripts (`01_`, `02_`, `05_`–`09_`, `reproduce_models`, `reproduce_longevity`, and previous `slides/build_slides.js`) are retained for reproducibility/academic history and **are not part of the revised final master pipeline**. The project also retains the original sampling approval sheet and authentic prompt-log history; source data are never overwritten. The automatic GitHub build is configured under `.github/workflows/build-course-artifacts.yml`.
 
-## Student-only requirements remaining before submission
+## Final review and submission steps
 
-- Read, understand, and revise the analysis interpretation in **your own words**; verify all assumptions and true prior EDA expectations (none were recorded before the revised analysis, and we have not fabricated them).
-- If required, ask the professor whether using a **post hoc Spotify threshold as a binary target from the same measure as the numeric target** is acceptable. The revised binary criterion passes the ~0.20 correlation screen but is not independent of the numeric outcome.
-- The student has supplied an Overleaf PDF for review (December 18, 2026). Recompile the final corrected source in Overleaf after removing the obsolete recording label, then keep the current PDF in `report/report.pdf`.
-- Write the **15-task-rated AI postmortem and six first-person answers (500–800 words total)** in `documentation/postmortem.md`, using `documentation/postmortem_evidence.md` and authentic experiences. Do not have the assistant fabricate your reflection.
-- **Presentation update (student report, December 18, 2026):** the instructor no longer requires an oral presentation or recording. The slide PDF remains available while any separate slide-upload requirement is confirmed; no recording link should be needed.
-- Verify the final report and all repository deliverable links as a signed-out visitor, then **email the GitHub repository URL** to the professor with subject `BUAN 314 / 370 PROJECT F26`. Keep the repository public for at least two weeks after sending; see updated instructor instructions above.
+- [x] **AI postmortem:** The student supplied their chosen ratings and personally written responses, which are now published in [documentation/postmortem.md](documentation/postmortem.md). The six written answers total **600 words**, within the required 500–800.
+- [x] **Oral recording:** Professor Levkoff expressly waived self-recording. A recording link is not required for an A; slides remain available as supplementary project material.
+- [ ] **Research interpretation:** Review the model conclusions and documented limitations. The original exploratory expectations were not recorded before the final analysis and must not be invented retroactively.
+- [ ] **Binary-outcome acceptability:** The yes/no outcome is the later Spotify popularity score ≥20, a post hoc threshold of the numeric outcome. Confirm instructor acceptance if necessary; both targets are in-sample and retrospective.
+- [ ] **Final Overleaf synchronization:** The student supplied a previously compiled Overleaf PDF. The report generator now removes outdated “draft” and video placeholders and links the completed postmortem. Recompile the revised LaTeX source in the student's Overleaf account and confirm the exported version matches the public GitHub report.
+- [ ] **Email submission:** After checking that links open while signed out, email **this public GitHub repository link** to the professor with the exact subject `BUAN 314 / 370 PROJECT F26`. Verify the professor's email address against the announcement and university directory. Keep the repo public for **at least two weeks after the email is sent**.
 
 **AI-assistant use statement:** AI assisted with exploratory ideas, source checks, scripts, charts, HTML, LaTeX typesetting and presentation preparation. The student directs the research decisions, verifies claims, writes personal academic interpretations and the candid AI postmortem, and reports any instructor-directed presentation change. Important AI pitfalls caught during this work include a majority-class model that identified zero Billboard hits and a source release-date mismatch that could have contaminated artist-history features.
