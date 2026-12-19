@@ -3,7 +3,7 @@
 
 **Research question:** Does an artist's prior Billboard-derived chart history explain later Spotify popularity beyond a song's acoustic features and release metadata?
 
-**Current status:** This repository contains the revised, reproducible computational analysis and generated report, HTML, slides, charts, and data summaries. **Student-authored interpretation, postmortem, camera-on recording, and actual Overleaf-account compilation remain student responsibilities.** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design should be confirmed. Do not present this as validated live song forecasting.
+**Current status:** This repository contains the revised, reproducible computational analysis and generated report, HTML, slides, charts, and data summaries. **Student-authored interpretation and AI postmortem remain student responsibilities; the student has provided an Overleaf-compiled PDF for review. The student reports that the instructor waived the oral presentation/recording requirement.** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design should be confirmed. Do not present this as validated live song forecasting.
 
 ## Start here: project deliverables
 
@@ -14,10 +14,9 @@
 | Editable LaTeX source | [report/report.tex](report/report.tex) | Generated from `artist_report_template.tex` and verified numeric JSON |
 | Live standalone interactive HTML | **https://tpc12931.github.io/music-analytics/** | Same 8 figure findings rebuilt in inline CSS/JavaScript/SVG; works offline |
 | Self-contained HTML source | [docs/index.html](docs/index.html) | 8 views; scatter filters, tooltips and a two-control explorer |
-| Camera-on slide presentation (editable) | [slides/buan314_presentation_draft.pptx](slides/buan314_presentation_draft.pptx) | 21-slide PptxGenJS deck; student to practice and narrate |
+| Slide deck (editable, retained for reference) | [slides/buan314_presentation_draft.pptx](slides/buan314_presentation_draft.pptx) | Available; oral presentation reportedly waived by instructor |
 | Slide PDF | [slides/buan314_presentation_draft.pdf](slides/buan314_presentation_draft.pdf) | All 8 report figure files represented |
-| 19:33 presentation timing / cues | [slides/presentation_timing.md](slides/presentation_timing.md) | Includes 2-minute live HTML demonstration |
-| Recording | **Not yet provided** | Student must personally film 18–22 minutes with camera + slides |
+| Optional presentation timing / cues | [slides/presentation_timing.md](slides/presentation_timing.md) | Retained as reference; recording reportedly waived |
 | Required AI partnership postmortem | [documentation/postmortem.md](documentation/postmortem.md) | Worksheet / evidence available; student must write authentic responses |
 
 **Project repository:** https://github.com/tpc12931/music-analytics
@@ -92,9 +91,9 @@ Legacy older study scripts (`01_`, `02_`, `05_`–`09_`, `reproduce_models`, `re
 
 - Read, understand, and revise the analysis interpretation in **your own words**; verify all assumptions and true prior EDA expectations (none were recorded before the revised analysis, and we have not fabricated them).
 - If required, ask the professor whether using a **post hoc Spotify threshold as a binary target from the same measure as the numeric target** is acceptable. The revised binary criterion passes the ~0.20 correlation screen but is not independent of the numeric outcome.
-- Import `report/BUAN314_Artist_vs_Song_Overleaf.zip` into your **own Overleaf project**, compile there and verify the PDF. Overleaf has a free plan; a premium subscription is not required for project upload.
+- The student has supplied an Overleaf PDF for review (December 18, 2026). Recompile the final corrected source in Overleaf after removing the obsolete recording label, then keep the current PDF in `report/report.pdf`.
 - Write the **15-task-rated AI postmortem and six first-person answers (500–800 words total)** in `documentation/postmortem.md`, using `documentation/postmortem_evidence.md` and authentic experiences. Do not have the assistant fabricate your reflection.
-- Record and publicly link the **18–22 minute webcam-visible presentation**, including the slide deck, two-minute live HTML demonstration, limitations and postmortem discussion. The `slides/presentation_timing.md` plan totals 19:33.
-- Add the real recording URL to this README and title page, verify the project as a signed-out visitor, then **submit only this repository URL**, as required by the professor's instructions.
+- **Presentation update (student report, December 18, 2026):** the instructor no longer requires an oral presentation or recording. The slide PDF remains available while any separate slide-upload requirement is confirmed; no recording link should be needed.
+- Verify the final report and all repository deliverable links as a signed-out visitor, then **submit only this repository URL** as directed on the course site.
 
-**AI-assistant use statement:** AI assisted with exploratory ideas, source checks, scripts, charts, HTML, LaTeX typesetting and presentation preparation. The student directs the research decisions, verifies claims, writes personal academic interpretations and the candid AI postmortem, and records the narrated presentation. Important AI pitfalls caught during this work include a majority-class model that identified zero Billboard hits and a source release-date mismatch that could have contaminated artist-history features.
+**AI-assistant use statement:** AI assisted with exploratory ideas, source checks, scripts, charts, HTML, LaTeX typesetting and presentation preparation. The student directs the research decisions, verifies claims, writes personal academic interpretations and the candid AI postmortem, and reports any instructor-directed presentation change. Important AI pitfalls caught during this work include a majority-class model that identified zero Billboard hits and a source release-date mismatch that could have contaminated artist-history features.
