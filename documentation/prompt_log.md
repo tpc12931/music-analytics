@@ -14,7 +14,7 @@ Professor Levkoff's Part 3 specifies one entry **after every project prompt**, w
 
 ## A. Recovered user prompts and subsequent work
 
-The following `20` entries are individually identifiable project interactions. They should not be mistaken for an exhaustive count of every historical project message.
+The following `21` entries are individually identifiable project interactions. They should not be mistaken for an exhaustive count of every historical project message.
 
 <a id="p01"></a>
 
@@ -370,6 +370,24 @@ The following `20` entries are individually identifiable project interactions. T
 **Independent record:** [Part 7 interactive plan](interactive_plan.md), [source-number audit](report_number_audit.md), [full rubric audit](swarm_audit_2026-12-21.md).
 
 **Return/correction:** Added the course-requested `interactive_plan.md`, documented numeric-source evidence, and closed the previously overlooked Part 5 gap by exporting a 15-column processed file and validating it in the master pipeline. The local rebuild and new validator passed; no pre-analysis expectations or independent instructor approval were fabricated.
+
+<a id="p21"></a>
+
+### P21 — 2026-12-21 · Instructor approval and final presentation review
+
+**Original user prompt (verbatim):**
+
+> I talked to the professor about the binary regression model and got the ok.
+>
+> is everything else fine? is there anything in this submission that could make me look bad?
+
+**Record quality:** Verbatim user message, current December 21 project discussion. The student's report of a verbal conversation is not a professor email or independently documented faculty approval.
+
+**AI response (one sentence):** Rechecked public report, README, postmortem, dated audits and model caveats for grading or credibility risks, updated current files to reflect student-reported verbal approval, marked old rubric audits as superseded, and preserved outstanding pre-analysis, authorship and submission issues.
+
+**Files changed:** `README.md`, `documentation/submission_checklist.md`, `documentation/swarm_audit_2026-12-21.md`, `documentation/proposal.md`, `documentation/publication_instructions.md`, `documentation/instructor_review_note.md`, `documentation/artist_vs_song_rubric_audit.md`, `documentation/final_submission_audit_2026-12-19.md`, `documentation/dataset_viability.md` (also corrected original publisher name), `documentation/approval_record.md`, `documentation/2026-12-18_final_audit.md`, and this prompt log. No model, dataset, figures, or PDF analytical content was changed.
+
+**Return/correction:** Current documents previously stated the professor's approval was not verified. The student has now reported verbal approval; the result is attributed accurately without representing an email or official written decision.
 
 ## B. Earlier work whose exact prompt text cannot be recovered
 

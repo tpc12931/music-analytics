@@ -22,7 +22,7 @@ The professor has now expressly waived the self-recorded presentation; the recor
 | Slide PDF | [slides/buan314_presentation_draft.pdf](slides/buan314_presentation_draft.pdf) | All 8 report figure files represented |
 | Optional presentation timing / cues | [slides/presentation_timing.md](slides/presentation_timing.md) | Retained as reference; recording reportedly waived |
 | AI partnership postmortem | [documentation/postmortem.md](documentation/postmortem.md) | **Complete:** 15 student-selected ratings, cited task evidence, and six student-written answers (600 words) |
-| AI prompt log | [documentation/prompt_log.md](documentation/prompt_log.md) | 20 recovered project interactions, six earlier source summaries, eight documented loops, three evidence counts; gaps marked rather than invented |
+| AI prompt log | [documentation/prompt_log.md](documentation/prompt_log.md) | 21 recovered project interactions, six earlier source summaries, eight documented loops, three evidence counts; gaps marked rather than invented |
 | Standing project rules | [CLAUDE.md](CLAUDE.md) | Part 3 rules file added retrospectively December 21; logs and evidence must continue to be recorded for future prompts |
 
 **Project repository:** https://github.com/tpc12931/music-analytics
