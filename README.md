@@ -3,7 +3,7 @@
 
 **Research question:** Does an artist's prior Billboard-derived chart history explain later Spotify popularity beyond a song's acoustic features and release metadata?
 
-**Current status:** The research report, analysis code, interactive HTML, figures, reproducibility materials, and the student's **completed AI-assistant postmortem** are in this public repository. The student has supplied the updated final 13-page Overleaf PDF; GitHub's report PDF was independently compiled from the same revised LaTeX source. The instructor expressly waived the recorded presentation. **Method caveat:** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design is unverified. These models are retrospective, not validated release-day forecasts.
+**Current status:** The research report, analysis code, interactive HTML, figures, reproducibility materials, and the student's **completed AI-assistant postmortem** are in this public repository. The student has supplied the updated final 13-page Overleaf PDF; GitHub's report PDF was independently compiled from the same revised LaTeX source. The instructor expressly waived the recorded presentation. **Instructor update (student report, December 21):** Professor Levkoff verbally approved the binary regression model. The outcome remains a post hoc threshold of the numeric target rather than an independent measure of success; this limitation is disclosed. These models are retrospective, not validated release-day forecasts.
 
 ## Instructor's updated final submission instructions — December 18, 2026
 
@@ -37,7 +37,8 @@ The professor has now expressly waived the self-recorded presentation; the recor
 
 ## Read the findings and limitations first
 
-- [Final submission audit (December 19): checked deliverables, CI, and remaining risks](documentation/final_submission_audit_2026-12-19.md)
+- [Current final rubric audit (December 21): verified deliverables and remaining student actions](documentation/swarm_audit_2026-12-21.md)
+- [Earlier audit (December 19, preserved for project history)](documentation/final_submission_audit_2026-12-19.md)
 
 - [Current study methodology and detailed results](documentation/artist_submission_method.md)
 - [Original-data folder and checksum retrieval instructions](data/raw/README.md)
@@ -64,7 +65,7 @@ In the revised unsampled cohort, the numeric Spotify popularity OLS has **R² 0.
 
 ### Critical comparison to original project
 
-The older result **83.25% historical Billboard hit accuracy with zero hits identified** belongs to the old 71,411-row *5:1 case-control* model, not to the new 592,784-row **unsampled** cohort. For the original Billboard label, artist history has r≈0.112 on the revised cohort and still fails the professor's approximate |r|≥0.20 screening criterion. Changing the binary target to a later Spotify score≥20 meets the correlation threshold without resampling, **but the two target definitions are mechanically related**, a limitation the professor may wish to review. This shift was made during exploratory analysis and is clearly marked as post hoc.
+The older result **83.25% historical Billboard hit accuracy with zero hits identified** belongs to the old 71,411-row *5:1 case-control* model, not to the new 592,784-row **unsampled** cohort. For the original Billboard label, artist history has r≈0.112 on the revised cohort and still fails the professor's approximate |r|≥0.20 screening criterion. Changing the binary target to a later Spotify score≥20 meets the correlation threshold without resampling, **but the two target definitions are mechanically related**, a limitation disclosed even though the student reports the professor verbally approved this binary model. This shift was made during exploratory analysis and is clearly marked as post hoc.
 
 ## Original publisher source, ethics, and license
 
@@ -107,7 +108,7 @@ Legacy older study scripts (`01_`, `02_`, `05_`–`09_`, `reproduce_models`, `re
 - [x] **AI postmortem:** The student supplied their chosen ratings and personally written responses, which are now published in [documentation/postmortem.md](documentation/postmortem.md). The six written answers total **600 words**, within the required 500–800.
 - [x] **Oral recording:** Professor Levkoff expressly waived self-recording. A recording link is not required for an A; slides remain available as supplementary project material.
 - [ ] **Research interpretation:** Review the model conclusions and documented limitations. The original exploratory expectations were not recorded before the final analysis and must not be invented retroactively.
-- [ ] **Binary-outcome acceptability:** The yes/no outcome is the later Spotify popularity score ≥20, a post hoc threshold of the numeric outcome. Confirm instructor acceptance if necessary; both targets are in-sample and retrospective.
+- [x] **Binary-outcome approval (student report):** Student reports that Professor Levkoff verbally approved the current binary regression model. The score≥20 target remains post hoc and related to the numeric outcome; both models are in-sample and retrospective. No written approval has been attached.
 - [ ] **Final Overleaf synchronization:** The student supplied a previously compiled Overleaf PDF. The report generator now removes outdated “draft” and video placeholders and links the completed postmortem. The revised 13-page report has been compiled in the student's Overleaf account. The GitHub-hosted report remains a separately compiled version from matching source; the actual Overleaf-exported PDF can optionally replace it for byte-identical source provenance.
 - [ ] **Email submission:** After checking that links open while signed out, email **this public GitHub repository link** to the professor with the exact subject `BUAN 314 / 370 PROJECT F26`. Verify the professor's email address against the announcement and university directory. Keep the repo public for **at least two weeks after the email is sent**.
 
