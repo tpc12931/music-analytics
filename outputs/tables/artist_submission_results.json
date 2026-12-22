@@ -35,23 +35,23 @@
   "binary_outcome": "Spotify popularity >=20 at the snapshot",
   "numeric_ols": {
     "n": 592784,
-    "r2": 0.29362049944759794,
-    "rmse": 9.911389073858615,
+    "r2": 0.2936204994475995,
+    "rmse": 9.911389073858617,
     "coefficients": {
-      "const": 7.416301467843566,
-      "instrumentalness": -3.2910011404975643,
-      "loudness": 0.3249591227436001,
-      "energy": -0.5610059703920816,
+      "const": 7.416301467843578,
+      "instrumentalness": -3.291001140497562,
+      "loudness": 0.32495912274359956,
+      "energy": -0.5610059703920839,
       "explicit_01": 6.817114718123357,
-      "collab_01": 4.652816430469945,
-      "artist_log_weeks_3y": 2.8918513224669993,
-      "artist_chart_active_1y": 4.329647931278018
+      "collab_01": 4.652816430469936,
+      "artist_log_weeks_3y": 2.891851322466995,
+      "artist_chart_active_1y": 4.329647931278022
     },
     "p_values": {
       "const": 0.0,
       "instrumentalness": 0.0,
       "loudness": 0.0,
-      "energy": 1.4092213582107652e-11,
+      "energy": 1.4092213582120352e-11,
       "explicit_01": 0.0,
       "collab_01": 0.0,
       "artist_log_weeks_3y": 0.0,
@@ -60,23 +60,23 @@
   },
   "binary_lpm": {
     "n": 592784,
-    "r2": 0.21706015831246694,
-    "rmse": 0.27906170655721774,
+    "r2": 0.2170601583124676,
+    "rmse": 0.2790617065572178,
     "coefficients": {
-      "const": 0.15971262475895204,
-      "instrumentalness": -0.06778938951475064,
-      "loudness": 0.008569417956675167,
-      "energy": -0.009920728452190894,
-      "explicit_01": 0.13213032348968987,
-      "collab_01": 0.0933122073997082,
-      "artist_log_weeks_3y": 0.06761729751162036,
+      "const": 0.15971262475895223,
+      "instrumentalness": -0.06778938951475075,
+      "loudness": 0.00856941795667515,
+      "energy": -0.009920728452190917,
+      "explicit_01": 0.13213032348968995,
+      "collab_01": 0.09331220739970805,
+      "artist_log_weeks_3y": 0.06761729751162028,
       "artist_chart_active_1y": 0.10629650666245483
     },
     "p_values": {
       "const": 0.0,
       "instrumentalness": 0.0,
       "loudness": 0.0,
-      "energy": 2.1965589492128665e-05,
+      "energy": 2.1965589492137762e-05,
       "explicit_01": 0.0,
       "collab_01": 0.0,
       "artist_log_weeks_3y": 0.0,
@@ -99,42 +99,42 @@
   },
   "audio_only_numeric_ols": {
     "n": 592784,
-    "r2": 0.14500760746869368,
+    "r2": 0.14500760746869268,
     "rmse": 10.90427024846237,
     "coefficients": {
-      "const": 10.874165695057155,
-      "instrumentalness": -4.40424178747898,
-      "loudness": 0.4064661920203344,
-      "energy": -1.2855537084271995,
-      "explicit_01": 9.436529791247061,
-      "collab_01": 5.959971433103959
+      "const": 10.874165695057162,
+      "instrumentalness": -4.404241787478976,
+      "loudness": 0.40646619202033435,
+      "energy": -1.2855537084271993,
+      "explicit_01": 9.436529791247041,
+      "collab_01": 5.959971433103955
     },
     "p_values": {
       "const": 0.0,
       "instrumentalness": 0.0,
       "loudness": 0.0,
-      "energy": 4.9235304700100557e-45,
+      "energy": 4.923530470035084e-45,
       "explicit_01": 0.0,
       "collab_01": 0.0
     }
   },
   "audio_only_binary_lpm": {
     "n": 592784,
-    "r2": 0.10048999628099986,
-    "rmse": 0.29911558899346136,
+    "r2": 0.10048999628099953,
+    "rmse": 0.2991155889934614,
     "coefficients": {
-      "const": 0.24144757965256775,
-      "instrumentalness": -0.09417213245721717,
+      "const": 0.24144757965256744,
+      "instrumentalness": -0.09417213245721719,
       "loudness": 0.010496291742555197,
-      "energy": -0.026952752260746407,
-      "explicit_01": 0.194130265586921,
-      "collab_01": 0.12432127537793462
+      "energy": -0.0269527522607463,
+      "explicit_01": 0.19413026558692095,
+      "collab_01": 0.12432127537793457
     },
     "p_values": {
       "const": 0.0,
       "instrumentalness": 0.0,
       "loudness": 0.0,
-      "energy": 5.138043196077167e-27,
+      "energy": 5.1380431960946106e-27,
       "explicit_01": 0.0,
       "collab_01": 0.0
     },
@@ -155,27 +155,27 @@
   },
   "original_billboard_hit_lpm_diagnostic_only": {
     "n": 592784,
-    "r2": 0.016548388735769914,
-    "rmse": 0.0520576251040321,
+    "r2": 0.01654838873577036,
+    "rmse": 0.05205762510403209,
     "coefficients": {
-      "const": 0.005867141865451085,
-      "instrumentalness": -0.001125123035453925,
-      "loudness": 0.00040097911900467627,
-      "energy": -0.0024622755666164195,
+      "const": 0.0058671418654510496,
+      "instrumentalness": -0.0011251230354538844,
+      "loudness": 0.0004009791190046755,
+      "energy": -0.0024622755666164086,
       "explicit_01": 0.00986096750106634,
-      "collab_01": -0.006433829323921862,
-      "artist_log_weeks_3y": 0.003451041524383991,
-      "artist_chart_active_1y": 0.005093520344263887
+      "collab_01": -0.006433829323921843,
+      "artist_log_weeks_3y": 0.0034510415243839917,
+      "artist_chart_active_1y": 0.005093520344263892
     },
     "p_values": {
-      "const": 3.6531913927142875e-40,
-      "instrumentalness": 5.053369078497186e-09,
-      "loudness": 1.5290206808755493e-67,
-      "energy": 1.6382702579045672e-08,
-      "explicit_01": 9.974423201926275e-232,
-      "collab_01": 2.1791367201629856e-124,
+      "const": 3.6531913927326518e-40,
+      "instrumentalness": 5.0533690785035165e-09,
+      "loudness": 1.5290206808821738e-67,
+      "energy": 1.6382702579061167e-08,
+      "explicit_01": 9.97442320194421e-232,
+      "collab_01": 2.1791367201663676e-124,
       "artist_log_weeks_3y": 0.0,
-      "artist_chart_active_1y": 1.9405738082402616e-55
+      "artist_chart_active_1y": 1.940573808238804e-55
     },
     "prevalence": 0.002763232475910281,
     "accuracy": 0.9972367675240897,
@@ -192,14 +192,14 @@
     "predicted_above_one": 0,
     "outside_0_1_share": 0.3788951793570677
   },
-  "audio_only_billboard_hit_r2": 0.005945607165983691,
+  "audio_only_billboard_hit_r2": 0.005945607165985134,
   "threshold_sensitivity": [
     {
       "threshold": 20,
       "n": 592784,
       "prevalence": 0.11201213258117627,
       "r_with_artist_chart_history": 0.39391424555595284,
-      "r2": 0.21706015831246694,
+      "r2": 0.2170601583124676,
       "tp": 13173,
       "fp": 6631
     },
@@ -208,7 +208,7 @@
       "n": 592784,
       "prevalence": 0.08467671192204917,
       "r_with_artist_chart_history": 0.37974794506469295,
-      "r2": 0.1974196063423196,
+      "r2": 0.1974196063423208,
       "tp": 3902,
       "fp": 1890
     },
@@ -217,7 +217,7 @@
       "n": 592784,
       "prevalence": 0.06296391265621204,
       "r_with_artist_chart_history": 0.3564069241986635,
-      "r2": 0.17282317214421727,
+      "r2": 0.1728231721442165,
       "tp": 419,
       "fp": 106
     },
@@ -226,7 +226,7 @@
       "n": 592784,
       "prevalence": 0.046084239790547654,
       "r_with_artist_chart_history": 0.325655048726603,
-      "r2": 0.1446449718083297,
+      "r2": 0.14464497180832903,
       "tp": 0,
       "fp": 0
     },
@@ -235,7 +235,7 @@
       "n": 592784,
       "prevalence": 0.03318746794785284,
       "r_with_artist_chart_history": 0.2904098291807989,
-      "r2": 0.11671066356607818,
+      "r2": 0.11671066356608195,
       "tp": 0,
       "fp": 0
     },
@@ -244,7 +244,7 @@
       "n": 592784,
       "prevalence": 0.023225998002645146,
       "r_with_artist_chart_history": 0.2546413537318335,
-      "r2": 0.09094578116035856,
+      "r2": 0.0909457811603569,
       "tp": 0,
       "fp": 0
     },
@@ -253,14 +253,14 @@
       "n": 592784,
       "prevalence": 0.015251761181138492,
       "r_with_artist_chart_history": 0.2169534318293987,
-      "r2": 0.06641951102062738,
+      "r2": 0.06641951102062948,
       "tp": 0,
       "fp": 0
     }
   ],
   "scenarios": [
     {
-      "case": "New artist; ordinary track",
+      "case": "No prior weeks",
       "artist_chart_weeks_previous_3y": 0,
       "assumed_recent_artist_chart_activity": 0,
       "feature_values": {
@@ -272,11 +272,11 @@
         "artist_log_weeks_3y": 0.0,
         "artist_chart_active_1y": 0
       },
-      "fitted_popularity": 4.031719662827508,
-      "fitted_popular20_linear_probability": 0.07320611238173053
+      "fitted_popularity": 4.031719662827523,
+      "fitted_popular20_linear_probability": 0.07320611238173089
     },
     {
-      "case": "Returning artist; non-explicit collaboration",
+      "case": "12 weeks, active last year",
       "artist_chart_weeks_previous_3y": 12,
       "assumed_recent_artist_chart_activity": 1,
       "feature_values": {
@@ -284,28 +284,28 @@
         "loudness": -9.431,
         "energy": 0.551,
         "explicit_01": 0,
-        "collab_01": 1,
+        "collab_01": 0,
         "artist_log_weeks_3y": 2.5649493574615367,
         "artist_chart_active_1y": 1
       },
-      "fitted_popularity": 20.431636216011498,
-      "fitted_popular20_linear_probability": 0.44624977024960977
+      "fitted_popularity": 15.778819785541558,
+      "fitted_popular20_linear_probability": 0.35293756284990174
     },
     {
-      "case": "Established artist; explicit solo track",
+      "case": "100 weeks, active last year",
       "artist_chart_weeks_previous_3y": 100,
       "assumed_recent_artist_chart_activity": 1,
       "feature_values": {
         "instrumentalness": 0.003275,
         "loudness": -9.431,
-        "energy": 0.6010000000000001,
-        "explicit_01": 1,
+        "energy": 0.551,
+        "explicit_01": 0,
         "collab_01": 0,
         "artist_log_weeks_3y": 4.61512051684126,
         "artist_chart_active_1y": 1
       },
-      "fitted_popularity": 28.49667438368126,
-      "fitted_popular20_linear_probability": 0.6231988831505043
+      "fitted_popularity": 21.707609964077502,
+      "fitted_popular20_linear_probability": 0.49156459608342395
     }
   ],
   "groups": [

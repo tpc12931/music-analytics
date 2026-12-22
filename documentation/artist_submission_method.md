@@ -13,7 +13,7 @@ The earlier Billboard hit/non-hit label remains available for descriptive and sa
 ## Data provenance and analytic population
 
 - Publisher: **MusicOSet v2** (Silva, Mota, Moro), https://doi.org/10.5281/zenodo.4904639, published October 2019.
-- Official checksum-verified archives: `additional.zip` (MD5 `88626a90c7f4bdf0cfdb6c39a2c2fd31`) and `musicoset_popularity.zip` (MD5 `f14c16252f1cb3af49f5f8fad56deaaa`). Public GitHub excludes raw files to avoid re-redistribution pending clarification of source licensing.
+- Official checksum-verified archives: `additional.zip` (MD5 `88626a90c7f4bdf0cfdb6c39a2c2fd31`) and `musicoset_popularity.zip` (MD5 `f14c16252f1cb3af49f5f8fad56deaaa`). The current package uses a download script. See [provenance](data_provenance.md) for the CC BY 4.0 attribution.
 - Expanded source: **911,027** songs, comprising **11,959 labeled historical Hot 100 hits** and **899,068 non-hit songs** by artists who have charted. The source is not all music ever released.
 - **7,653** labeled hit tracks have a first observed chart week **on or before** their *stored* release date, possibly due to reissues or later album releases; source release dates are not necessarily original first-release times.
 - Focus on recorded song release dates January 1, 2010–December 29, 2018, excluding hit records that had already charted on/before stored release, plus incomplete source values.
@@ -24,11 +24,11 @@ The earlier Billboard hit/non-hit label remains available for descriptive and sa
 
 Five originally used acoustic/metadata inputs: instrumentalness (0–1), loudness (dB), energy (0–1), explicit flag (0/1), and collaboration flag (0/1). Artist history comes exclusively from weekly `artist_chart.csv` dated **at least 28 days before the stored release date**: `artist_log_weeks_3y = ln(1 + distinct chart weeks in preceding 1095 days)` and `artist_chart_active_1y` (whether any weekly artist record occurs during the preceding year). First credited Spotify artist ID is a practical proxy for primary artist, not validated artist role. **Later artist Spotify follower/popularity snapshots are not used.**
 
-Final **numeric** model: ordinary least squares for 0–100 popularity score. Final **binary** model: ordinary least squares linear probability model for score ≥20 at 0.5 classification cutoff. Both use the **same 592,784 complete rows and same seven predictors**. The audio-only variants are supplemental nested-model descriptive comparisons; their in-sample R² cannot exceed that of the combined model, by construction. No logistic regression or train/test procedure is claimed.
+Final **numeric** model: ordinary least squares for 0–100 popularity score. Final **binary** model: ordinary least squares linear probability model for score ≥20 at 0.5 classification cutoff. Both use the **same 592,784 complete rows and same seven predictors**. The audio and metadata variants are supplemental nested-model descriptive comparisons; their in-sample R² cannot exceed that of the combined model, by construction. No logistic regression or train/test procedure is claimed.
 
 ## Results from raw-source reanalysis
 
-| Metric | Audio-only OLS | Audio + artist-history OLS |
+| Metric | Audio and metadata OLS | Audio + artist-history OLS |
 |---|---:|---:|
 | Numeric popularity R² (in sample) | 0.1450 | **0.2936** |
 | Numeric RMSE (Spotify points) | 10.9043 | **9.9114** |

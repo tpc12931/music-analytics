@@ -11,7 +11,7 @@
 
 **Leakage checks:** Data's Spotify and artist Spotify popularity snapshots were captured after release and are not used as predictors. Pre-release chart exposure ends 28 days before stored release date. Records with original chart appearance on or before stored release date are excluded when the source labels them hits; 7,653 historic hits trigger this full-source inconsistency. Do not claim that these checks establish true first-release times for the surviving tracks.
 
-**Biases and reuse:** The published nonhit records come only from artists who have appeared on Billboard. Missing audio fields occur disproportionately in nonhits. Academic research from the published data is possible, but no permission to republish the raw 58MB expanded archive has been independently verified. Avoid putting raw source content in GitHub. Data reference and verified checksums allow a stranger to retrieve source independently.
+**Biases and reuse:** The published nonhit records come only from artists who have appeared on Billboard. Missing audio fields occur disproportionately in nonhits. [MusicOSet v2](https://zenodo.org/records/4904639) is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The [provenance record](data_provenance.md) identifies the archived inputs.
 
 **Primary success test:** Pearson `r(artist history, numeric Spotify popularity)=+0.4514` and `r(artist history, score>=20)=+0.3939`; the original historic Billboard label only has `r=+0.1121` on unsampled study rows. The binary success target is the same later Spotify score thresholded at 20; threshold selected during exploration, not independent of the numeric outcome.
 

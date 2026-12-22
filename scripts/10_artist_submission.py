@@ -17,7 +17,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import statsmodels.api as sm
+from types import SimpleNamespace
+from scipy.stats import t
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=Path(os.environ.get('BUAN_DATA_DIR', ROOT/'data'/'raw'))
@@ -95,14 +96,25 @@ PROCESSED.mkdir(parents=True,exist_ok=True)
 PROCESSED_COLS=['song_id','primary_artist_id','release_date','popularity',
                 'popular20','hit']+PRED+['artist_weeks_prior_3y','artist_weeks_prior_1y']
 valid[PROCESSED_COLS].to_csv(PROCESSED/'song_model_2010_2018.csv.gz',
-                             index=False,compression='gzip')
-X=sm.add_constant(valid[PRED],has_constant='add')
-Xaudio=sm.add_constant(valid[AUDIO],has_constant='add')
+                             index=False,compression={'method':'gzip','mtime':0})
+def design(cols):
+    x=valid[cols].astype(float).copy()
+    x.insert(0,'const',1.)
+    return x
+X=design(PRED)
+Xaudio=design(AUDIO)
 OUTCOMES={'popularity':'Spotify popularity (0–100 snapshot)',
           'popular20':'Spotify popularity >=20 at the snapshot'}
 
 def fit(y,x):
-    f=sm.OLS(y,x).fit();pred=f.predict(x)
+    a=x.to_numpy()
+    beta,_,rank,_=np.linalg.lstsq(a,y.to_numpy(dtype=float),rcond=None)
+    assert rank==len(beta)
+    pred=pd.Series(a@beta,index=y.index)
+    rss=((pred-y)**2).sum()
+    df=len(y)-rank
+    se=np.sqrt(np.diag(np.linalg.inv(a.T@a))*rss/df)
+    f=SimpleNamespace(params=pd.Series(beta,index=x.columns),rsquared=1-rss/((y-y.mean())**2).sum(),pvalues=pd.Series(2*t.sf(abs(beta/se),df),index=x.columns))
     row={'n':int(len(y)),'r2':float(f.rsquared),'rmse':float(np.sqrt(np.mean((pred-y)**2))),
          'coefficients':{k:float(v) for k,v in f.params.items()},
          'p_values':{k:float(v) for k,v in f.pvalues.items()}}
@@ -138,9 +150,7 @@ for threshold in (20,25,30,35,40,45,50):
 
 # Three operational examples. All predictor values are in the source's observed ranges.
 med=valid[['instrumentalness','loudness','energy']].median().to_dict()
-scenarios=[('New artist; ordinary track',0,0,0,0,0),
-           ('Returning artist; non-explicit collaboration',12,1,0,1,0),
-           ('Established artist; explicit solo track',100,1,1,0,1)]
+scenarios=[('No prior weeks',0,0,0,0,0),('12 weeks, active last year',12,1,0,0,0),('100 weeks, active last year',100,1,0,0,0)]
 scenario_rows=[]
 for name,weeks,recent,explicit,collab,energy_delta in scenarios:
     row={'const':1,'instrumentalness':float(med['instrumentalness']),
@@ -179,7 +189,11 @@ for activity in [0,1]:
 
 corr_fields=['popularity','popular20','hit','instrumentalness','loudness','energy','explicit_01',
              'collab_01','artist_log_weeks_3y','artist_chart_active_1y']
+corr_fields+=['artist_weeks_prior_3y','artist_weeks_prior_1y']
+assert set(corr_fields)==set(valid[PROCESSED_COLS].select_dtypes(include='number').columns)
 corr=valid[corr_fields].corr()
+corr_labels=['Spotify score','Score ≥20','Billboard hit','Instrumentalness','Loudness (dB)','Energy','Explicit','Collaboration','Log history','Active last year','Weeks (3 yr)','Weeks (1 yr)']
+
 
 def density_matrix(x,y,xbins,ybins):
     m,x_e,y_e=np.histogram2d(x,y,bins=[xbins,ybins]);return {'counts':m.astype(int).T.tolist(),
@@ -187,11 +201,12 @@ def density_matrix(x,y,xbins,ybins):
 fit_density=density_matrix(pop_pred.to_numpy(),valid.popularity.to_numpy(),np.arange(-35,116,5),np.arange(0,106,5))
 residual=valid.popularity.to_numpy()-pop_pred.to_numpy()
 resid_density=density_matrix(pop_pred.to_numpy(),residual,np.arange(-35,116,5),np.arange(-80,106,5))
-prob_edges=np.linspace(-.3,1.1,57)
+prob_edges=np.arange(np.floor(bin_pred.min()*40),np.ceil(bin_pred.max()*40)+1)/40
 probhist={}
 for flag in [0,1]:
     vals=bin_pred.to_numpy()[valid.popular20.to_numpy()==flag]
     c,_=np.histogram(vals,bins=prob_edges)
+    assert c.sum()==len(vals)
     probhist[str(flag)]={'n':len(vals),'counts':c.astype(int).tolist()}
 
 edges=[-1,0,12,52,104,10000]
@@ -243,7 +258,7 @@ results={
             'artist history supports across-artist explanations; within-artist earlier pilot showed little incremental benefit']}
 (TAB/'artist_submission_results.json').write_text(json.dumps(results,indent=2))
 
-visual={'source':'MusicOSet v2, release-chronology-screened cohort','n':len(valid),
+visual={'labels':corr_labels,'source':'MusicOSet v2, release-chronology-screened cohort','n':len(valid),
     'palette':PALETTE,'bin_edges_popularity':E.tolist(),'popularity_histograms':hists,
     'scatter_sample':scatter,'boxplot_groups':groups,
     'correlation_fields':corr_fields,'correlation':np.round(corr.values,5).tolist(),
@@ -277,7 +292,7 @@ for explicit in [0,1]:
  for collab in [0,1]:
     z=sample[(sample.explicit_01==explicit)&(sample.collab_01==collab)]
     ax.scatter(z.artist_log_weeks_3y,z.popularity,s=16,alpha=.43,
-        c=PALETTE['established'] if explicit else PALETTE['new'],marker='^' if collab else 'o',
+        c=PALETTE['established'] if explicit else PALETTE['new'],marker='s' if collab else 'o',
         label=f"{'Explicit' if explicit else 'Not explicit'} / {'collaboration' if collab else 'solo'}")
 ax.set(xlabel='ln(1 + previous artist-chart weeks in three years)',ylabel='Spotify popularity (0–100 snapshot)',
  title='Artist history relates to popularity across song types')
@@ -297,8 +312,8 @@ finish('13_popularity_by_artist_and_collab.png',fig)
 
 # 14 Pearson heatmap: all main numeric and 0/1 targets
 fig,ax=plt.subplots(figsize=(9.3,7.1))
-im=ax.imshow(corr,vmin=-1,vmax=1,cmap='BrBG');ax.set_xticks(range(len(corr_fields)),corr_fields,rotation=43,ha='right',fontsize=8)
-ax.set_yticks(range(len(corr_fields)),corr_fields,fontsize=8)
+im=ax.imshow(corr,vmin=-1,vmax=1,cmap=matplotlib.colors.LinearSegmentedColormap.from_list('signed',['#d55e00','white','#16708a']));ax.set_xticks(range(len(corr_fields)),corr_labels,rotation=43,ha='right',fontsize=8)
+ax.set_yticks(range(len(corr_fields)),corr_labels,fontsize=8)
 for i in range(len(corr_fields)):
  for j in range(len(corr_fields)):
     ax.text(j,i,f'{corr.iloc[i,j]:.2f}',ha='center',va='center',fontsize=7,
@@ -311,17 +326,17 @@ finish('14_artist_correlation_heatmap.png',fig)
 from matplotlib.colors import LogNorm
 fig,ax=plt.subplots()
 hb=ax.pcolormesh(fit_density['x_edges'],fit_density['y_edges'],
-    np.ma.masked_equal(np.array(fit_density['counts']),0),norm=LogNorm(vmin=1),cmap='YlGnBu',shading='flat')
+    np.ma.masked_equal(np.array(fit_density['counts']),0),norm=LogNorm(vmin=1),cmap=matplotlib.colors.LinearSegmentedColormap.from_list('density',['#eaf2f4','#16708a']),shading='flat')
 ax.plot([0,100],[0,100],'--',color=PALETTE['new'],linewidth=1)
 fig.colorbar(hb,ax=ax,label='Number of songs per grid cell (log scale)')
 ax.set(xlabel='In-sample OLS fitted Spotify popularity',ylabel='Observed Spotify popularity',
-       title=f"Artist + audio model explains {main_num['r2']:.1%} of popularity variation",xlim=(-30,110),ylim=(0,105))
+       title=f"Combined model explains {main_num['r2']:.1%} of popularity variation",xlim=(-30,110),ylim=(0,105))
 finish('15_artist_popularity_actual_vs_fitted.png',fig)
 
 # 16 residuals vs fitted: same 2D density bins in the HTML report.
 fig,ax=plt.subplots()
 hb=ax.pcolormesh(resid_density['x_edges'],resid_density['y_edges'],
-    np.ma.masked_equal(np.array(resid_density['counts']),0),norm=LogNorm(vmin=1),cmap='YlGnBu',shading='flat')
+    np.ma.masked_equal(np.array(resid_density['counts']),0),norm=LogNorm(vmin=1),cmap=matplotlib.colors.LinearSegmentedColormap.from_list('density',['#eaf2f4','#16708a']),shading='flat')
 ax.axhline(0,color=PALETTE['new'],linestyle='--',linewidth=1)
 fig.colorbar(hb,ax=ax,label='Number of songs per grid cell (log scale)')
 ax.set(xlabel='In-sample OLS fitted Spotify popularity',ylabel='Residual (observed minus fitted, score points)',
@@ -335,7 +350,7 @@ for flag,color,name in [(0,PALETTE['new'],'Below 20'),(1,PALETTE['established'],
     ax.hist(v,bins=prob_edges,alpha=.53,density=True,color=color,label=f'{name} (n={len(v):,})')
 ax.axvline(.5,color=PALETTE['ink'],linestyle='--',label='0.5 classification cutoff')
 ax.set(xlabel='In-sample fitted linear probability (unbounded)',ylabel='Density',
- title=f"Artist history enables classification above the {main_bin['majority_baseline']:.1%} baseline")
+ title=f"Classification accuracy narrowly exceeds the {main_bin['majority_baseline']:.1%} baseline")
 ax.legend(frameon=False);finish('17_artist_popular20_probability_distribution.png',fig)
 
 # 18 recent historical artist activity vs later >=20 share

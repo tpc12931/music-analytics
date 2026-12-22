@@ -6,7 +6,7 @@ on:
     paths:
       - 'scripts/**'
       - 'report/artist_report_template.tex'
-      - 'docs/artist_template.html'
+      - 'docs/index.html'
       - 'slides/build_artist_slides.js'
       - 'requirements.txt'
       - 'package.json'
@@ -50,9 +50,10 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add outputs/figures/1*.png outputs/tables/artist_submission_results.json outputs/tables/artist_visual_data.json outputs/tables/eda/*.csv docs/index.html report/report.tex report/report.pdf report/BUAN314_Artist_vs_Song_Overleaf.zip slides/buan314_presentation_draft.pptx slides/buan314_presentation_draft.pdf
+          git add outputs/figures/1*.png outputs/tables/artist_submission_results.json outputs/tables/artist_visual_data.json outputs/tables/eda/*.csv docs/index.html report/report.tex report/report.pdf report/BUAN314_Artist_vs_Song_Overleaf.zip presentation/Artist_vs_Song.pptx presentation/Artist_vs_Song.pdf documentation/report_numbers.csv
           if git diff --cached --quiet; then echo 'Generated outputs already current'; exit 0; fi
           git commit -m 'Rebuild revised Artist vs Song final research artifacts'
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+

@@ -12,7 +12,7 @@ catch(_){
 
 const root=path.join(__dirname,'..');const j=JSON.parse(fs.readFileSync(path.join(root,'outputs/tables/artist_submission_results.json'),'utf8'));
 const P={navy:'183146',teal:'16708A',orange:'D55E00',paper:'F8FAFB',muted:'566B78',line:'DDE6EC',white:'FFFFFF',gray:'EEF2F5'};
-const pptx=new pptxgen();pptx.layout='LAYOUT_WIDE';pptx.author='BUAN 314 draft';pptx.title='Does the Artist Matter More Than the Song?';pptx.subject='Historical artist-chart history and audio features in MusicOSet v2';
+const pptx=new pptxgen();pptx.layout='LAYOUT_WIDE';pptx.author='Thomas Coward';pptx.title='Does the Artist Matter More Than the Song?';pptx.subject='Historical artist-chart history and audio features in MusicOSet v2';
 pptx.lang='en-US';const S=pptx.ShapeType;
 const W=13.333,H=7.5;
 const sec=(n)=>String(n).padStart(2,'0');
@@ -22,7 +22,7 @@ function slide(title,kicker='MUSIC ANALYTICS · REVISED PROJECT'){
  s.addText(kicker,{x:.74,y:.36,w:11.8,h:.23,fontSize:10,bold:true,charSpacing:1.3,color:P.teal,margin:0});
  s.addText(title,{x:.74,y:.75,w:11.8,h:.83,fontFace:'Aptos Display',fontSize:28,bold:true,color:P.navy,breakLine:false,margin:0,valign:'mid'});
  s.addShape(S.line,{x:.74,y:7.02,w:11.75,h:0,line:{color:P.line,width:.8}});
- s.addText('BUAN 314  |  MusicOSet v2  |  Student interpretation review required',{x:.74,y:7.14,w:11.3,h:.17,fontSize:9,color:P.muted,margin:0});
+ s.addText('BUAN 314  |  MusicOSet v2  |  Thomas Coward',{x:.74,y:7.14,w:11.3,h:.17,fontSize:9,color:P.muted,margin:0});
  s.addText(sec(pptx._slides.length),{x:12.04,y:7.12,w:.40,h:.19,fontSize:10,color:P.muted,align:'right',margin:0});
  return s;
 }
@@ -32,7 +32,7 @@ function claim(s,lines,options={}){let y=options.y??1.7;let sz=options.size??21;
 function stat(s,x,y,value,label,color=P.teal){s.addShape(S.roundRect,{x,y,w:3.75,h:1.54,rectRadius:.12,fill:{color:P.white},line:{color:P.line,width:1}});
  s.addText(value,{x:x+.20,y:y+.20,w:3.37,h:.64,fontSize:33,bold:true,color,margin:0});
  s.addText(label,{x:x+.20,y:y+.99,w:3.32,h:.38,fontSize:13,color:P.muted,breakLine:false,margin:0})}
-function figure(s,file,sourceNote){const p=path.join(root,'outputs','figures',file);s.addImage({path:p,...imageSizingContain(p,.68,1.59,11.98,4.94)});
+function figure(s,file,sourceNote){const p=path.join(root,'outputs','figures',file);s.addImage({path:p,altText:file.replace(/^[0-9]*_/,'').replace(/_./g,x=>' '+x[1]).replace('.png',''),...imageSizingContain(p,.68,1.59,11.98,4.94)});
  s.addText(sourceNote||`MusicOSet v2 · 2010–2018 · n=${j.models_n.toLocaleString()}`,
  {x:.82,y:6.59,w:11.62,h:.22,fontSize:10,color:P.muted,align:'center',margin:0});}
 function notes(s,cues){s.addNotes(`Cue phrases: ${cues.join(' · ')}\n[Sources]\nMusicOSet original data: https://doi.org/10.5281/zenodo.4904639\nAnalysis and code: https://github.com/tpc12931/music-analytics/blob/main/scripts/10_artist_submission.py\nModel table: https://github.com/tpc12931/music-analytics/blob/main/outputs/tables/artist_submission_results.json\n[/Sources]`)}
@@ -46,14 +46,14 @@ s=slide('Recorded release dates need chronology screening');claim(s,['7,653 labe
 s=slide('Past chart activity separates later popularity distributions');figure(s,'11_artist_popularity_distribution.png');notes(s,['Two distributions','Source snapshot','Not causal']);
 s=slide('Artist visibility matters across multiple song types');figure(s,'12_artist_history_scatter.png','MusicOSet v2 · deterministic scatter sample of 2,200 songs');notes(s,['Acoustic controls','Explicit and collaboration','Scatter is sample']);
 s=slide('The pattern persists across solo and collaborative tracks');figure(s,'13_popularity_by_artist_and_collab.png');notes(s,['Four groups','Median spread','Confounders remain']);
-s=slide('Two Spotify outcomes pass the correlation screen');figure(s,'14_artist_correlation_heatmap.png');notes(s,['Numeric r 0.451','Binary r 0.394','Billboard r 0.112']);
 s=slide('More past chart weeks correspond to higher future-snapshot rates');figure(s,'18_artist_history_bucket_rates.png');notes(s,['Five exposure levels','Zero prior 5.2','Most prior 76.9']);
-s=slide('Artist history raises in-sample popularity R²');stat(s,.75,1.84,'0.145','Audio-only linear model');stat(s,4.81,1.84,'0.294','Audio + artist-history model');stat(s,8.87,1.84,'9.91','Combined RMSE, score points');claim(s,['The models fit the same rows; adding terms cannot lower in-sample R²','Association is not a validated launch-day prediction'],{y:4.16,size:18,gap:.82});notes(s,['Nested models','In sample','RMSE meaning']);
+s=slide('Two Spotify outcomes pass the correlation screen');figure(s,'14_artist_correlation_heatmap.png');notes(s,['Numeric r 0.451','Binary r 0.394','Billboard r 0.112']);
+s=slide('Artist history raises in-sample popularity R²');stat(s,.75,1.84,'0.145','Audio and metadata');stat(s,4.81,1.84,'0.294','Song features + artist history');stat(s,8.87,1.84,'9.91','Combined RMSE, score points');claim(s,['The models fit the same rows; adding terms cannot lower in-sample R²','Association is not a validated launch-day prediction'],{y:4.16,size:18,gap:.82});notes(s,['Nested models','In sample','RMSE meaning']);
 s=slide('The numeric model still leaves substantial unexplained error');figure(s,'15_artist_popularity_actual_vs_fitted.png');notes(s,['Actual versus fitted','Wide dispersion','Not validated']);
 s=slide('Residuals reveal persistent variation beyond the model');figure(s,'16_artist_popularity_residuals.png');notes(s,['Residual definition','Point units','Missing promotion']);
 s=slide('The binary cutoff improves modestly on the baseline');stat(s,.75,1.85,'89.90%','Combined model accuracy');stat(s,4.81,1.85,'88.80%','Always-below-20 baseline');stat(s,8.87,1.85,'19.84%','Positive-class recall');claim(s,['13,173 true positives; 53,226 above-threshold songs missed','14.90% of fitted linear probabilities are outside [0,1]'],{y:4.18,size:18,gap:.83});notes(s,['Accuracy difference','Missed positives','Out of bounds']);
 s=slide('High accuracy can conceal many missed above-threshold tracks');figure(s,'17_artist_popular20_probability_distribution.png');notes(s,['Two class shapes','0.5 threshold','Linear probability']);
-s=slide('Three cases show how the same audio profile changes');
+s=slide('Only artist history changes across three solo tracks');
 const cases=j.scenarios;let y=1.85;
 for(let i=0;i<3;i++){const a=cases[i];s.addShape(S.roundRect,{x:.82,y:y+i*1.38,w:11.75,h:1.17,rectRadius:.09,fill:{color:P.white},line:{color:P.line}});
 s.addText(a.case,{x:1.09,y:y+.20+i*1.38,w:6.2,h:.38,fontSize:19,bold:true,color:P.navy,margin:0});
@@ -62,7 +62,7 @@ notes(s,['Hold audio median','Three artist histories','Scores not calibrated']);
 s=slide('Billboard chart entry remains a separate, weaker outcome');claim(s,['On the unsampled cohort, history-to-hit correlation is 0.112','Original 0.5-cutoff hit model identifies zero Billboard hits','New score ≥20 target is derived from the numeric Spotify score'],{y:1.75,size:19.5,gap:1.20});notes(s,['Label distinction','Professor screen','Transparency']);
 s=slide('Recognition supports comparisons across artists, not selection within');claim(s,['Prior chart history adds information across different artists','Same-artist match sensitivity did not improve hit recall','Use these results for context, not as automatic recommendations'],{y:1.81,size:20.5,gap:1.19});notes(s,['Within artist check','No causal proof','Human editorial']);
 s=slide('A responsible next step requires better timed evidence');claim(s,['Verify original song release times and artist exposure','Add marketing, playlist, first-week and audience signals','Test forward in time before proposing allocation optimization'],{y:1.84,size:20.5,gap:1.18});notes(s,['Timestamp problem','Additional variables','BUAN 381']);
-s=slide('The assistant helped, but student judgment is essential');claim(s,['Strong partnership examples: data audit and reproducible figures','Failures to examine: hidden class baseline and release-date mismatch','Student writes personal 15-task reflection, then records presentation'],{y:1.81,size:19.7,gap:1.16});notes(s,['Specific prompt log','What needed correction','Student postmortem']);
 s=slide('The recommendation: human review, not automated ranking');titleText(s,'Use artist history as context.','Keep discovery breadth, acknowledge uncertainty, and test prospectively before using scores to allocate spotlight slots.');notes(s,['Main takeaway','Limitations candid','Discussion']);
+s=slide('The assistant helped, but student judgment is essential');claim(s,['AI helped test datasets and assemble the report','The pilot missed every hit despite 83.25% accuracy','Next time, check dates and the baseline before drafting the report'],{y:1.81,size:19.7,gap:1.16});notes(s,['Specific prompt log','What needed correction','Student postmortem']);
 for(let sl of pptx._slides)warnIfSlideElementsOutOfBounds(sl,pptx);
-const out=path.join(__dirname,'buan314_presentation_draft.pptx');pptx.writeFile({fileName:out}).then(()=>console.log('Wrote revised presentation:',out,'slides',pptx._slides.length));
+const out=path.join(root,'presentation','Artist_vs_Song.pptx');pptx.writeFile({fileName:out}).then(()=>console.log('Wrote revised presentation:',out,'slides',pptx._slides.length));

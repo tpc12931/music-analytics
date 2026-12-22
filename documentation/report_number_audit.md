@@ -1,6 +1,6 @@
 # Part 10.2 — Quantitative findings and report-number audit
 
-**Reconciled December 21, 2026.** This audit checks the **quantitative claims and model coefficients** in the 13-page final Overleaf PDF against the versioned computed outputs. It is a reproducible source ledger, not an instruction to edit the numerical values by hand. The reviewed user-supplied export is `BUAN314_Artist_vs_Song_Final_Overleaf.pdf`; the separately compiled public GitHub PDF has matching corrected LaTeX content. This audit does not assert byte-identical PDF metadata.
+**Reconciled December 22, 2026.** This audit checks the **quantitative claims and model coefficients** in the 14-page final Overleaf PDF against the versioned computed outputs. It is a reproducible source ledger, not an instruction to edit the numerical values by hand. The reviewed user-supplied export is `BUAN314_Artist_vs_Song_Final_Overleaf.pdf`; the separately compiled public GitHub PDF has matching corrected LaTeX content. This audit does not assert byte-identical PDF metadata.
 
 **Primary computed source:** [`outputs/tables/artist_submission_results.json`](../outputs/tables/artist_submission_results.json). **Source of input row counts:** [`documentation/wrangling_log.md`](wrangling_log.md), [MusicOSet publisher archive checksums](data_provenance.md) and [the dated analysis script](../scripts/10_artist_submission.py). **Distribution and EDA sources:** [visual aggregates](../outputs/tables/artist_visual_data.json), [12 EDA tables](../outputs/tables/eda/). PDF figure/page/citation numbers are document identifiers, not measured observations.
 
@@ -20,10 +20,10 @@
 | History correlation, score>=20 | `r_artist_with_popular20` | 0.394 | Fig. 4 and discussion |
 | History correlation, old Billboard label | `r_artist_with_billboard_hit` | 0.112 | Original-target diagnostic |
 | Numeric OLS R² | `numeric_ols.r2` | 0.294 | Numeric model |
-| Audio-only numeric R² | `audio_only_numeric_ols.r2` | 0.145 | Numeric benchmark |
+| Audio and metadata numeric R² | `audio_only_numeric_ols.r2` | 0.145 | Numeric benchmark |
 | Numeric OLS RMSE | `numeric_ols.rmse` | 9.91 | Numeric model |
 | Binary OLS R² | `binary_lpm.r2` | 0.217 | Binary model |
-| Audio-only binary R² | `audio_only_binary_lpm.r2` | 0.100 | Binary benchmark |
+| Audio and metadata binary R² | `audio_only_binary_lpm.r2` | 0.100 | Binary benchmark |
 | Classification accuracy at 0.5 | `binary_lpm.accuracy` | 89.90% | Table 3 and discussion |
 | Majority baseline accuracy | `binary_lpm.majority_baseline` | 88.80% | Table 3 and discussion |
 | Positive-class recall | `binary_lpm.recall` | 19.84% | Binary model |
@@ -58,9 +58,9 @@ The paper's equations include all **seven non-intercept predictors**, and the si
 
 | Case | Prior three-year chart weeks | Fitted 0–100 score (rounded) | Fitted yes/no linear probability (rounded) | Exact source |
 |---|---:|---:|---:|---|
-| 1. New artist; ordinary track | 0 | 4.0 | 0.073 | `scenarios[0]` |
-| 2. Returning artist; non-explicit collaboration | 12 | 20.4 | 0.446 | `scenarios[1]` |
-| 3. Established artist; explicit solo track | 100 | 28.5 | 0.623 | `scenarios[2]` |
+| 1. No prior weeks | 0 | 4.0 | 0.073 | `scenarios[0]` |
+| 2. 12 weeks, active last year | 12 | 15.8 | 0.353 | `scenarios[1]` |
+| 3. 100 weeks, active last year | 100 | 21.7 | 0.492 | `scenarios[2]` |
 
 Both scenario outputs come from the same fitted equations with scenario-specific feature values in the respective JSON object. These are mathematical model illustrations, not calibrated song-release predictions.
 
@@ -79,7 +79,7 @@ Both scenario outputs come from the same fitted equations with scenario-specific
 
 **Quantitative claims lacking a source among the explicitly enumerated values above:** **None found.**
 
-**Scope limitation:** These lists cover the listed substantive model, cohort, coefficient, scenario and bucket claims; they are **not** a formal machine-generated inventory of every numeral in every sentence, citation label or page number. The original professor's Prompt 10.2 asks for *every* number and two empty lists; if literal word-by-word completeness is required, an additional full-text-number extraction and student review would still be needed. We do not represent that stronger audit as done.
+[Source-line inventory](report_numbers.csv) includes numeric literals and expanded result macros with source context. The script checks the main fitted estimates and counts. Source identification for design constants and prose is by section. This does not certify each numeral by an independent cell-level recalculation.
 
 ## F. Research validity does not follow from a matching number
 

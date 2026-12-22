@@ -60,7 +60,7 @@ The current master script now creates `data/processed/song_model_2010_2018.csv.g
 | energy | Acoustic energy | Numeric | 0–1 score | 0–1 | 0% | Source `energy` | Parse numeric, keep complete cases | Predictor |
 | explicit_01 | Explicit track flag | Binary | 0/1 | 0 or 1 | 0% | Source `explicit` | Map true/false to 1/0 | Predictor |
 | collab_01 | Collaboration track flag | Binary | 0/1 | 0 or 1 | 0% | Source `song_type` | Map Collaboration to 1, other to 0 | Predictor; first credited artist approximates lead artist |
-| artist_log_weeks_3y | Log prior 3-year chart weeks | Numeric | ln(1 + weeks) | 0–5.068904 | 0% | Derived from dated `artist_chart.csv` | Natural log of chart-week count | Predictor; 28-day pre-release buffer |
+| artist_log_weeks_3y | Log prior 3-year chart weeks | Numeric | ln(1 + weeks) | 0–5.068904 | 0% | Derived from dated `artist_chart.csv` | Natural log of one plus the 3-year count | Predictor; 28-day pre-release buffer |
 | artist_chart_active_1y | Any prior-year artist chart activity | Binary | 0/1 | 0 or 1 | 0% | Derived from dated `artist_chart.csv` | 1 if prior-year count >0 | Predictor; 28-day pre-release buffer |
 | artist_weeks_prior_3y | Prior 3-year artist chart-week count | Integer | Weeks | 0–158 | 0% | Dated `artist_chart.csv` | Count distinct weeks in buffered 1095-day window | Underlying value for log predictor |
 | artist_weeks_prior_1y | Prior 1-year artist chart-week count | Integer | Weeks | 0–54 | 0% | Dated `artist_chart.csv` | Count weeks in buffered 365-day window | Underlying value for activity flag |

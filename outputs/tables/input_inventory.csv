@@ -1,0 +1,5 @@
+archive,member,bytes,rows,columns
+additional.zip,hits_dataset.csv,2302820,11959,24
+additional.zip,nonhits_dataset.csv,182212758,899068,24
+musicoset_popularity.zip,musicoset_popularity/artist_chart.csv,23758281,530379,5
+musicoset_popularity.zip,musicoset_popularity/song_chart.csv,10602279,250392,5

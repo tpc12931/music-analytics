@@ -13,6 +13,7 @@ def checksum(p):
  with open(p,'rb') as f:
   for part in iter(lambda:f.read(2**22),b''):h.update(part)
  return h.hexdigest()
+inventory=[]
 for name,digest in archives.items():
  env_name='BUAN_EXPANDED_ZIP' if name=='additional.zip' else 'BUAN_WEEKLY_ZIP'
  p=Path(os.environ.get(env_name,DIR/name))
@@ -30,3 +31,16 @@ for name,digest in archives.items():
  result=checksum(p)
  if result!=digest:raise RuntimeError(f'Publisher source checksum mismatch: {name} {result} != {digest}')
  print('Verified publisher source',p.name,result,flush=True)
+
+ import zipfile,csv,io
+ with zipfile.ZipFile(p) as z:
+  for key in z.namelist():
+   if Path(key).name not in ['hits_dataset.csv','nonhits_dataset.csv','artist_chart.csv','song_chart.csv']:continue
+   with z.open(key) as raw:
+    rows=csv.reader(io.TextIOWrapper(raw,encoding='utf-8'),delimiter='\t')
+    cols=len(next(rows));count=sum(1 for row in rows)
+   inventory.append([name,key,z.getinfo(key).file_size,count,cols])
+out=ROOT/'outputs/tables/input_inventory.csv'
+out.parent.mkdir(parents=True,exist_ok=True)
+with out.open('w',newline='') as f:
+ w=csv.writer(f);w.writerow(['archive','member','bytes','rows','columns']);w.writerows(inventory)

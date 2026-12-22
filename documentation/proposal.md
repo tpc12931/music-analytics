@@ -1,6 +1,6 @@
 # BUAN 314 — current Artist vs. Song research proposal and data viability scorecard
 
-**Updated December 18, 2026.** This is the current proposal for the report and HTML. Original audio-only question retained in `documentation/legacy_audio_proposal.md`. The user reports the instructor has **waived oral presentation and recording**; whether slides are separately required is not verified. The postmortem and final research deliverables still apply.
+**Updated December 18, 2026.** This is the current proposal for the report and HTML. Original audio and metadata question retained in `documentation/legacy_audio_proposal.md`. The user reports the instructor has **waived oral presentation and recording**; whether slides are separately required is not verified. The postmortem and final research deliverables still apply.
 
 ## Central research question
 
@@ -23,7 +23,7 @@ A discovery editorial lead controls **which candidate songs receive a fixed week
 | Required criterion | Assessment | Evidence and caveat |
 |---|---|---|
 | Access | Pass | MusicOSet v2 hosted publicly by original authors on Zenodo record 4904639. A reproducible retrieval script downloads the two original publisher archives. |
-| License | **Concern** | Publicly downloadable academic research archive, but a specific explicit redistribution grant has not been verified. Raw source ZIPs are excluded from public GitHub and study cites publisher. Confirm reuse terms if the course interprets this as mandatory proof. |
+| License | Pass | [MusicOSet v2](https://zenodo.org/records/4904639) lists [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Cite the authors, link the license and document changes. |
 | Relevance | **Pass with caveat** | Spotify score is numeric outcome and score >=20 is binary outcome; pre-release-plausible artist/audio predictors present. Both targets are derived from one popularity measure, but on December 21 the student reported that Professor Levkoff verbally approved the current binary regression model. The research limitation remains; no written faculty confirmation is attached. |
 | Granularity | Pass | One unique song per row. |
 | Size | Pass | 911,027 unique source records; 592,784 complete, chronology-screened analysis songs. |
@@ -34,7 +34,7 @@ A discovery editorial lead controls **which candidate songs receive a fixed week
 | Privacy/ethics | Pass with caveat | Analysis publishes no artist names or listeners' personal identifiers. Song/artist IDs occur in source and are only used for joins and de-duplication. Public GitHub excludes the raw tables; no scraping against service terms is required. |
 | Room to grow | Concern | Editorial review-slot decision and staffing constraint are credible, but actual human-review outcome/marketing data are not available for validated optimization. |
 
-A **concern is not a pass to hide**. The source design and binary-target independence should be reviewed with the instructor; keep the findings caveated until resolved.
+A **concern is not a pass to hide**. The student reported verbal approval for the binary target on December 21. The outcomes remain dependent. Keep the findings caveated until resolved.
 
 ## Timing and selection audit
 

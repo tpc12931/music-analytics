@@ -1,17 +1,27 @@
-# Source provenance
+# Data provenance
 
-MusicOSet v2 — Silva, Mota and Moro (2019). DOI: https://doi.org/10.5281/zenodo.4904639
+Silva, M. O., Mota, E., and Moro, M. M. (2019). *MusicOSet: An Enhanced Open Dataset for Music Data Mining*, version 2. [Zenodo record 4904639](https://doi.org/10.5281/zenodo.4904639).
 
-Original source files: `musicoset_metadata.zip`, `musicoset_popularity.zip`. Uploaded 2026-11-18. ZIP MD5 hashes match publisher-provided hashes exactly.
+The record labels its license “Creative Commons Attribution 4.0 International” ([Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)). This project filters the original catalog, constructs artist-history fields, fits regressions and draws new figures. The download script retrieves publisher archives directly. No raw archives are included.
 
-- Metadata MD5: `dbf4de4942ba54e3892a213bf4856675`
-- Popularity MD5: `f14c16252f1cb3af49f5f8fad56deaaa`
-- Source: https://zenodo.org/records/4904639
-- Format: ZIP archives containing tab-separated tables and their own `ReadMe.txt` dictionaries.
-- Licensing: **requires explicit verification before public redistribution**.
-- Time coverage: chart records 1964–2018; source documentation references 1962–2018 broadly.
-- Acquisition: manually downloaded original named archives, not modified.
+## Acquisition and identity
 
-## Additional publisher archive identity (verified after initial audit)
+The following local creation times are filesystem evidence in Pacific time. The original download completion times were not logged independently. The current reproduction uses scripts/00_get_sources.py and checks each MD5 before any processing.
 
-The student-uploaded `/mnt/data/additional.zip` has MD5 **`88626a90c7f4bdf0cfdb6c39a2c2fd31`**, matching the official Zenodo v2 `additional.zip` record at https://zenodo.org/records/4904639 . This now verifies exact byte-level identity of the expanded dataset with the publisher's archive. The earlier audit noted the checksum had not yet been verified; that limitation is now resolved. **Licensing/redistribution must still be checked separately**; the official page describes open unrestricted downloads, but the crawled rights section did not display a readable specific license grant. Academic analysis with citation is planned, while dataset redistribution is withheld pending license confirmation.
+| Publisher archive | Bytes | Local creation, Nov 18, 2026 | MD5 |
+|---|---:|---|---|
+| [additional.zip](https://zenodo.org/records/4904639/files/additional.zip?download=1) | 58,465,628 | 15:08:21 | 88626a90c7f4bdf0cfdb6c39a2c2fd31 |
+| [musicoset_popularity.zip](https://zenodo.org/records/4904639/files/musicoset_popularity.zip?download=1) | 12,427,519 | 15:03:09 | f14c16252f1cb3af49f5f8fad56deaaa |
+
+| Tab-separated input used | Bytes uncompressed | Rows excluding header | Columns |
+|---|---:|---:|---:|
+| hits_dataset.csv | 2,302,820 | 11,959 | 24 |
+| nonhits_dataset.csv | 182,212,758 | 899,068 | 24 |
+| musicoset_popularity/artist_chart.csv | 23,758,281 | 530,379 | 5 |
+| musicoset_popularity/song_chart.csv | 10,602,279 | 250,392 | 5 |
+
+## Coverage and exclusions
+
+MusicOSet joins US Billboard-derived chart history with Spotify track identifiers, audio attributes, release metadata and snapshot popularity. The expanded files have one row per track. The two chart tables have weekly observations for artists and songs. The main study covers recorded releases from January 1, 2010 through December 29, 2018. The publisher drew nonhits from artists who also had charting work, so the study cannot represent every new release. Release dates can reflect reissues. The first credited artist is only a proxy for collaborations. Collection-time Spotify scores cannot establish first-week performance.
+
+An earlier pilot also used musicoset_metadata.zip. The current pipeline does not require that file.

@@ -1,0 +1,4 @@
+case,instrumentalness,loudness,energy,explicit_01,collab_01,artist_log_weeks_3y,artist_chart_active_1y,score,lpm,outside_observed_margins
+No prior weeks,0.003275,-9.431,0.551,0,0,0.0,0,4.031719662827523,0.07320611238173089,False
+"12 weeks, active last year",0.003275,-9.431,0.551,0,0,2.5649493574615367,1,15.778819785541558,0.35293756284990174,False
+"100 weeks, active last year",0.003275,-9.431,0.551,0,0,4.61512051684126,1,21.707609964077502,0.49156459608342395,False
