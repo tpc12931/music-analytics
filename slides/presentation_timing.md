@@ -1,5 +1,8 @@
 # Artist vs Song presentation timing / cues — no full scripted speech
 
+**December 21 final course update:** Professor Levkoff explicitly waived the self-recorded presentation and video link, even for an A. This file is retained solely as an optional historical speaking/timing outline; it is **not** a remaining submission task. The already-created slide PDF remains accessible in `slides/`.
+
+
 **Target: 19 minutes 33 seconds**, comfortably inside the 18–22 minute requirement. Total 21 slides = 17 minutes 33 seconds; add an actual **2-minute live demonstration** of the published interactive website while slide 19 is on screen, showing both explorer controls changing the chart and the summary number. The student must personally deliver the presentation, have their camera visible, and discuss their authentic AI postmortem on the second-last slide.
 
 | Slide | Finding / content | Seconds | Cue words (not a narration script) |
