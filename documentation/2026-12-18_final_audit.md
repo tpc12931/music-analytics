@@ -1,5 +1,8 @@
 # BUAN 314 final-deliverables audit — December 18, 2026
 
+**December 21 update:** The student has now reported verbally receiving Professor Levkoff's approval of the **current binary regression model**. The incomplete/pending statuses in the dated December 18 audit remain a historical record; see the [current final audit](swarm_audit_2026-12-21.md).
+
+
 **Historical audit, December 18.** The student subsequently supplied final personal answers and 15 ratings on December 19; the postmortem is now published. The LaTeX report has been updated. See [the current submission checklist](submission_checklist.md) for the latest status.
 
 **Sources:** Original instructor-provided BUAN 314–370 project instructions (Parts 1–13) and the student's 13-page uploaded `BUAN314_Artist_vs_Song_Overleaf.pdf`, combined with current GitHub repository source and project logs. **New instructor guidance (reported by student December 18): oral presentation is no longer required.** This supersedes the original video-delivery instructions for the oral presentation only. Whether an existing slides PDF must still be submitted separately or how the original 10% presentation weight is redistributed remains unknown; do not invent a changed rubric.
