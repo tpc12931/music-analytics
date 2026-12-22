@@ -49,6 +49,7 @@ The professor has now expressly waived the self-recorded presentation; the recor
 ### Main figures and numerical results
 
 - [All generated figures](outputs/figures/) — figures `11_` through `18_` are the **eight revised report figures**; files `01_`–`10_` are legacy/sensitivity context
+- [Eight figure-to-HTML mappings and interactive chart test evidence](documentation/figure_html_interaction_plan.md) — explicitly documents at least three interactive views and the two-control explorer
 - [Current model metrics, equations and three scenarios](outputs/tables/artist_submission_results.json)
 - [Reproducible figure/explorer aggregates](outputs/tables/artist_visual_data.json)
 - [Twelve numerical EDA summary tables](outputs/tables/eda/)
