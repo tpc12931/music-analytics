@@ -365,11 +365,11 @@ The following `20` entries are individually identifiable project interactions. T
 
 **AI response (one sentence):** Independently rechecked the full course rubric, source and numeric outputs, student final Overleaf PDF, local reproduction verifier, desktop/mobile HTML interactions and GitHub publication, then added the exact Part 7 interactive plan, quantitative source ledger and comprehensive audit with clear remaining student/instructor gates.
 
-**Files created or changed:** `documentation/interactive_plan.md`, `documentation/figure_html_interaction_plan.md`, `documentation/report_number_audit.md`, `documentation/swarm_audit_2026-12-21.md`, `documentation/exploration_plan.md`, `documentation/postmortem.md` (evidence references only), `documentation/submission_checklist.md`, `README.md`, and this prompt log. Local browser/PDF test files were created only for audit, not committed as new project deliverables.
+**Files created or changed:** `documentation/interactive_plan.md`, `documentation/figure_html_interaction_plan.md`, `documentation/report_number_audit.md`, `documentation/swarm_audit_2026-12-21.md`, `documentation/exploration_plan.md`, `documentation/postmortem.md` (evidence references only), `documentation/submission_checklist.md`, `documentation/codebook.md`, `documentation/wrangling_log.md`, `README.md`, `.gitignore`, `run_all.sh`, `scripts/10_artist_submission.py`, `scripts/15_verify_submission.py`, new `scripts/16_validate_processed.py`, `data/raw/README.md`, `data/processed/README.md`, and this prompt log. Local browser/PDF test files were created only for audit, not committed as new project deliverables.
 
 **Independent record:** [Part 7 interactive plan](interactive_plan.md), [source-number audit](report_number_audit.md), [full rubric audit](swarm_audit_2026-12-21.md).
 
-**Return/correction:** Added the course-requested `interactive_plan.md` filename, which was absent despite a working HTML implementation, and documented numeric-source audit; still no fabricated pre-analysis expectations or independent instructor approval.
+**Return/correction:** Added the course-requested `interactive_plan.md`, documented numeric-source evidence, and closed the previously overlooked Part 5 gap by exporting a 15-column processed file and validating it in the master pipeline. The local rebuild and new validator passed; no pre-analysis expectations or independent instructor approval were fabricated.
 
 ## B. Earlier work whose exact prompt text cannot be recovered
 
