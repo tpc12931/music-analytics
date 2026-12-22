@@ -3,7 +3,7 @@
 
 **Research question:** Does an artist's prior Billboard-derived chart history explain later Spotify popularity beyond a song's acoustic features and release metadata?
 
-**Current status:** The research report, analysis code, interactive HTML, figures, reproducibility materials, and the student's **completed AI-assistant postmortem** are in this public repository. The student supplied an Overleaf-compiled report for review; the final revised LaTeX source should be recompiled in Overleaf for matching project evidence. The instructor expressly waived the recorded presentation. **Method caveat:** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design is unverified. These models are retrospective, not validated release-day forecasts.
+**Current status:** The research report, analysis code, interactive HTML, figures, reproducibility materials, and the student's **completed AI-assistant postmortem** are in this public repository. The student has supplied the updated final 13-page Overleaf PDF; GitHub's report PDF was independently compiled from the same revised LaTeX source. The instructor expressly waived the recorded presentation. **Method caveat:** The binary target is a post hoc threshold of the numeric target, not an independent outcome; instructor acceptance of that design is unverified. These models are retrospective, not validated release-day forecasts.
 
 ## Instructor's updated final submission instructions — December 18, 2026
 
@@ -13,7 +13,7 @@ The professor has now expressly waived the self-recorded presentation; the recor
 
 | Deliverable | Public repository location | Status |
 |---|---|---|
-| Static report PDF | [report/report.pdf](report/report.pdf) | Final report generated from LaTeX; an Overleaf export was also reviewed and final source should be recompiled there after edits |
+| Static report PDF | [report/report.pdf](report/report.pdf) | Final report generated from the revised LaTeX; the student's 13-page final Overleaf export was independently checked |
 | Overleaf one-click import archive | [report/BUAN314_Artist_vs_Song_Overleaf.zip](report/BUAN314_Artist_vs_Song_Overleaf.zip) | Includes `main.tex` + exactly 8 research figure PNGs |
 | Editable LaTeX source | [report/report.tex](report/report.tex) | Generated from `artist_report_template.tex` and verified numeric JSON |
 | Live standalone interactive HTML | **https://tpc12931.github.io/music-analytics/** | Same 8 figure findings rebuilt in inline CSS/JavaScript/SVG; works offline |
@@ -22,6 +22,8 @@ The professor has now expressly waived the self-recorded presentation; the recor
 | Slide PDF | [slides/buan314_presentation_draft.pdf](slides/buan314_presentation_draft.pdf) | All 8 report figure files represented |
 | Optional presentation timing / cues | [slides/presentation_timing.md](slides/presentation_timing.md) | Retained as reference; recording reportedly waived |
 | AI partnership postmortem | [documentation/postmortem.md](documentation/postmortem.md) | **Complete:** 15 student-selected ratings, cited task evidence, and six student-written answers (600 words) |
+| AI prompt log | [documentation/prompt_log.md](documentation/prompt_log.md) | 19 recovered project interactions, six earlier source summaries, eight documented loops, three evidence counts; gaps marked rather than invented |
+| Standing project rules | [CLAUDE.md](CLAUDE.md) | Part 3 rules file added retrospectively December 21; logs and evidence must continue to be recorded for future prompts |
 
 **Project repository:** https://github.com/tpc12931/music-analytics
 
@@ -99,7 +101,7 @@ Legacy older study scripts (`01_`, `02_`, `05_`–`09_`, `reproduce_models`, `re
 - [x] **Oral recording:** Professor Levkoff expressly waived self-recording. A recording link is not required for an A; slides remain available as supplementary project material.
 - [ ] **Research interpretation:** Review the model conclusions and documented limitations. The original exploratory expectations were not recorded before the final analysis and must not be invented retroactively.
 - [ ] **Binary-outcome acceptability:** The yes/no outcome is the later Spotify popularity score ≥20, a post hoc threshold of the numeric outcome. Confirm instructor acceptance if necessary; both targets are in-sample and retrospective.
-- [ ] **Final Overleaf synchronization:** The student supplied a previously compiled Overleaf PDF. The report generator now removes outdated “draft” and video placeholders and links the completed postmortem. Recompile the revised LaTeX source in the student's Overleaf account and confirm the exported version matches the public GitHub report.
+- [ ] **Final Overleaf synchronization:** The student supplied a previously compiled Overleaf PDF. The report generator now removes outdated “draft” and video placeholders and links the completed postmortem. The revised 13-page report has been compiled in the student's Overleaf account. The GitHub-hosted report remains a separately compiled version from matching source; the actual Overleaf-exported PDF can optionally replace it for byte-identical source provenance.
 - [ ] **Email submission:** After checking that links open while signed out, email **this public GitHub repository link** to the professor with the exact subject `BUAN 314 / 370 PROJECT F26`. Verify the professor's email address against the announcement and university directory. Keep the repo public for **at least two weeks after the email is sent**.
 
 **AI-assistant use statement:** AI assisted with exploratory ideas, source checks, scripts, charts, HTML, LaTeX typesetting and presentation preparation. The student directs the research decisions, verifies claims, writes personal academic interpretations and the candid AI postmortem, and reports any instructor-directed presentation change. Important AI pitfalls caught during this work include a majority-class model that identified zero Billboard hits and a source release-date mismatch that could have contaminated artist-history features.
