@@ -1,0 +1,29 @@
+# Part 7 / 11 — Figure-to-HTML interaction plan and audit
+
+**Updated December 21, 2026.** This document connects the eight current prototype PNGs (`outputs/figures/11_*.png`–`18_*.png`) to their corresponding native CSS/JavaScript/SVG views in `docs/index.html`. The prototype files are reused in the LaTeX static report and slide deck. The HTML **reconstructs** their data and conclusions with programmatic SVG, not image tags. Figures 01–10 in the repository are **superseded historical/pilot figures**, not missing sections of the current report.
+
+| Current static figure | Related exploratory question | Matching HTML view / JavaScript | Interaction and why it helps the reader | Intended takeaway |
+|---|---|---|---|---|
+| **Fig. 1** `11_artist_popularity_distribution.png` | EDA #2: does prior chart activity change later-score distributions? | HTML #1 `chart1` / `drawHist()` | **Interactive:** hover individual histogram bars to see exact score bin, category and count. Distribution comparison is more transparent than a single average. | Recently charting artists have a different later-score distribution; no causal inference. |
+| **Fig. 2** `12_artist_history_scatter.png` | EDA #3 and #5: association across explicit/solo/collaboration subgroups | HTML #2 `chart2` / `drawScatter()` | **Interactive:** selectors for explicit status and collaboration redraw points; hover reveals individual sampled values. Readers can test whether the relationship appears among subgroups rather than accepting a pooled pattern. | Positive historical association with wide song-level variation; figure uses deterministic 2,200-record *display sample*. |
+| **Fig. 3** `13_popularity_by_artist_and_collab.png` | EDA #4: does the association persist in collaboration and solo groups? | HTML #3 `chart3` / `drawBox()` | **Interactive:** hover four group boxplots for group n and median; reveals imbalance hidden by visual quartiles. | Chart-history association appears in both song-type groups, without demonstrating a causal artist effect. |
+| **Fig. 4** `14_artist_correlation_heatmap.png` | EDA #6: cross-variable correlation matrix for seven predictors and two outcomes | HTML #4 `chart4` / `drawCorr()` | **Interactive:** hover matrix cells to reveal exact variable-pair Pearson r, rather than approximate color alone. | Prior artist-chart exposure has the largest association with the later popularity outcomes. |
+| **Fig. 5** `15_artist_popularity_actual_vs_fitted.png` | EDA #9: observed vs fitted numeric score | HTML #5 `chart5` / `heatmap()` | **Interactive:** hover each density cell for its row count, so shaded regions can be numerically interpreted. | Retrospective numerical fit has substantial unexplained scatter despite R²≈0.294. |
+| **Fig. 6** `16_artist_popularity_residuals.png` | EDA #9: residuals vs fitted numeric score | HTML #6 `chart6` / `heatmap()` | **Interactive:** hover each heatmap cell for exact number of songs in a fitted/residual interval. | Wide residuals and important modeling limits remain. |
+| **Fig. 7** `17_artist_popular20_probability_distribution.png` | EDA #10 and #11: distributions by true class and out-of-bound probability diagnostic | HTML #7 `chart7` / `drawProbability()` | **Interactive:** hover bins to see class, fitted-probability range and count, exposing the overlap behind 89.90% accuracy. | Model improves over the trivial baseline but misses most positives; some fitted probabilities are outside [0,1]. |
+| **Fig. 8** `18_artist_history_bucket_rates.png` | EDA #8: score≥20 rate by earlier artist-chart exposure | HTML #8 `chart8` / `drawBuckets()` | **Interactive:** hover each bar for the bucket's n, numeric popularity mean and percentage above score 20. Helps prevent interpreting small cohorts as identical to large ones. | Higher chart-exposure groups have higher retrospective score≥20 prevalence, not proven future success. |
+
+## Additional interactive explorer
+
+A separate ninth SVG view, `explorerChart`, uses **two independent controls**: `explorerHistory` (all/no recent chart/previous-year chart activity) and `explorerCollab` (all/solo/collaboration). Both update the **bar chart and cohort summary** together; bar hover reports exact popularity-bin counts. This is additional to the eight required report visualizations.
+
+## Actual interaction and offline checks
+
+- The generated HTML embeds its own CSS/JavaScript and analysis aggregates; it has **no external script or stylesheet dependency**, no SVG images pasted as PNGs and no raw source ZIPs.
+- On **December 21, 2026**, a Chromium/Playwright check of the project HTML generated **nine SVGs** (eight linked research figures plus explorer) without JavaScript exceptions.
+- At widths **1400 px** and **390 px**, all four selectors were changed successfully; both scatter filters and both explorer controls **redrew** their target SVG. No horizontal page overflow was observed.
+- Separate pointer-event checks found **working exact-value tooltips on each of the eight figure SVGs and the explorer**; this exceeds the minimum three interactive figures.
+- These tests were run against a locally exported project file, not a live signed-out GitHub Pages session. The **current public source** is published in `docs/index.html`; the GitHub Pages deployment has succeeded previously. Live CDN availability and behavior in the instructor's browser cannot be guaranteed from the offline test alone.
+- The [automated repository check](../scripts/15_verify_submission.py) independently validates figure counts, output consistency, Overleaf package structure and slide/report structure; it does not validate the instructor's judgment of our research question.
+
+**References:** [Exploration subquestions](eda_plan.md) · [HTML report](../docs/index.html) · [Numerical aggregates](../outputs/tables/artist_visual_data.json) · [Current figure source script](../scripts/10_artist_submission.py).
