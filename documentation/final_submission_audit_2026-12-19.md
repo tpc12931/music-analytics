@@ -47,3 +47,9 @@
 **Audit conclusion:** The main technical artifacts are present, numerically consistent and buildable; the AI postmortem is student-completed. This is **technically substantially ready**, not an unqualified guarantee of full rubric credit or an A. Academic acceptance and the submission email remain outstanding.
 
 **Repository:** https://github.com/tpc12931/music-analytics
+
+## Addendum — December 21: Prompt-log documentation repaired
+
+The original 15-stage summary was replaced by [an individually referenced prompt ledger](prompt_log.md) with **19 identifiable user interactions**, date/date-uncertainty labels, original text where visible (and clearly labeled excerpts for long messages), a one-sentence assistant action and created/changed files. Six earlier source-summary entries are marked where verbatim messages cannot be recovered. Eight distinct research/build loops record what was tried, what failed, and what changed. Three specific counts and their evidence links are available in [the reconciled evidence inventory](postmortem_evidence.md).
+
+The [Part 3 standing-rules file](../CLAUDE.md) now exists, and README links to both artifacts. This is a **retrospective reconstruction**, not proof that each original project prompt was logged at the time. The remaining limitations are missing exact wording/dates for some earlier prompts and the student's personal verification of three counts. These are not filled with invented history. The technical models, final Overleaf report, and other academic risks identified above are unchanged.
