@@ -5,7 +5,10 @@
 - [x] Oral presentation / self-recorded video **waived**. No video link required for an A grade.
 - [ ] Keep the public GitHub repository accessible with all deliverables **for at least two weeks after actual email submission**.
 - [x] Student reviewed 15 task ratings and supplied six personal written answers, totaling 600 words. Published in `documentation/postmortem.md` with project evidence links.
-- [ ] Verify that the GitHub-built final report PDF reflects the revised LaTeX and the student's own Overleaf project has been recompiled after the last changes. Check all linked artifacts open publicly.
+- [x] `documentation/prompt_log.md` restructured on December 21 into 19 identifiable project interactions with date/uncertainty, original wording or clearly marked excerpts, response summary, changed-file lists and links to GitHub commits; six earlier summary-only entries, eight returns to previous steps and three reproducible evidence counts. **Not every historical verbatim prompt was recoverable.**
+- [x] Required Part 3 `CLAUDE.md` standing rules file added on December 21, clearly marked as a retrospective addition; it was **not** present at initial project setup.
+- [ ] Student to personally verify three evidence counts and optionally supply any older exact prompts/date notes from accessible chats to close the remaining historical log gaps.
+- [ ] The student supplied the final revised 13-page Overleaf PDF and the GitHub Actions report PDF was rebuilt from matching source. They are not byte-identical, and the exact Overleaf export could optionally replace the GitHub PDF. Check all links in a signed-out browser before emailing.
 - [ ] **Email** professor the public repository link; use exact email subject **`BUAN 314 / 370 PROJECT F26`**. Class announcement pasted `slevkoff@sandiego.com` while official University of San Diego profile lists `slevkoff@sandiego.edu`; verify which recipient is intended.
 - [ ] Preserve evidence of sent email and public repo availability. Do not switch repository to private until at least fourteen days have elapsed since sending.
 
@@ -30,7 +33,7 @@
 
 - [ ] **Instructor acceptance / academic decision:** Confirm whether a post hoc threshold of the same Spotify snapshot as the numeric outcome counts as the course's yes/no target. If not accepted, the binary question/data must be redesigned; original Billboard binary also fails 0.20 unsampled source screen.
 - [ ] **Student's understanding and academic wording:** Review and revise key interpretations. Do not invent 'what I expected' before seeing data; supply only your authentic documented expectations.
-- [x] **Overleaf evidence supplied:** On December 18, 2026, the student supplied a 13-page PDF compiled in Overleaf. The report's LaTeX template and source were updated December 19 to remove the outdated draft/recording language and link the now-completed postmortem; the revised source still needs to be recompiled in the student's Overleaf account.
+- [x] **Overleaf evidence supplied:** On December 19, 2026, the student supplied the final 13-page Overleaf-compiled PDF from the revised source; the obsolete draft/recording placeholder is gone. GitHub also contains the separately compiled revised report.
 - [x] **AI postmortem:** Student-supplied ratings for all 15 tasks, evidenced contributions, and six personal answers (600 words) are committed and linked from the README.
 - [x] **Oral presentation and recording waived (student report, December 18, 2026).** Original written rubric required an 18–22-minute camera-on recording; student now reports instructor cancelled this requirement. Keep the slide PDF unless instructor also waived it explicitly.
 - [ ] **Final publication:** Confirm the rebuilt report PDF matches the updated LaTeX and recompile in Overleaf, test GitHub/interactive links while signed out, and email the public GitHub URL to the professor with the required subject.
