@@ -64,3 +64,17 @@
 - [ ] Keep repository public for at least two weeks after email submission.
 
 **Overall conclusion:** **Substantially complete, technically tested, and suitable for final student review. Not an unconditional “all rubric requirements satisfied” finding.** The remaining substantive problems depend on actual student evidence or instructor approval; neither can be generated honestly by code.
+
+
+## Addendum — December 21 processed-data/codebook repair
+
+A more literal reading of the instructor's **Part 5** revealed that the earlier implementation performed cleaning inside a DataFrame but did not save its row-level processed table under `data/processed/` or validate its complete-schema ranges separately. This gap has now been **fixed in source code**:
+
+- `scripts/10_artist_submission.py` exports `data/processed/song_model_2010_2018.csv.gz` with exactly **592,784 songs and 15 model/ID fields** from the existing complete-case analysis.
+- `scripts/16_validate_processed.py` checks uniqueness, all required cells, category/range constraints, the documented release-date window, reconstructed artist-history flags, the binary threshold, Pearson correlations, and source row accounting.
+- `run_all.sh` executes the new validator automatically; `scripts/15_verify_submission.py` checks the processed export exists.
+- The [codebook](codebook.md) now includes one detailed row for **each of the 15 processed fields**, including computed actual observed range, missing share, raw source and transformation.
+- The `data/raw/` and `data/processed/` directories are visible in GitHub via explanatory README files, while their actual source/derived data remain ignored for rights/privacy reasons.
+- Independent local execution **passed** on the original checksum-matched MusicOSet archives. Generated CSV.GZ size approximately **17.4 MB**. A fresh GitHub Actions run triggered on this source-code change and should be confirmed successful before declaring the latest revision CI-verified.
+
+These repairs improve Part 5 compliance but do not solve the separate instructor-acceptance, originally missing pre-analysis predictions, historical verbatim prompt gaps, student-written interpretation review, or final submission email.
