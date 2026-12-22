@@ -25,7 +25,7 @@ The pasted class announcement lists `slevkoff@sandiego.com`, whereas the univers
 1. Open GitHub and GitHub Pages in a signed-out/private browser to check public visibility.
 2. Verify the final PDF no longer says "Final Project Draft" or mentions a missing recording, and that Appendix C refers to the completed personal postmortem.
 3. The student has supplied an Overleaf compilation of an earlier report version. Recompile the updated LaTeX source in the student’s Overleaf account if Overleaf-specific proof of the final edits is needed.
-4. The revised yes/no outcome is a post hoc popularity-score threshold; the professor's acceptance of two related targets remains unverified. Keep this limitation disclosed.
+4. On December 21 the student reported Professor Levkoff verbally approved the current binary regression model. The yes/no outcome is nevertheless a post hoc threshold of the numeric Spotify score, and the report should keep that methodological limitation disclosed.
 5. Confirm the postmortem is reachable from the top-level README.
 
 ## Data-source safeguards
