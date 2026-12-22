@@ -16,6 +16,8 @@ Professor Levkoff's Part 3 specifies one entry **after every project prompt**, w
 
 The following `19` entries are individually identifiable project interactions. They should not be mistaken for an exhaustive count of every historical project message.
 
+<a id="p01"></a>
+
 ### P01 — 2026-11-30 · Part(s) 1, 2, 8
 
 **Original prompt / preserved excerpt:**
@@ -32,6 +34,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Returned from the weak Billboard-hit approach to a revised research question.
 
+<a id="p02"></a>
+
 ### P02 — 2026-12-07 · Part(s) 5–12
 
 **Original prompt / preserved excerpt:**
@@ -47,6 +51,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [analysis/source files](https://github.com/tpc12931/music-analytics/commit/92143bae2); [generated artifacts](https://github.com/tpc12931/music-analytics/commit/770d28d82)
 
 **Return/correction:** Reworked the original Billboard outcome into a retrospective Spotify numeric and selected-threshold binary study. The instructor has not approved that choice on record.
+
+<a id="p03"></a>
 
 ### P03 — 2026-12-18 · Part(s) 10, 12, 13
 
@@ -67,6 +73,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Returned to the LaTeX title page after the instructor changed the presentation requirement.
 
+<a id="p04"></a>
+
 ### P04 — 2026-12-18 · Part(s) 12, final submission
 
 **Original prompt / preserved excerpt:**
@@ -82,6 +90,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [submission guidance](https://github.com/tpc12931/music-analytics/commit/ba51f3f44); [README revision](https://github.com/tpc12931/music-analytics/commit/21e434a89)
 
 **Return/correction:** Changed the submission path from a video/portal assumption to one repository link emailed to the professor.
+
+<a id="p05"></a>
 
 ### P05 — 2026-12-18–19 · Part(s) 0–13
 
@@ -99,6 +109,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Triggered another requirements comparison.
 
+<a id="p06"></a>
+
 ### P06 — 2026-12-18–19 · Part(s) 13
 
 **Original prompt / preserved excerpt:**
@@ -113,6 +125,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Independent record:** [Final postmortem](postmortem.md)
 
+<a id="p07"></a>
+
 ### P07 — 2026-12-18–19 · Part(s) 13
 
 **Original prompt / preserved excerpt:**
@@ -126,6 +140,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Files changed:** None in this interaction; draft shown in the conversation.
 
 **Independent record:** [Evidence inventory](postmortem_evidence.md)
+
+<a id="p08"></a>
 
 ### P08 — 2026-12-18 · Part(s) 13
 
@@ -143,6 +159,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Assistant draft was subsequently replaced with the student's own judgments and answers.
 
+<a id="p09"></a>
+
 ### P09 — 2026-12-18–19 · Part(s) 13
 
 **Original prompt / preserved excerpt:**
@@ -158,6 +176,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [Student-written task table](postmortem.md)
 
 **Return/correction:** Requested precision corrections before publication.
+
+<a id="p10"></a>
 
 ### P10 — 2026-12-18–19 · Part(s) 13
 
@@ -175,6 +195,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Revised the incomplete-length reflection.
 
+<a id="p11"></a>
+
 ### P11 — 2026-12-19 · Part(s) 13
 
 **Original prompt / preserved excerpt:**
@@ -190,6 +212,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [Final student postmortem](postmortem.md)
 
 **Return/correction:** Corrected the earlier word-count shortfall.
+
+<a id="p12"></a>
 
 ### P12 — 2026-12-19 · Part(s) 10, 13
 
@@ -207,6 +231,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Reconciled inconsistent report, postmortem and submission status.
 
+<a id="p13"></a>
+
 ### P13 — 2026-12-19–21 · Part(s) 10, final submission
 
 **Original prompt / preserved excerpt:**
@@ -220,6 +246,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Files changed:** None; user guidance only.
 
 **Independent record:** [Published Overleaf ZIP](../report/BUAN314_Artist_vs_Song_Overleaf.zip)
+
+<a id="p14"></a>
 
 ### P14 — 2026-12-19–21 · Part(s) 10
 
@@ -237,6 +265,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Verified the report revision.
 
+<a id="p15"></a>
+
 ### P15 — 2026-12-19–21 · Part(s) 10, final submission
 
 **Original prompt / preserved excerpt:**
@@ -252,6 +282,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [Published report PDF](../report/report.pdf)
 
 **Return/correction:** Exact Overleaf-export origin remains a minor technical difference.
+
+<a id="p16"></a>
 
 ### P16 — 2026-12-19 · Part(s) 0–13
 
@@ -269,6 +301,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Found two unresolved academic risks: related binary outcome and absent contemporaneous EDA expectations.
 
+<a id="p17"></a>
+
 ### P17 — 2026-12-19–21 · Part(s) 2, 6, 10, 13, final submission
 
 **Original prompt / preserved excerpt:**
@@ -285,6 +319,8 @@ The following `19` entries are individually identifiable project interactions. T
 
 **Return/correction:** Returned to method acceptability and the exploration-plan evidence gap.
 
+<a id="p18"></a>
+
 ### P18 — 2026-12-21 · Part(s) 3, 13
 
 **Original prompt / preserved excerpt:**
@@ -300,6 +336,8 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [Original assignment paraphrase / reference](submission_checklist.md)
 
 **Return/correction:** Reopened Part 3 after finding the existing log recorded only broad stages.
+
+<a id="p19"></a>
 
 ### P19 — 2026-12-21 · Part(s) 3, 13
 
@@ -356,8 +394,8 @@ The professor's Prompt 13.1 requests checking **three counts**. The numbers belo
 
 | Check | What can actually be counted | Count | Direct support |
 |---|---|---:|---|
-| Count 1: explicit project-completion / final-audit requests | P02 (finish outstanding tasks) and P16 (audit everything); they are different preserved messages. | **At least 2** | [P02](#p02--2026-12-07--parts-512), [P16](#p16--2026-12-19--parts-013) |
-| Count 2: student-supplied Part 2 drafts before the published revision | P10 (initial under-length six answers) and P11 (expanded six answers). | **2 identified** | [P10](#p10--2026-12-1819--parts-13), [P11](#p11--2026-12-19--parts-13) |
+| Count 1: explicit project-completion / final-audit requests | P02 (finish outstanding tasks) and P16 (audit everything); they are different preserved messages. | **At least 2** | [P02](#p02), [P16](#p16) |
+| Count 2: student-supplied Part 2 drafts before the published revision | P10 (initial under-length six answers) and P11 (expanded six answers). | **2 identified** | [P10](#p10), [P11](#p11) |
 | Count 3: clearly documented returns to an earlier part due to an identified problem | L1–L8 (the eight distinct issues described above). | **8 documented cases** | [Section C](#c-documented-failures-and-returns-to-earlier-parts) |
 
 **Verification rule:** The assistant counted and linked these examples, but the professor also asks the **student** to check three counts themselves. Student verification of each against the original conversation is not independently evidenced and should not be falsely marked complete. Older `no record` fields in [the December 18 evidence count snapshot](postmortem_evidence.md) are historical and should not be silently changed into exact historical totals.
