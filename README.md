@@ -50,6 +50,9 @@ The professor has now expressly waived the self-recorded presentation; the recor
 
 - [All generated figures](outputs/figures/) — figures `11_` through `18_` are the **eight revised report figures**; files `01_`–`10_` are legacy/sensitivity context
 - [Eight figure-to-HTML mappings and interactive chart test evidence](documentation/figure_html_interaction_plan.md) — explicitly documents at least three interactive views and the two-control explorer
+- [Required Part 7.5 interactive plan (views, controls, source aggregates)](documentation/interactive_plan.md)
+- [Quantitative report number/source audit](documentation/report_number_audit.md)
+- [December 21 multi-pass final rubric audit](documentation/swarm_audit_2026-12-21.md)
 - [Current model metrics, equations and three scenarios](outputs/tables/artist_submission_results.json)
 - [Reproducible figure/explorer aggregates](outputs/tables/artist_visual_data.json)
 - [Twelve numerical EDA summary tables](outputs/tables/eda/)
