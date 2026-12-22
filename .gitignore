@@ -2,7 +2,8 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
-/data/raw/
+/data/raw/*
+!/data/raw/README.md
 *.zip
 report/*.aux
 report/*.log
@@ -12,4 +13,5 @@ report/rendered/
 # The source-only Overleaf import archive is a generated deliverable, not raw data.
 !report/BUAN314_Artist_vs_Song_Overleaf.zip
 # Regenerated derived song-level source dataset (publisher redistribution withheld).
-/data/processed/
+/data/processed/*
+!/data/processed/README.md
