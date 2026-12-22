@@ -24,7 +24,7 @@ A discovery editorial lead controls **which candidate songs receive a fixed week
 |---|---|---|
 | Access | Pass | MusicOSet v2 hosted publicly by original authors on Zenodo record 4904639. A reproducible retrieval script downloads the two original publisher archives. |
 | License | **Concern** | Publicly downloadable academic research archive, but a specific explicit redistribution grant has not been verified. Raw source ZIPs are excluded from public GitHub and study cites publisher. Confirm reuse terms if the course interprets this as mandatory proof. |
-| Relevance | **Pass with caveat** | Spotify score is numeric outcome and score >=20 is binary outcome; pre-release-plausible artist/audio predictors present. Both targets are derived from one popularity measure, so instructor approval of the second outcome remains an important academic question. |
+| Relevance | **Pass with caveat** | Spotify score is numeric outcome and score >=20 is binary outcome; pre-release-plausible artist/audio predictors present. Both targets are derived from one popularity measure, but on December 21 the student reported that Professor Levkoff verbally approved the current binary regression model. The research limitation remains; no written faculty confirmation is attached. |
 | Granularity | Pass | One unique song per row. |
 | Size | Pass | 911,027 unique source records; 592,784 complete, chronology-screened analysis songs. |
 | Variable mix | Pass | Three numeric song predictors (instrumentalness, energy, loudness), two categorical indicators (explicit and collaboration), two historical artist indicators and categorical binary target. |
