@@ -1,5 +1,8 @@
 # BUAN 314 — Artist vs. Song audit against original professor directions
 
+**Historical audit only (November 30, 2026):** The “NOT ready” finding below describes the **earlier artist-history pilot before the December 7 revised study**, not the current submitted deliverables. The 13-page report, website, processed data, reproducibility checks, and personal postmortem were subsequently completed. On December 21 the student reported that Professor Levkoff verbally approved the final binary regression model. Consult the [current audit](swarm_audit_2026-12-21.md) rather than treating the old deficiencies below as unresolved.
+
+
 **Audit date:** November 30, 2026. **Source of requirements:** user-uploaded `BUAN_314_370_PROJECT_INSTRUCTIONS.html`, Parts 1–13 and the grading rubric. **Repository:** https://github.com/tpc12931/music-analytics. This checks the *new artist-history direction*, not just whether the earlier audio-only files exist. Do not read this as an instructor-assigned grade.
 
 ## Overall verdict
