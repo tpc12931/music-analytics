@@ -1,4 +1,6 @@
-# BUAN 314 — final-deliverable status (December 19, 2026)
+# BUAN 314 — final-deliverable status (updated December 21, 2026)
+
+**Current comprehensive review:** [December 21 multi-pass rubric audit](swarm_audit_2026-12-21.md). Technical source/HTML/report checks passed; instructor/student-specific academic requirements and the submission email remain outside automated proof.
 
 ## Latest professor announcement (reported by student December 18, 2026)
 
@@ -48,3 +50,12 @@ A local complete updated copy or an import ZIP is not proof that GitHub `main`, 
 - Dataset: https://doi.org/10.5281/zenodo.4904639
 - Current method: `documentation/artist_submission_method.md`
 - Record of original pilot audit: `documentation/artist_vs_song_rubric_audit.md`
+
+## December 21 incremental completions and still-open student evidence
+
+- [x] [Required figure/HTML interaction plan](interactive_plan.md) and [figure-level mapping](figure_html_interaction_plan.md) now document each of the eight figures, dataset aggregations, default controls, tooltip reasons, and the two-control explorer.
+- [x] [Report number ledger](report_number_audit.md) traces 26 principal quantitative claims, both fitted coefficient sets, and all three scenario predictions to computed JSON. No mismatch in these checked numbers; it is not falsely represented as a literal inventory of every numeral in the PDF.
+- [x] Chromium local HTML tests found nine SVG views, four responsive selectors, all eight figure hover tooltips, zero JavaScript exceptions, and no overflow at 390px / 1400px widths. Current GitHub HTML source was checked separately for corresponding controls and draw functions.
+- [ ] Student must independently confirm expected coefficient directions if genuine prior notes exist, personally own report interpretations, and verify three prompt-log counts; absent historical evidence should not be fabricated.
+- [ ] Professor's acceptance of the post-hoc derived Spotify≥20 second outcome has **not** been verified.
+- [ ] Repository email submission and subsequent two-week public-retention period remain to be completed/confirmed.
