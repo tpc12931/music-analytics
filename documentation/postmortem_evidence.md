@@ -82,3 +82,17 @@ The same project-level correction or failure can be relevant to several tasks; t
 3. Task 11: ≥1 documented original classifier baseline failure — P6 and D; the Nov 18 results show zero correctly predicted hits and identical accuracy to the majority-class baseline.
 
 The student should independently compare these against the linked records; this tally does not certify that they have personally done so.
+
+## December 21 reconciliation against recovered prompt entries
+
+The **historical entries marked P1–P8 above refer to the original eight broad stages**, as they appeared in [the original stage log snapshot](https://github.com/tpc12931/music-analytics/blob/711fb9b92/documentation/prompt_log.md). They must **not** be confused with the newer, individually documented [P01–P19 ledger](prompt_log.md), which was reconstructed from the actual conversation and commits on December 21.
+
+Three checkable counts in the current ledger are:
+
+| Count to check | Identifiable observations | Recorded minimum | Where to verify |
+|---|---|---:|---|
+| Explicit student requests to finish/audit the work | P02 and P16 | **At least 2** | [P02](prompt_log.md#p02), [P16](prompt_log.md#p16) and supporting December 7 / 19 GitHub commits |
+| Student-provided Part 2 drafts | P10 initial six answers and P11 expanded six answers | **2 identified drafts** | [P10](prompt_log.md#p10), [P11](prompt_log.md#p11), [final postmortem](postmortem.md) |
+| Documented work loops/revisions triggered by a concrete failure or changed requirement | L1–L8 | **8 separate recorded loops** | [Part C of prompt log](prompt_log.md#c-documented-failures-and-returns-to-earlier-parts) |
+
+The assistant reconstructed these counts from evidence but **cannot certify that the student personally checked three counts against their ChatGPT conversation**. The student should verify this before representing the Part 13 process as fully satisfied. Counts are documented examples or lower bounds, not totals of every prompt; the original per-prompt log was not consistently retained before December 21.
