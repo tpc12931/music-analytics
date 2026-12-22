@@ -14,7 +14,7 @@ Professor Levkoff's Part 3 specifies one entry **after every project prompt**, w
 
 ## A. Recovered user prompts and subsequent work
 
-The following `19` entries are individually identifiable project interactions. They should not be mistaken for an exhaustive count of every historical project message.
+The following `20` entries are individually identifiable project interactions. They should not be mistaken for an exhaustive count of every historical project message.
 
 <a id="p01"></a>
 
@@ -354,6 +354,22 @@ The following `19` entries are individually identifiable project interactions. T
 **Independent record:** [Current prompt log](prompt_log.md); [evidence inventory](postmortem_evidence.md)
 
 **Return/correction:** Closed the documentation gap where possible; cannot recover complete verbatim transcripts that were never captured.
+
+<a id="p20"></a>
+
+### P20 — 2026-12-21 · Parts 0–13 and final submission
+
+**Original user prompt (verbatim):**
+
+> ok now swarm audit everything, so the project has everything that was needed
+
+**AI response (one sentence):** Independently rechecked the full course rubric, source and numeric outputs, student final Overleaf PDF, local reproduction verifier, desktop/mobile HTML interactions and GitHub publication, then added the exact Part 7 interactive plan, quantitative source ledger and comprehensive audit with clear remaining student/instructor gates.
+
+**Files created or changed:** `documentation/interactive_plan.md`, `documentation/figure_html_interaction_plan.md`, `documentation/report_number_audit.md`, `documentation/swarm_audit_2026-12-21.md`, `documentation/exploration_plan.md`, `documentation/postmortem.md` (evidence references only), `documentation/submission_checklist.md`, `README.md`, and this prompt log. Local browser/PDF test files were created only for audit, not committed as new project deliverables.
+
+**Independent record:** [Part 7 interactive plan](interactive_plan.md), [source-number audit](report_number_audit.md), [full rubric audit](swarm_audit_2026-12-21.md).
+
+**Return/correction:** Added the course-requested `interactive_plan.md` filename, which was absent despite a working HTML implementation, and documented numeric-source audit; still no fabricated pre-analysis expectations or independent instructor approval.
 
 ## B. Earlier work whose exact prompt text cannot be recovered
 
