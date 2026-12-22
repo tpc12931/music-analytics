@@ -6,6 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 R=json.loads((ROOT/'outputs/tables/artist_submission_results.json').read_text())
 V=json.loads((ROOT/'outputs/tables/artist_visual_data.json').read_text())
 N=R['models_n'];assert N==592784==V['n']==R['numeric_ols']['n']==R['binary_lpm']['n']
+processed=ROOT/'data'/'processed'/'song_model_2010_2018.csv.gz'
+assert processed.exists() and processed.stat().st_size>1000000,'Missing/empty generated processed song dataset'
 assert R['chronology_screen']['rows_in_window_and_chronology_eligible_before_feature_cleaning']-R['chronology_screen']['removed_due_to_missing_predictors_or_artist_id_after_chronology']==N
 c=R['binary_lpm']['confusion'];assert sum(c.values())==N
 assert c['TP']==13173 and c['FP']==6631 and c['FN']==53226

@@ -4,6 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python scripts/00_get_sources.py
 python scripts/10_artist_submission.py
+python scripts/16_validate_processed.py
 python scripts/11_build_artist_report.py
 python scripts/14_eda_tables.py
 python scripts/12_build_artist_html.py

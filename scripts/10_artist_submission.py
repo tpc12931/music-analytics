@@ -88,6 +88,14 @@ valid=songs[in_window&chronology].dropna(subset=PRED+['popularity','primary_arti
 assert len(valid)==592784,('Unexpected row count',len(valid))
 assert valid.hit.sum()==1638
 valid['popular20']=(valid.popularity>=20).astype('int8')
+# Course Part 5: persist a reproducible, analysis-ready intermediate. This
+# publisher-derived row-level table is deliberately not committed to public GitHub.
+PROCESSED=ROOT/'data'/'processed'
+PROCESSED.mkdir(parents=True,exist_ok=True)
+PROCESSED_COLS=['song_id','primary_artist_id','release_date','popularity',
+                'popular20','hit']+PRED+['artist_weeks_prior_3y','artist_weeks_prior_1y']
+valid[PROCESSED_COLS].to_csv(PROCESSED/'song_model_2010_2018.csv.gz',
+                             index=False,compression='gzip')
 X=sm.add_constant(valid[PRED],has_constant='add')
 Xaudio=sm.add_constant(valid[AUDIO],has_constant='add')
 OUTCOMES={'popularity':'Spotify popularity (0–100 snapshot)',

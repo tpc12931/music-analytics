@@ -78,7 +78,7 @@ The only required input archives are `additional.zip` (publisher MD5 `88626a90c7
 4. Run **`bash run_all.sh`** (downloads publisher ZIPs automatically if not already in `data/raw`, verifies MD5, regenerates outputs and checks consistency).
 5. Inspect `report/report.pdf`, `report/BUAN314_Artist_vs_Song_Overleaf.zip`, `docs/index.html` (open without internet), `slides/buan314_presentation_draft.pdf`, and the audit messages.
 
-Publisher archives are downloaded only to the ignored working tree. `BUAN_DATA_DIR`, `BUAN_EXPANDED_ZIP`, and `BUAN_WEEKLY_ZIP` optionally specify predownloaded source files. The master script does not require manually pasting results or building a second sample. GitHub Actions uses the same script and commits only regenerated derived assets.
+The master workflow now also writes and validates an **analysis-ready 592,784-row, 15-column compressed song file** in `data/processed/`; it is intentionally ignored and recreated on every clean run, not distributed publicly. The [complete processed-variable codebook](documentation/codebook.md) lists observed ranges, 0% post-cleaning missing shares, source columns and derivations. Publisher archives are downloaded only to the ignored working tree. `BUAN_DATA_DIR`, `BUAN_EXPANDED_ZIP`, and `BUAN_WEEKLY_ZIP` optionally specify predownloaded source files. The master script does not require manually pasting results or building a second sample. GitHub Actions uses the same script and commits only regenerated derived assets.
 
 **Exact recorded dependency versions:** Python `3.13.5`; pandas `2.2.3`, numpy `2.3.5`, matplotlib `3.10.8`, statsmodels `0.14.6`, Node `22.16.0`, PptxGenJS `4.0.0`; see `requirements.txt`, `package.json`. Local figure and report tests used an installed TeX Live with `pdflatex` and LibreOffice. A stranger can restore exact Python/Node dependencies; `pdflatex` and LibreOffice distributions may vary, so PDF metadata need not be byte-identical.
 
@@ -87,7 +87,8 @@ Publisher archives are downloaded only to the ignored working tree. `BUAN_DATA_D
 | Step | Script | Inputs | Outputs | Dependencies |
 |---:|---|---|---|---|
 | 0 | `scripts/00_get_sources.py` | Zenodo source URLs or input ZIPs; publisher MD5 | ignored `data/raw/*.zip` | Python standard library |
-| 1 | `scripts/10_artist_submission.py` | both publisher ZIPs | current `artist_submission_results.json`, `artist_visual_data.json`, 8 PNGs `11_`–`18_` | pandas, numpy, statsmodels, matplotlib |
+| 1 | `scripts/10_artist_submission.py` | both publisher ZIPs | 15-column `data/processed/song_model_2010_2018.csv.gz`, model/visual JSON, 8 PNGs `11_`–`18_` | pandas, numpy, statsmodels, matplotlib |
+| 1a | `scripts/16_validate_processed.py` | generated cleaned CSV and model JSON | Strict validation of uniqueness, all 15 ranges/categories, missingness, count, data lineage and correlations | pandas, numpy |
 | 2 | `scripts/11_build_artist_report.py` | model JSON and LaTeX template | `report/report.tex` | Python standard library |
 | 3 | `scripts/14_eda_tables.py` | model and visual JSON | 12 `outputs/tables/eda/*.csv` | Python standard library |
 | 4 | `scripts/12_build_artist_html.py` | hand-authored HTML/CSS/JS template and visual JSON | `docs/index.html` (offline single file) | Python standard library |

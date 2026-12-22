@@ -11,6 +11,7 @@
 | Define 3y log chart history, 1y chart flag | 592,784 | 592,784 | Read only weekly artist records at least 28 days before recorded release; no later Spotify artist metrics |
 | Define thresholded binary target `popular20` | 592,784 | 592,784 | 66,399 songs have later Spotify score >=20 (11.201%); threshold chosen after initial exploration |
 | Fit two required OLS models and five-term audio-only comparison | 592,784 | 592,784 | Both official models same population and predictor set; no holdout per course instructions |
+| Export 15-column analysis-ready processed file; validate uniqueness, codebook ranges, source correlations and complete row accounting | 592,784 | 592,784 | `scripts/10_artist_submission.py` writes `data/processed/song_model_2010_2018.csv.gz`; `scripts/16_validate_processed.py` tests the result. Local tested size ≈17.4 MB, intentionally excluded from GitHub pending raw-data redistribution rights. |
 
 **Primary analyses:** `scripts/10_artist_submission.py`, `outputs/tables/artist_submission_results.json`, `outputs/tables/artist_visual_data.json`. No original publisher ZIPs are modified. Charts 11–18 represent full data except Figure 12's fixed-seed display sample of 2,200 records.
 

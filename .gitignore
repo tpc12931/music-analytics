@@ -11,3 +11,5 @@ slides/buan314_presentation_draft/
 report/rendered/
 # The source-only Overleaf import archive is a generated deliverable, not raw data.
 !report/BUAN314_Artist_vs_Song_Overleaf.zip
+# Regenerated derived song-level source dataset (publisher redistribution withheld).
+/data/processed/
