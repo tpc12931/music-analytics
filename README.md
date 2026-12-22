@@ -40,6 +40,8 @@ The professor has now expressly waived the self-recorded presentation; the recor
 - [Final submission audit (December 19): checked deliverables, CI, and remaining risks](documentation/final_submission_audit_2026-12-19.md)
 
 - [Current study methodology and detailed results](documentation/artist_submission_method.md)
+- [Original-data folder and checksum retrieval instructions](data/raw/README.md)
+- [Regenerated processed data folder and its validator](data/processed/README.md)
 - [12-question exploration plan](documentation/eda_plan.md) — honestly identifies missing contemporaneous student prior expectations
 - [Original Artist vs Song pilot](documentation/artist_vs_song_pilot.md) — old 5:1 Billboard label comparisons, *not* official current model outcomes
 - [Original sampling/viability audit](documentation/expanded_dataset_validation.md)
