@@ -33,7 +33,7 @@
 
 ## Student-only or external-account tasks — genuinely still open
 
-- [ ] **Instructor acceptance / academic decision:** Confirm whether a post hoc threshold of the same Spotify snapshot as the numeric outcome counts as the course's yes/no target. If not accepted, the binary question/data must be redesigned; original Billboard binary also fails 0.20 unsampled source screen.
+- [x] **Instructor approval — student-reported verbal conversation (December 21):** Student reports Professor Levkoff approved the current binary regression approach. The binary Spotify≥20 outcome is still post hoc and dependent on the numeric score; disclosure remains necessary. No independent written confirmation is in this repository.
 - [ ] **Student's understanding and academic wording:** Review and revise key interpretations. Do not invent 'what I expected' before seeing data; supply only your authentic documented expectations.
 - [x] **Overleaf evidence supplied:** On December 19, 2026, the student supplied the final 13-page Overleaf-compiled PDF from the revised source; the obsolete draft/recording placeholder is gone. GitHub also contains the separately compiled revised report.
 - [x] **AI postmortem:** Student-supplied ratings for all 15 tasks, evidenced contributions, and six personal answers (600 words) are committed and linked from the README.
@@ -57,7 +57,7 @@ A local complete updated copy or an import ZIP is not proof that GitHub `main`, 
 - [x] [Report number ledger](report_number_audit.md) traces 26 principal quantitative claims, both fitted coefficient sets, and all three scenario predictions to computed JSON. No mismatch in these checked numbers; it is not falsely represented as a literal inventory of every numeral in the PDF.
 - [x] Chromium local HTML tests found nine SVG views, four responsive selectors, all eight figure hover tooltips, zero JavaScript exceptions, and no overflow at 390px / 1400px widths. Current GitHub HTML source was checked separately for corresponding controls and draw functions.
 - [ ] Student must independently confirm expected coefficient directions if genuine prior notes exist, personally own report interpretations, and verify three prompt-log counts; absent historical evidence should not be fabricated.
-- [ ] Professor's acceptance of the post-hoc derived Spotify≥20 second outcome has **not** been verified.
+- [x] Student reports verbal approval of the current binary regression model from Professor Levkoff; written confirmation was not supplied.
 - [ ] Repository email submission and subsequent two-week public-retention period remain to be completed/confirmed.
 
 ## December 21 Part 5 processed-file correction
