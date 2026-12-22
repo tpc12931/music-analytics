@@ -1,5 +1,8 @@
 # BUAN 314 / 370 — final submission audit
 
+**Historical audit snapshot (December 19, 2026):** This file preserves the assessment as of that date. The current report and documentation have since been improved; on December 21 the student reported receiving Professor Levkoff's **verbal approval** for the final binary regression model. Remaining student tasks are in the [current audit](swarm_audit_2026-12-21.md); older “approval unverified” statements below reflect the earlier snapshot, not the student's new account.
+
+
 **Audit date:** December 19, 2026. **Project:** Does the Artist Matter More Than the Song?  
 **Evidence checked:** Current public GitHub `main` tree and README; course's original 13-part directions, instructor's later emailed waiver/submission instructions supplied by the student; GitHub Actions workflow runs; latest student-supplied **13-page** Overleaf PDF; current regression JSON; project prompt log; completed student-written postmortem.
 
